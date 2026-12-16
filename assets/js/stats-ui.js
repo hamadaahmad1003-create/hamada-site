@@ -1,0 +1,57 @@
+(function(){'use strict';var KEY='ha_stats_input';var C=window.StatsCore;function q(s,r){return(r||document).querySelector(s);}
+function fmt(v,d){if(v===null||v===undefined||!isFinite(v))return'—';var s=Number(v).toFixed(d===undefined?3:d);var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');}
+function pct(v,d){return v===null||!isFinite(v)?'—':fmt(v*100,d===undefined?2:d)+'%';}
+function parse(raw){if(!raw)return[];return raw.split(/[\s,;،\n\r\t]+/).map(function(t){return parseFloat(t.replace(/[^\d.\-]/g,''));}).filter(function(v){return isFinite(v);});}
+var T={ar:{empty:'أدخل البيانات لعرض النتيجة',mean:'المتوسط',median:'الوسيط',mode:'المنوال',none:'لا منوال',sdS:'الانحراف (عينة)',sdP:'الانحراف (مجتمع)',varS:'التباين (عينة)',range:'المدى',iqr:'المدى الربيعي',sum:'المجموع',n:'العدد',max:'أعلى قيمة',min:'أقل قيمة',skew:'الالتواء',kurt:'التفرطح',read:'قراءة الأرقام',sym:'التوزيع متماثل تقريبًا: المتوسط والوسيط متقاربان.',skewPos:'ذيل إلى القيم الكبيرة: قيم مرتفعة قليلة تسحب المتوسط فوق الوسيط.',skewNeg:'ذيل إلى القيم الصغيرة: قيم منخفضة قليلة تسحب المتوسط تحت الوسيط.',kurtPos:'ذيول أثقل من التوزيع الطبيعي: قيم متطرفة أكثر مما تتوقع.',kurtNeg:'ذيول أخف من التوزيع الطبيعي: القيم متجمعة قرب المركز.',kurtFlat:'قرب التوزيع الطبيعي في شكل الذيول.',pctTitle:'النسب المئوية وترتيبها',p:'المئين',val:'القيمة',rank:'ترتيب القيمة المئوي',rankNote:'الترتيب المئوي يوضح موقع القيمة نفسها بين البيانات (نسبة القيم الأصغر منها)، وليس النسبة المئوية المطلوبة. القيمة 16 مكررة ثلاث مرات، فترتيبها 42.1% مع أن نصف البيانات عندها أو أقل.',quart:'الربيع الأول',qmed:'الوسيط',qthird:'الربيع الثالث',chebTitle:'نظرية تشيبيشيف والقاعدة التجريبية',chebL:'قيم داخل',chebWithin:'النسبة الفعلية داخل الحد',chebMin:'الحد الأدنى النظري (تشيبيشيف)',chebEmp:'القاعدة التجريبية (تفترض التوزيع الطبيعي)',chebNote:'نظرية تشيبيشيف تصح لأي توزيع. القاعدة التجريبية تفترض توزيعًا طبيعيًا، فلا تُقرأ على بيانات غير طبيعية.',box:'مخطط الصندوق: الربيعان والوسيط والمدى والقيم الشاذة',out:'قيم شاذة'},en:{empty:'Enter data to see the result',mean:'Mean',median:'Median',mode:'Mode',none:'No mode',sdS:'Std deviation (sample)',sdP:'Std deviation (population)',varS:'Variance (sample)',range:'Range',iqr:'Interquartile range',sum:'Sum',n:'Count',max:'Highest',min:'Lowest',skew:'Skewness',kurt:'Kurtosis',read:'Reading the numbers',sym:'Roughly symmetric: the mean and the median sit close together.',skewPos:'Tail toward large values: a few high readings pull the mean above the median.',skewNeg:'Tail toward small values: a few low readings pull the mean below the median.',kurtPos:'Heavier tails than the normal distribution: more extreme values than you would expect.',kurtNeg:'Lighter tails than normal: values cluster near the centre.',kurtFlat:'Close to the normal distribution in tail shape.',pctTitle:'Percentiles and their rank',p:'Percentile',val:'Value',rank:'Rank of the value',rankNote:'The percentile rank places the value itself among the data (the share of smaller values), not the percentile that was asked for. The value 16 repeats three times, so its rank is 42.1% even though half the data sit at or below it.',quart:'First quartile',qmed:'Median',qthird:'Third quartile',chebTitle:"Chebyshev's theorem and the empirical rule",chebL:'readings within',chebWithin:'Share actually inside',chebMin:"Theoretical minimum (Chebyshev)",chebEmp:'Empirical rule (assumes a normal distribution)',chebNote:"Chebyshev's theorem holds for any distribution. The empirical rule assumes a normal distribution, so do not read it against data that are not normal.",box:'Box plot: quartiles, median, range and outliers',out:'Outliers'}};function L(){return(document.documentElement.lang||'ar').indexOf('en')===0?T.en:T.ar;}
+function kpi(label,value,note,cls){return'<div class="vr__kpi'+(cls?' '+cls:'')+'"><span class="vr__kpi-l">'+label+
+'</span><b class="vr__kpi-v mono">'+value+'</b>'+
+(note?'<span class="vr__kpi-n">'+note+'</span>':'')+'</div>';}
+function boxPlot(r){if(!r.n)return'';var lo=r.min,hi=r.max;var pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;var W=640,H=150,padL=18,padR=18,mid=74;var hostW=(q('[data-st-chart]')||{}).clientWidth||640;var avail=Math.max(260,hostW-24);var narrow=avail<480;if(narrow){W=avail;padL=10;padR=10;}
+var iw=W-padL-padR;function X(v){return padL+((v-lo)/(hi-lo))*iw;}
+var fenceLo=r.q1-1.5*r.iqr,fenceHi=r.q3+1.5*r.iqr;var inside=r.sorted.filter(function(v){return v>=fenceLo&&v<=fenceHi;});var wLo=inside.length?inside[0]:r.q1,wHi=inside.length?inside[inside.length-1]:r.q3;var outliers=r.sorted.filter(function(v){return v<fenceLo||v>fenceHi;});var boxH=34,top=mid-boxH/2;var g='';g+='<line x1="'+padL+'" y1="'+(H-22)+'" x2="'+(padL+iw)+'" y2="'+(H-22)+'" stroke="rgba(255,255,255,.22)"/>';for(var t=0;t<=4;t++){var v=lo+(hi-lo)*t/4,x=X(v);g+='<line x1="'+x.toFixed(1)+'" y1="'+(H-22)+'" x2="'+x.toFixed(1)+'" y2="'+(H-16)+'" stroke="rgba(255,255,255,.25)"/>';g+='<text x="'+x.toFixed(1)+'" y="'+(H-4)+'" fill="#7F98B0" font-size="10" text-anchor="middle" font-family="var(--mono),monospace">'+fmt(v,1)+'</text>';}
+g+='<line x1="'+X(wLo).toFixed(1)+'" y1="'+mid+'" x2="'+X(r.q1).toFixed(1)+'" y2="'+mid+'" stroke="#11ABFC" stroke-width="1.6"/>';g+='<line x1="'+X(r.q3).toFixed(1)+'" y1="'+mid+'" x2="'+X(wHi).toFixed(1)+'" y2="'+mid+'" stroke="#11ABFC" stroke-width="1.6"/>';g+='<line x1="'+X(wLo).toFixed(1)+'" y1="'+(mid-12)+'" x2="'+X(wLo).toFixed(1)+'" y2="'+(mid+12)+'" stroke="#11ABFC" stroke-width="1.6"/>';g+='<line x1="'+X(wHi).toFixed(1)+'" y1="'+(mid-12)+'" x2="'+X(wHi).toFixed(1)+'" y2="'+(mid+12)+'" stroke="#11ABFC" stroke-width="1.6"/>';g+='<rect x="'+X(r.q1).toFixed(1)+'" y="'+top+'" width="'+Math.max(2,X(r.q3)-X(r.q1)).toFixed(1)+'" height="'+boxH+
+'" rx="4" fill="rgba(17,171,252,.18)" stroke="#11ABFC" stroke-width="1.4"/>';g+='<line x1="'+X(r.median).toFixed(1)+'" y1="'+top+'" x2="'+X(r.median).toFixed(1)+'" y2="'+(top+boxH)+'" stroke="#31D0AA" stroke-width="2.4"/>';g+='<circle cx="'+X(r.mean).toFixed(1)+'" cy="'+mid+'" r="4" fill="#F5B841"/>';outliers.forEach(function(v){g+='<circle cx="'+X(v).toFixed(1)+'" cy="'+mid+'" r="3.6" fill="#E2574C"/>';});var lbl=(L()===T.en)?'Q1 '+fmt(r.q1,2)+' · median '+fmt(r.median,2)+' · Q3 '+fmt(r.q3,2):'Q1 '+fmt(r.q1,2)+' · الوسيط '+fmt(r.median,2)+' · Q3 '+fmt(r.q3,2);return'<figure class="vr__fig"><figcaption class="vr__fig-c">'+L().box+'</figcaption>'+
+'<div class="vr__svg"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L().box+'">'+g+'</svg></div>'+
+'<p class="vr__range mono" dir="ltr">'+lbl+'</p>'+
+(outliers.length?'<p class="vr__range">'+L().out+': <span class="mono" dir="ltr">'+outliers.join(', ')+'</span></p>':'')+
+'</figure>';}
+function render(){var host=q('[data-st-out]');if(!host)return;var t=L();var k=parseFloat(q('[data-st="k"]').value);var r=C.analyze(parse(q('[data-st="data"]').value),k);if(!r.n){host.innerHTML='<div class="vr__verdict is-empty"><b>'+t.empty+'</b></div>';q('[data-st-chart]').innerHTML='';q('[data-st-pct]').innerHTML='';q('[data-st-cheb]').innerHTML='';return;}
+var shape='';if(r.skew!==null){if(Math.abs(r.skew)<0.5)shape=t.sym;else shape=r.skew>0?t.skewPos:t.skewNeg;}
+var kt='';if(r.kurt!==null){if(Math.abs(r.kurt)<0.5)kt=t.kurtFlat;else kt=r.kurt>0?t.kurtPos:t.kurtNeg;}
+host.innerHTML='<div class="vr__grid">'+
+kpi(t.n,String(r.n))+
+kpi(t.mean,fmt(r.mean,3))+
+kpi(t.median,fmt(r.median,3))+
+kpi(t.mode,r.mode===null?t.none:fmt(r.mode,3))+
+kpi(t.sdS,fmt(r.sdSample,3))+
+kpi(t.sdP,fmt(r.sdPop,3))+
+kpi(t.varS,fmt(r.varSample,3))+
+kpi(t.range,fmt(r.range,3))+
+kpi(t.iqr,fmt(r.iqr,3))+
+kpi(t.skew,fmt(r.skew,3))+
+kpi(t.kurt,fmt(r.kurt,3))+
+kpi(t.sum,fmt(r.sum,3))+
+kpi(t.max,fmt(r.max,3))+
+kpi(t.min,fmt(r.min,3))+
+'</div>'+
+'<div class="vr__trap"><span class="vr__trap-l">'+t.read+'</span><p>'+
+[shape,kt].filter(Boolean).join(' ')+'</p></div>';q('[data-st-chart]').innerHTML=boxPlot(r);var rows=r.percentiles.map(function(p){return'<tr><td>P'+p.p+'</td><td class="mono" dir="ltr">'+fmt(p.value,3)+
+'</td><td class="mono" dir="ltr">'+pct(p.rank,1)+'</td></tr>';}).join('');rows+='<tr><td>'+t.quart+'</td><td class="mono" dir="ltr">'+fmt(r.q1,3)+'</td><td class="mono" dir="ltr">'+pct(0.25,1)+'</td></tr>';rows+='<tr><td>'+t.qmed+'</td><td class="mono" dir="ltr">'+fmt(r.median,3)+'</td><td class="mono" dir="ltr">'+pct(0.5,1)+'</td></tr>';rows+='<tr><td>'+t.qthird+'</td><td class="mono" dir="ltr">'+fmt(r.q3,3)+'</td><td class="mono" dir="ltr">'+pct(0.75,1)+'</td></tr>';q('[data-st-pct]').innerHTML='<div class="st__table-wrap"><table class="st__table">'+
+'<caption>'+t.pctTitle+'</caption><thead><tr><th>'+t.p+'</th><th>'+t.val+'</th><th>'+t.rank+'</th></tr></thead>'+
+'<tbody>'+rows+'</tbody></table><p class="st__note">'+t.rankNote+'</p></div>';q('[data-st-cheb]').innerHTML='<div class="st__cheb"><h4>'+t.chebTitle+'</h4>'+
+'<div class="st__cheb-rows">'+
+'<div class="st__cheb-row"><span>'+t.chebWithin+'</span><b class="mono" dir="ltr">'+r.within+' / '+r.n+' · '+pct(r.withinShare,1)+'</b></div>'+
+'<div class="st__cheb-row"><span>'+t.chebMin+'</span><b class="mono" dir="ltr">'+pct(r.chebyshev,1)+'</b></div>'+
+'<div class="st__cheb-row"><span>'+t.chebEmp+'</span><b class="mono" dir="ltr">'+pct(r.empirical,1)+'</b></div>'+
+'</div><p class="st__note">'+t.chebNote+'</p></div>';try{localStorage.setItem(KEY,JSON.stringify({d:q('[data-st="data"]').value,k:q('[data-st="k"]').value}));}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){q('[data-st="data"]').value=s.d;if(s.k)q('[data-st="k"]').value=s.k;}}catch(e){}}
+var EXAMPLE=[9,6,12,10,13,15,16,14,14,16,17,16,24,21,22,18,19,18,20,17];function bind(){var card=q('#stats');if(!card||card.getAttribute('data-bound'))return;card.setAttribute('data-bound','1');load();render();card.addEventListener('input',function(e){if(e.target.matches('[data-st]'))render();});var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,180);});var ex=q('[data-st-example]');if(ex)ex.addEventListener('click',function(){q('[data-st="data"]').value=EXAMPLE.join('\n');q('[data-st="k"]').value=1.5;render();});var cl=q('[data-st-clear]');if(cl)cl.addEventListener('click',function(){q('[data-st="data"]').value='';render();});var copy=q('[data-copy]');if(copy)copy.addEventListener('click',function(){var t=L();var r=C.analyze(parse(q('[data-st="data"]').value),parseFloat(q('[data-st="k"]').value));var txt=(document.documentElement.lang==='en'?'Descriptive statistics\n':'الإحصاء الوصفي\n')+
+t.n+' '+r.n+' | '+t.mean+' '+fmt(r.mean,3)+' | '+t.median+' '+fmt(r.median,3)+
+' | '+t.mode+' '+(r.mode===null?t.none:fmt(r.mode,3))+'\n'+
+t.sdS+' '+fmt(r.sdSample,3)+' | '+t.sdP+' '+fmt(r.sdPop,3)+
+' | '+t.range+' '+fmt(r.range,3)+' | '+t.iqr+' '+fmt(r.iqr,3)+'\n'+
+t.skew+' '+fmt(r.skew,3)+' | '+t.kurt+' '+fmt(r.kurt,3)+'\n'+
+'P50 '+fmt(r.percentiles[0].value,3)+' | P80 '+fmt(r.percentiles[1].value,3)+
+' | P90 '+fmt(r.percentiles[2].value,3)+'\n'+
+t.chebWithin+' '+r.within+'/'+r.n;if(navigator.clipboard)navigator.clipboard.writeText(txt);copy.textContent=document.documentElement.lang==='en'?'Copied':'اتنسخت';setTimeout(function(){copy.textContent=document.documentElement.lang==='en'?'Copy the result':'انسخ النتيجة';},1600);});}
+document.addEventListener('DOMContentLoaded',bind);if(document.readyState!=='loading')bind();})();

@@ -1,0 +1,7 @@
+(function(root){'use strict';function clean(list){return(list||[]).map(function(v){return typeof v==='number'?v:parseFloat(v);}).filter(function(v){return isFinite(v);});}
+function mean(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return a.length?s/a.length:0;}
+function stdev(a){if(a.length<2)return 0;var m=mean(a),s=0;for(var i=0;i<a.length;i++){var d=a[i]-m;s+=d*d;}
+return Math.sqrt(s/(a.length-1));}
+function analyze(target,tol,list){var a=clean(list);var n=a.length;var t=isFinite(target)?target:0;var tl=isFinite(tol)?Math.abs(tol):0;var usl=t+tl,lsl=t-tl;var m=mean(a),sd=stdev(a);var max=n?Math.max.apply(null,a):0;var min=n?Math.min.apply(null,a):0;var over=0,under=0;for(var i=0;i<n;i++){if(a[i]>usl)over++;else if(a[i]<lsl)under++;}
+var pctOver=n?over/n:0;var pctUnder=n?under/n:0;var defects=over+under;var cp=sd>0?(usl-lsl)/(6*sd):null;var cpk=sd>0?Math.min(usl-m,m-lsl)/(3*sd):null;return{n:n,target:t,tol:tl,usl:usl,lsl:lsl,mean:m,stdev:sd,max:max,min:min,range:n?max-min:0,over:over,under:under,defects:defects,pctOver:pctOver,pctUnder:pctUnder,pctDefect:n?defects/n:0,cp:cp,cpk:cpk,meanGap:m-t,meanInside:n?(m<=usl&&m>=lsl):false,stable:n>0&&defects===0,verdict:n===0?'empty':(defects===0?'stable':'risk')};}
+var api={analyze:analyze,mean:mean,stdev:stdev,clean:clean};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.VariationCore=api;})(typeof window!=='undefined'?window:globalThis);

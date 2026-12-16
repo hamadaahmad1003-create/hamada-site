@@ -1,0 +1,35 @@
+(function(){'use strict';var KEY='ha_aql_input';var C=window.AqlCore;function q(s,r){return(r||document).querySelector(s);}
+function nf(v){return(v===null||v===undefined||!isFinite(v))?'—':String(v);}
+var T={ar:{empty:'أدخل حجم اللوط لعرض الخطة',lot:'حجم اللوط',level:'مستوى الفحص',code:'حرف الكود',final:'الخطة النهائية',sample:'حجم العينة',ac:'رقم القبول Ac',re:'رقم الرفض Re',found:'المعيب في العينة',verdict:'القرار',accept:'اللوط يُقبل',reject:'اللوط يُرفض',pending:'أدخل عدد المعيب لمعرفة القرار',movedDown:'الخلية عند حرفك تحمل سهمًا لأسفل، فنزلت الخطة إلى الحرف',movedUp:'الخلية عند حرفك تحمل سهمًا لأعلى، فصعدت الخطة إلى الحرف',movedWhy:'السهم جزء من الجدول: معناه «استخدم أول خطة أسفل/أعلى السهم»، والخطة عند حرف آخر وحجم عينة آخر.',line1:'لوط',line2:'على مستوى الفحص',line3:'يعطي حرف الكود',line4:'وعلى مستوى AQL',line5:'الخطة النهائية: عينة',line6:'بقبول',line7:'ورفض',hundred:'حجم العينة المطلوب يساوي اللوط أو يزيد عليه، فالفحص 100%: افحص اللوط كله.',hundredShort:'فحص 100%',sameLetter:'بدون انتقال',noPlan:'لا توجد خطة لهذا اللوط',result:'الخطة',where:'موضع الخطة في الجدول',read:'قراءة الخطة',rule:'أي معيب حتى رقم القبول يعني قبول اللوط، وأول رقم رفض يعني رفضه. الرفض لا يعني إتلاف اللوط، بل الرجوع إلى إجراءات الرفض في الخطة.'},en:{empty:'Enter a lot size to see the plan',lot:'Lot size',level:'Inspection level',code:'Code letter',final:'Final plan',sample:'Sample size',ac:'Acceptance Ac',re:'Rejection Re',found:'Defectives found',verdict:'Decision',accept:'Lot accepted',reject:'Lot rejected',pending:'Enter the defectives found to see the decision',movedDown:'Your letter carries a downward arrow, so the plan moves down to letter',movedUp:'Your letter carries an upward arrow, so the plan moves up to letter',movedWhy:'The arrow is part of the table: it means "use the first plan below/above the arrow", and that plan sits at another letter with another sample size.',line1:'A lot of',line2:'at inspection level',line3:'gives code letter',line4:'and at AQL',line5:'the final plan is a sample of',line6:'with acceptance',line7:'and rejection',hundred:'The required sample size equals or exceeds the lot, so inspect 100%: check the whole lot.',hundredShort:'100% inspection',sameLetter:'no move',noPlan:'No plan for this lot',result:'The plan',where:'Where the plan sits',read:'Reading the plan',rule:'Any number of defectives up to the acceptance number accepts the lot; the first rejection number rejects it. Rejection does not mean scrapping the lot; it moves to the rejection procedures in the plan.'}};function L(){return(document.documentElement.lang||'ar').indexOf('en')===0?T.en:T.ar;}
+function isEn(){return(document.documentElement.lang||'ar').indexOf('en')===0;}
+function kpi(label,value,note,cls){return'<div class="vr__kpi'+(cls?' '+cls:'')+'"><span class="vr__kpi-l">'+label+
+'</span><b class="vr__kpi-v mono">'+value+'</b>'+
+(note?'<span class="vr__kpi-n">'+note+'</span>':'')+'</div>';}
+function aqlLabel(a){return a==0.065?'0.065':(a==1?'1.0':(a==2.5?'2.5':'4.0'));}
+function state(){return{lot:q('[data-aq="lot"]').value,level:q('[data-aq="level"]').value,aql:q('[data-aq="aql"]').value,found:q('[data-aq="found"]').value};}
+function highlight(p){document.querySelectorAll('.aq__t1 tbody tr').forEach(function(tr){var lo=parseInt(tr.getAttribute('data-lo'),10),hi=parseInt(tr.getAttribute('data-hi'),10);var on=p.lot>=lo&&p.lot<=hi;tr.classList.toggle('is-on',!!on&&!!p.code);tr.querySelectorAll('td').forEach(function(td){td.classList.toggle('is-cell',!!on&&td.getAttribute('data-lv')===p.level&&!!p.code);});});document.querySelectorAll('.aq__t2 tbody tr').forEach(function(tr){var on=tr.getAttribute('data-code')===p.letter;tr.classList.toggle('is-on',!!on);tr.querySelectorAll('td[data-aql]').forEach(function(td){td.classList.toggle('is-cell',on&&parseFloat(td.getAttribute('data-aql'))===p.aql);});});}
+function render(){var host=q('[data-aq-out]');if(!host)return;var t=L(),s=state();var p=C.plan(s.lot,s.level,s.aql,s.found);highlight(p);if(!p.code){host.innerHTML='<div class="vr__verdict is-empty"><b>'+t.empty+'</b></div>';return;}
+var vcls=p.verdict==='accept'?'is-stable':(p.verdict==='reject'?'is-risk':'is-empty');var vtxt=p.verdict==='accept'?t.accept:(p.verdict==='reject'?t.reject:t.pending);var out='<div class="vr__grid">'+
+kpi(t.lot,nf(p.lot))+
+kpi(t.code,p.code)+
+kpi(t.final,p.letter,p.moved?(p.moved==='down'?'↓':'↑'):t.sameLetter)+
+kpi(t.sample,nf(p.n),p.hundred?t.hundredShort:'')+
+kpi(t.ac,nf(p.ac))+
+kpi(t.re,nf(p.re))+
+'</div>';out+='<div class="aq__verdict"><div class="vr__verdict '+vcls+'"><b>'+vtxt+'</b>'+
+(p.found!==null&&p.ac!==null?'<span class="vr__verdict-n mono" dir="ltr">'+p.found+' / Ac '+p.ac+'</span>':'')+
+'</div></div>';if(p.moved){out+='<div class="aq__moved"><b>'+(p.moved==='down'?t.movedDown:t.movedUp)+' '+p.letter+'</b>'+
+'<span>'+t.movedWhy+'</span></div>';}
+if(p.hundred)out+='<div class="aq__warn">'+t.hundred+'</div>';var sentence=t.line1+' '+nf(p.lot)+' '+t.line2+' '+p.level+' '+t.line3+' '+p.code+'، '+
+t.line4+' '+aqlLabel(p.aql)+' '+t.line5+' '+nf(p.n)+' '+t.line6+' '+nf(p.ac)+
+' '+t.line7+' '+nf(p.re)+'.';if(isEn()){sentence=t.line1+' '+nf(p.lot)+' '+t.line2+' '+p.level+' '+t.line3+' '+p.code+', '+
+t.line4+' '+aqlLabel(p.aql)+' '+t.line5+' '+nf(p.n)+' '+t.line6+' '+nf(p.ac)+
+' '+t.line7+' '+nf(p.re)+'.';}
+out+='<div class="st__cheb"><h4>'+t.read+'</h4>'+
+'<p class="aq__sentence">'+sentence+'</p>'+
+'<p class="st__note" style="border:0;padding:0;margin-block-start:8px">'+t.rule+'</p></div>';host.innerHTML=out;host.setAttribute('data-result',sentence+(p.moved?' '+(p.moved==='down'?t.movedDown:t.movedUp)+' '+p.letter+'.':'')+
+(p.hundred?' '+t.hundred:'')+' '+vtxt+'.');}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()));}catch(e){}}
+function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return;var s=JSON.parse(raw);['lot','level','aql','found'].forEach(function(k){var el=q('[data-aq="'+k+'"]');if(el&&s[k]!==undefined&&s[k]!=='')el.value=s[k];});}catch(e){}}
+function init(){if(!C)return;load();['lot','level','aql','found'].forEach(function(k){var el=q('[data-aq="'+k+'"]');if(el){el.addEventListener('input',function(){render();save();});el.addEventListener('change',function(){render();save();});}});var ex=q('[data-aq-example]');if(ex)ex.addEventListener('click',function(){q('[data-aq="lot"]').value='5000';q('[data-aq="level"]').value='II';q('[data-aq="aql"]').value='2.5';q('[data-aq="found"]').value='3';render();save();});var clr=q('[data-aq-clear]');if(clr)clr.addEventListener('click',function(){q('[data-aq="found"]').value='';render();save();});var copy=q('[data-copy]');if(copy)copy.addEventListener('click',function(){var host=q('[data-aq-out]');var txt=(host&&host.getAttribute('data-result'))||'';if(!txt)return;if(navigator.clipboard)navigator.clipboard.writeText(txt);copy.textContent=isEn()?'Copied':'تم النسخ';setTimeout(function(){copy.textContent=isEn()?'Copy the plan':'انسخ الخطة';},1600);});render();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();document.addEventListener('ha:lang',render);})();

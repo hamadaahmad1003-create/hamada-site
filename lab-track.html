@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ar="متتبع الحالات — معمل الأدوات | حمادة أحمد" data-en="Case tracker — tools lab | Hamada Ahmed">متتبع الحالات — معمل الأدوات | حمادة أحمد</title>
+<meta name="description" content="متتبع الحالات: سجل حالات بالتاريخ والقسم والمسؤول والاستحقاق، عدد الأيام المفتوحة، الحالات المتأخرة، نسبة الإغلاق، ومتوسط زمن الإغلاق، مع تقرير PDF." data-ar="متتبع الحالات: سجل حالات بالتاريخ والقسم والمسؤول والاستحقاق، عدد الأيام المفتوحة، الحالات المتأخرة، نسبة الإغلاق، ومتوسط زمن الإغلاق، مع تقرير PDF." data-en="The case tracker: a case log with dates, department, owner and due date, days open, overdue cases, closure rate and average time to close, with a PDF report.">
+<meta name="theme-color" content="#06111F">
+<meta property="og:title" content="متتبع الحالات — معمل الأدوات | حمادة أحمد" data-ar="متتبع الحالات — معمل الأدوات | حمادة أحمد" data-en="Case tracker — tools lab | Hamada Ahmed">
+<meta property="og:description" content="متتبع الحالات: سجل حالات بالتاريخ والقسم والمسؤول والاستحقاق، عدد الأيام المفتوحة، الحالات المتأخرة، نسبة الإغلاق، ومتوسط زمن الإغلاق، مع تقرير PDF." data-ar="متتبع الحالات: سجل حالات بالتاريخ والقسم والمسؤول والاستحقاق، عدد الأيام المفتوحة، الحالات المتأخرة، نسبة الإغلاق، ومتوسط زمن الإغلاق، مع تقرير PDF." data-en="The case tracker: a case log with dates, department, owner and due date, days open, overdue cases, closure rate and average time to close, with a PDF report.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:image" content="https://hamadaahmad1003-create.github.io/hamada-site/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hamadaahmad1003-create.github.io/hamada-site/assets/img/og-image.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-800-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-400-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-700-arabic.woff2">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/css/report.css"><script src="assets/js/vendor-html-to-image.js" defer></script><script src="assets/js/vendor-jspdf.js" defer></script><script src="assets/js/report-assets.js" defer></script><script src="assets/js/track-core.js" defer></script><script src="assets/js/track-ui.js" defer></script><script src="assets/js/report.js" defer></script>
+</head>
+<body data-page="lab-track">
+<script>try{var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('ha_lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main"><span class="t" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</span></a>
+<div class="topbar"><div class="wrap topbar__in">
+<span class="dot" aria-hidden="true"></span>
+<span><span class="t" data-ar="كورسات مسجّلة على منصة فوكسيرا · أدوات جاهزة · استشارات مصانع. التواصل مباشرة على واتساب" data-en="Recorded courses on the Focusera platform · ready-made toolkits · factory consulting. Talk to us directly on WhatsApp">كورسات مسجّلة على منصة فوكسيرا · أدوات جاهزة · استشارات مصانع. التواصل مباشرة على واتساب</span></span>
+</div></div><header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" data-ar-aria-label="حمادة أحمد — الصفحة الرئيسية" data-en-aria-label="Hamada Ahmed — home">
+      <span class="brand__mark brand__mark--logo"><img src="assets/img/etqan-icon.png" alt="إتقان Etqan"></span>
+      <span class="brand__txt">
+        <span class="brand__name"><span class="t" data-ar="حمادة أحمد" data-en="Hamada Ahmed">حمادة أحمد</span></span>
+        <span class="brand__sub">Quality · Safety · Improvement</span>
+      </span>
+    </a>
+    <nav class="nav" data-ar-aria-label="التنقل الرئيسي" data-en-aria-label="Main navigation"><a href="index.html"><span class="t" data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="courses.html"><span class="t" data-ar="الكورسات" data-en="Courses">الكورسات</span></a><a href="tools.html"><span class="t" data-ar="الأدوات" data-en="Toolkits">الأدوات</span></a><a href="lab.html" aria-current="page"><span class="t" data-ar="المعمل" data-en="Lab">المعمل</span></a><a href="dashboard.html"><span class="t" data-ar="لوحة الجودة" data-en="Dashboard">لوحة الجودة</span></a><a href="path.html"><span class="t" data-ar="المسار" data-en="Path">المسار</span></a><a href="about.html"><span class="t" data-ar="عن حمادة" data-en="About">عن حمادة</span></a><a href="faq.html"><span class="t" data-ar="أسئلة" data-en="FAQ">أسئلة</span></a></nav>
+    <div class="header__actions">
+      <div class="lang" role="group" data-ar-aria-label="اللغة" data-en-aria-label="Language">
+  <button type="button" class="lang__btn is-on" data-lang="ar" aria-pressed="true">AR</button>
+  <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+</div>
+      <a class="btn btn--sm header__wa" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="header__wa-t"><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span></span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="drawer" data-ar-aria-label="فتح القائمة" data-en-aria-label="Open menu"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" data-drawer>
+    <div class="wrap drawer__in"><a href="index.html"><span class="t" data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="courses.html"><span class="t" data-ar="الكورسات" data-en="Courses">الكورسات</span></a><a href="tools.html"><span class="t" data-ar="الأدوات" data-en="Toolkits">الأدوات</span></a><a href="lab.html" aria-current="page"><span class="t" data-ar="المعمل" data-en="Lab">المعمل</span></a><a href="dashboard.html"><span class="t" data-ar="لوحة الجودة" data-en="Dashboard">لوحة الجودة</span></a><a href="path.html"><span class="t" data-ar="المسار" data-en="Path">المسار</span></a><a href="about.html"><span class="t" data-ar="عن حمادة" data-en="About">عن حمادة</span></a><a href="faq.html"><span class="t" data-ar="أسئلة" data-en="FAQ">أسئلة</span></a><a class="btn btn--block" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><span class="t" data-ar="تواصل على واتساب" data-en="Chat on WhatsApp">تواصل على واتساب</span></a></div>
+  </div>
+</header><section class="hero" style="padding-block:clamp(30px,4vw,58px) clamp(38px,4.6vw,64px)">
+  <div class="hero__bg" aria-hidden="true"></div><div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumbs mono" style="font-size:11.5px;letter-spacing:.1em;color:#6C8AA8;margin-block-end:18px"><a href="index.html"><span class="t" data-ar="الرئيسية" data-en="Home">الرئيسية</span></a> <span aria-hidden="true">/</span> <a href="lab.html"><span class="t" data-ar="معمل الأدوات" data-en="Tools lab">معمل الأدوات</span></a> <span aria-hidden="true">/</span> <span><span class="t" data-ar="متتبع الحالات" data-en="Case tracker">متتبع الحالات</span></span></div>
+    <div class="sec-head">
+      <p class="eyebrow"><span class="t" data-ar="متتبع الحالات" data-en="Case tracker">متتبع الحالات</span></p>
+      <h1 class="h-display" style="font-size:clamp(30px,4.3vw,52px)"><span class="t" data-ar="الحالة اللي مالهاش رقم ومسؤول واستحقاق هي اللي بتنسى" data-en="The case without a number, an owner and a due date is the one that gets forgotten">الحالة اللي مالهاش رقم ومسؤول واستحقاق هي اللي بتنسى</span></h1>
+      <p class="lead"><span class="t" data-ar="السجل بيمسك كل حالة من لحظة اكتشافها لحد إغلاقها: مين مسؤول عنها، امتى المفروض تقفل، وقعدت كام يوم. ومنه تعرف نسبة الإغلاق ومتوسط الزمن، والحالات اللي عدّت استحقاقها ولسه مفتوحة." data-en="The log holds every case from the moment it is found to the moment it closes: who owns it, when it should close, and how many days it took. From it you get the closure rate, the average time, and the cases that are past their due date and still open.">السجل بيمسك كل حالة من لحظة اكتشافها لحد إغلاقها: مين مسؤول عنها، امتى المفروض تقفل، وقعدت كام يوم. ومنه تعرف نسبة الإغلاق ومتوسط الزمن، والحالات اللي عدّت استحقاقها ولسه مفتوحة.</span></p>
+    </div>
+    
+  </div>
+</section><main id="main"><section class="section section--tight"><div class="wrap"><article class="lab__card lab__tool lab__card--wide" id="track"><div class="lab__head"><div><p class="lab__tag">04 · <span class="t" data-ar="عرّف" data-en="Define">عرّف</span></p><h3 class="lab__title"><span class="t" data-ar="متتبع الحالات" data-en="Case tracker">متتبع الحالات</span></h3></div><span class="lab__live"><span class="t" data-ar="تعمل الآن" data-en="live">تعمل الآن</span></span></div><p class="lab__desc"><span class="t" data-ar="سجل حالات بنفس أعمدة شيت التتبع: رقم وتاريخ وقسم ووصف وحالة وأولوية ومسؤول واستحقاق وإغلاق. بيحسب عدد الأيام المفتوحة لكل حالة، وبيعلم اللي عدّى استحقاقها، وبيطلع نسبة الإغلاق ومتوسط زمن الإغلاق، ومنه تقرير جاهز للطباعة. ويسحب الحالة من مسار حل المشكلة بدل ما تكتبها تاني." data-en="A case log with the same columns as the tracker sheet: number, date, department, description, status, priority, owner, due date and closure. It works out the days open for every case, flags the ones past their due date, reports the closure rate and the average time to close, and prints as a report. It also pulls a case in from the problem-solving path instead of retyping it.">سجل حالات بنفس أعمدة شيت التتبع: رقم وتاريخ وقسم ووصف وحالة وأولوية ومسؤول واستحقاق وإغلاق. بيحسب عدد الأيام المفتوحة لكل حالة، وبيعلم اللي عدّى استحقاقها، وبيطلع نسبة الإغلاق ومتوسط زمن الإغلاق، ومنه تقرير جاهز للطباعة. ويسحب الحالة من مسار حل المشكلة بدل ما تكتبها تاني.</span></p><div class="lab__body"><div data-tr-form></div><div class="vr__bar"><p class="small lab__note"><span class="t" data-ar="كل حاجة محفوظة في المتصفح ده بس: مفيش رفع ولا حساب، ولو مسحت بيانات المتصفح السجل بيروح معاها." data-en="Everything is stored in this browser only: no upload, no account. Clearing the browser data clears the log.">كل حاجة محفوظة في المتصفح ده بس: مفيش رفع ولا حساب، ولو مسحت بيانات المتصفح السجل بيروح معاها.</span></p></div><div data-tr-filters></div><div data-tr-out></div></div><div class="lab__foot"><div class="lab__acts"><button class="btn btn--sm" type="button" data-pdf><span class="t" data-ar="حمّل تقرير الحالات PDF" data-en="Download the case report PDF">حمّل تقرير الحالات PDF</span></button><button class="btn btn--ghost btn--sm" type="button" data-copy><span class="t" data-ar="انسخ القراءة" data-en="Copy the reading">انسخ القراءة</span></button><button class="btn btn--ghost btn--sm" type="button" data-print><span class="t" data-ar="اطبع" data-en="Print">اطبع</span></button></div><div class="lab__cta"><p class="lab__cta-txt"><span class="t" data-ar="متتبع الحالات جزء من معمل الأدوات. الحالة اللي بتتسجل بتاريخ ومسؤول واستحقاق هي اللي بتتقفل في ميعادها؛ واللي بتتسجل بكلام في واتساب بتتنسى." data-en="The case tracker is part of the tools lab. A case logged with a date, a named owner and a due date is the one that closes on time; the one mentioned in a chat message is the one that gets forgotten.">متتبع الحالات جزء من معمل الأدوات. الحالة اللي بتتسجل بتاريخ ومسؤول واستحقاق هي اللي بتتقفل في ميعادها؛ واللي بتتسجل بكلام في واتساب بتتنسى.</span></p><a class="btn btn--sm" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C%20%D8%AC%D8%B1%D8%A8%D8%AA%20%D9%85%D8%AA%D8%AA%D8%A8%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D9%85%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D8%BA%D9%84%D8%A7%D9%82." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="t" data-ar="تواصل معي على واتساب" data-en="Message me on WhatsApp">تواصل معي على واتساب</span></a></div></div></article></div></section><section class="section section--tight"><div class="wrap">
+  <div class="cta-band"><div class="cta-band__in">
+    <div><h2 class="h2"><span class="t" data-ar="عندك حالات مفتوحة ومحتاج سجل يمشيها للإغلاق؟" data-en="Have open cases and need a log that carries them to closure?">عندك حالات مفتوحة ومحتاج سجل يمشيها للإغلاق؟</span></h2><p><span class="t" data-ar="بنفس الأعمدة دي بنبني سجل الحالات ومتابعته الأسبوعية، وبنطلع منه تقرير الإغلاق." data-en="This is the log we build for weekly case follow-up, and the closure report comes out of it.">بنفس الأعمدة دي بنبني سجل الحالات ومتابعته الأسبوعية، وبنطلع منه تقرير الإغلاق.</span></p></div>
+    <div class="btn-row"><a class="btn" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="t" data-ar="ابدأ محادثة على واتساب" data-en="Start a WhatsApp chat">ابدأ محادثة على واتساب</span></a><a class="btn btn--ghost" href="lab.html"><span class="t" data-ar="رجوع لمعمل الأدوات" data-en="Back to the tools lab">رجوع لمعمل الأدوات</span></a></div>
+  </div></div>
+</div></section></main><footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="brand" href="index.html">
+          <span class="brand__mark brand__mark--logo"><img src="assets/img/etqan-icon.png" alt="إتقان Etqan"></span>
+          <span class="brand__txt"><span class="brand__name"><span class="t" data-ar="حمادة أحمد" data-en="Hamada Ahmed">حمادة أحمد</span></span><span class="brand__sub">Quality · Safety · Improvement</span></span>
+        </a>
+        <p><span class="t" data-ar="تدريب واستشارات في إدارة الجودة وسلامة الغذاء، وأدوات عربية بتشتغل على أرض المصنع. كل حاجة هنا مبنية على شغل حقيقي، ومن غير أرقام مش مسندة." data-en="Training and consulting in quality management and food safety, with Arabic tools built for the factory floor. Everything here comes from real work, and nothing rests on a number I cannot show.">تدريب واستشارات في إدارة الجودة وسلامة الغذاء، وأدوات عربية بتشتغل على أرض المصنع. كل حاجة هنا مبنية على شغل حقيقي، ومن غير أرقام مش مسندة.</span></p>
+        <div class="etqan-panel"><img src="assets/img/etqan-lockup.png" alt="إتقان Etqan"><span class="etqan-panel__cap"><span class="t" data-ar="ماركة منتجات حمادة أحمد" data-en="A Hamada Ahmed product brand">ماركة منتجات حمادة أحمد</span></span></div>
+      </div>
+      <div>
+        <h4><span class="t" data-ar="الكورسات" data-en="Courses">الكورسات</span></h4>
+        <div class="footer__links">
+          <a href="courses.html#cqts"><span class="t" data-ar="استراتيجي تحول الجودة" data-en="Quality Transformation Strategist">استراتيجي تحول الجودة</span></a>
+          <a href="courses.html#builder"><span class="t" data-ar="عقلية البناء" data-en="Builder&#x27;s Mindset">عقلية البناء</span></a>
+          <a href="courses.html#ps"><span class="t" data-ar="حل المشكلات الاحترافي" data-en="Professional Problem Solving">حل المشكلات الاحترافي</span></a>
+          <a href="courses.html#qtools"><span class="t" data-ar="أدوات الجودة" data-en="Quality Tools">أدوات الجودة</span></a>
+          <a href="path.html"><span class="t" data-ar="المسار التعليمي" data-en="Learning path">المسار التعليمي</span></a>
+        </div>
+      </div>
+      <div>
+        <h4><span class="t" data-ar="الأدوات والخدمات" data-en="Toolkits &amp; services">الأدوات والخدمات</span></h4>
+        <div class="footer__links">
+          <a href="tools.html#etqan"><span class="t" data-ar="حقيبة إتقان" data-en="Etqan toolkit">حقيبة إتقان</span></a>
+          <a href="tools.html#library"><span class="t" data-ar="مكتبة الأدوات العربية" data-en="Arabic reference library">مكتبة الأدوات العربية</span></a>
+          <a href="tools.html#sim"><span class="t" data-ar="أدوات المحاكاة" data-en="Simulation tools">أدوات المحاكاة</span></a>
+          <a href="tools.html#services"><span class="t" data-ar="الاستشارات" data-en="Consulting">الاستشارات</span></a>
+          <a href="dashboard.html"><span class="t" data-ar="لوحة إدارة الجودة" data-en="QMS dashboard">لوحة إدارة الجودة</span></a>
+        </div>
+      </div>
+      <div>
+        <h4><span class="t" data-ar="تواصل" data-en="Contact">تواصل</span></h4>
+        <div class="footer__links">
+          <a href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span>: <span class="num">+20 111 363 6219</span></a>
+          <a href="https://www.linkedin.com/in/hamada-ahmed2020" target="_blank" rel="noopener"><span class="t" data-ar="لينكدإن" data-en="LinkedIn">لينكدإن</span></a>
+          <a href="https://youtube.com/@hamadaahmedconsulting" target="_blank" rel="noopener"><span class="t" data-ar="يوتيوب" data-en="YouTube">يوتيوب</span></a>
+          <a href="mailto:hamada.wta@gmail.com"><span class="t" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span></a>
+          <a href="faq.html"><span class="t" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span><span class="t" data-ar="© 2026 حمادة أحمد محمد عبدالرحيم. جميع الحقوق محفوظة." data-en="© 2026 Hamada Ahmed Mohamed Abdelrahim. All rights reserved.">© 2026 حمادة أحمد محمد عبدالرحيم. جميع الحقوق محفوظة.</span></span>
+      <span class="mono">LAST UPDATE · DEC 2026</span>
+    </div>
+  </div>
+</footer>
+<a class="fab" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener" data-ar-aria-label="تواصل على واتساب" data-en-aria-label="Chat on WhatsApp"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg><span><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span></span></a>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/motion.js" defer></script>
+
+</body>
+</html>
