@@ -10,3 +10,7 @@
 .course-title-link{color:inherit;text-decoration:none}
 .course-title-link:hover{text-decoration:underline;text-underline-offset:4px}
 .course-title-link .ext{color:var(--blue);font-size:.72em;margin-inline-start:8px;vertical-align:.12em}
+
+/* course CTA that replaced the reels block */
+.course-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-block-start:26px;padding:18px 22px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.03)}
+.course-cta__t{margin:0;font-weight:600;font-size:15px;color:#cfe0ef}
