@@ -5,3 +5,8 @@
 .card--course .card__foot{position:relative;z-index:2}
 .card__open{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;color:var(--blue)}
 .card--course:hover .card__open{text-decoration:underline;text-underline-offset:3px}
+
+/* course titles on courses.html open the Focusera course page */
+.course-title-link{color:inherit;text-decoration:none}
+.course-title-link:hover{text-decoration:underline;text-underline-offset:4px}
+.course-title-link .ext{color:var(--blue);font-size:.72em;margin-inline-start:8px;vertical-align:.12em}
