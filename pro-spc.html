@@ -328,6 +328,46 @@ table.tbl tr.sum td{background:#fbfdff;font-weight:700}
   .pr-foot{font-size:9px;color:#666;border-block-start:1px solid #ddd;padding-block-start:6px;margin-block-start:8px}
 }
 
+/* ── result tabs ── */
+.res-tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:var(--sh);width:fit-content;align-self:flex-start}
+.res-tabs button{border:0;background:transparent;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted)}
+.res-tabs button.is-on{background:var(--ink-band);color:#fff}
+.res-pane{display:flex;flex-direction:column;gap:16px}
+.res-pane[hidden]{display:none}
+
+/* ── chart toolbar ── */
+.mt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block:6px 2px}
+.mt-legend{display:flex;gap:6px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:4px 10px;font-size:11px;color:var(--ink-2);font-weight:600}
+.lg.is-off{opacity:.38;text-decoration:line-through}
+.lg-d{width:14px;height:3px;border-radius:2px;display:inline-block}
+.lg-0{background:#1c6fb8} .lg-1{background:#c00000} .lg-2{background:#1a7a1a} .lg-3{background:#c00000}
+.mt-zoom{margin-inline-start:auto;display:flex;gap:4px}
+.zb{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1}
+.zb:hover{background:#f5f9fd;border-color:#cfe3f5}
+.zb-r{color:var(--accent)}
+.viewbar{font-size:11.5px;color:var(--muted);min-height:16px;font-family:var(--mono)}
+
+/* ── excluded strip ── */
+.excl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff7ed;border:1px solid #f6dcbb;
+  border-radius:10px;padding:7px 11px;margin-block:4px 2px;font-size:12px;color:#7c4a08}
+.excl-i b{font-family:var(--mono)}
+.excl-b{margin-inline-start:6px;border:1px solid #e2b877;background:#fff;border-radius:7px;padding:2px 8px;
+  font-size:11px;font-weight:700;color:#7c4a08}
+.excl-n{margin-inline-start:auto;font-size:11px;color:#a1763f}
+
+/* ── details pane ── */
+.ci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.ci{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ci .k{font:600 10.5px var(--mono);color:var(--muted-2)}
+.ci .v{font:600 20px var(--mono);color:var(--ink);direction:ltr;unicode-bidi:isolate;text-align:start}
+.ci .r{font:11px var(--mono);color:var(--muted);direction:ltr;unicode-bidi:isolate;text-align:start}
+.tbl-scroll{max-height:420px;overflow:auto}
+.row-bad td{background:#fef2f2}
+.row-b{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 8px;font-size:11px;color:var(--muted)}
+.row-b:hover{border-color:#e0b0b0;color:#b91c1c}
+
 @media(max-width:640px){
   .mt-plot{height:216px}
   .mt-plot2{height:180px}
@@ -1034,7 +1074,8 @@ var SPC = (function () {
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var state = { type: 'variable', attr: 'p', n: 5, name: 'Bolt Diameter', rules: [1,2,3,4,5,6,7,8], rows: [], npN: null, notes: [], visible: 60, hasResults: false };
+var state = { type: 'variable', attr: 'p', n: 5, name: 'Bolt Diameter', rules: [1,2,3,4,5,6,7,8], rows: [], npN: null, notes: [], visible: 60, hasResults: false, excluded: [], last: null };
+var UI = { view: null, yz: 1, hover: null, hidden: {}, drag: null, brush: null, tab: 'ov' };
 
 /* ---------- helpers ---------- */
 function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
@@ -1266,6 +1307,7 @@ function parseDelimited(text) {
 }
 function loadRows(raw) {
   state.notes = [];
+  state.excluded = [];
   var rows = raw.filter(function (r) { return r && r.some(function (c) { return String(c).trim() !== ''; }); });
   if (!rows.length) { notify('مفيش بيانات في الملف.'); return; }
   var width = Math.max.apply(null, rows.map(function (r) { return r.length; }));
@@ -1480,9 +1522,18 @@ function run() {
   if (d.partial) alerts.push({ t: 'warn', h: 'صفوف ناقصة اتشالت',
     m: d.partial + ' صف فيهم خلايا فاضية أو قيم غير رقمية (صفوف: ' + d.bad.slice(0, 8).join('، ') + (d.bad.length > 8 ? '…' : '') + ') — التحليل اتعمل على الصفوف الكاملة بس.' });
   if (d.rows.length < 2) { notify('محتاج صفين كاملين على الأقل. املأ الشبكة أو ارفع ملف.'); return; }
-  var subs = d.rows;
+  var subs = d.rows, nos = [], q;
+  for (q = 0; q < subs.length; q++) nos.push(q + 1);
+  if (state.excluded.length) {
+    var keep = [], kn = [];
+    for (q = 0; q < subs.length; q++) {
+      if (state.excluded.indexOf(q + 1) < 0) { keep.push(subs[q]); kn.push(q + 1); }
+    }
+    if (keep.length < 2) { state.excluded.pop(); notify('لازم يفضل صفين على الأقل بعد الاستبعاد.'); return; }
+    subs = keep; nos = kn;
+  }
   var dropped = 0;
-  if (W > 0 && subs.length > W) { dropped = subs.length - W; subs = subs.slice(-W); }
+  if (W > 0 && subs.length > W) { dropped = subs.length - W; subs = subs.slice(-W); nos = nos.slice(-W); }
   var n = subs[0].length;
   kind = kindFor(n);
   if (n > 1 && kind === 'imr') { notify('لوحة I-MR للقراءات المفردة: حجم المجموعة لازم يكون 1. غيّر n أو خلّي النوع «تلقائي».'); return; }
@@ -1505,7 +1556,7 @@ function run() {
     ? SPC.capability({ grand: ch.grand, sigmaW: ch.sigmaW, sdOverall: ch.sdOverall, LSL: LSL, USL: USL, target: T })
     : null;
   var ad = SPC.adTest(pooled);
-  renderVariable(ch, cap, ad, { n: n, subs: subs.length, dropped: dropped, LSL: LSL, USL: USL, alerts: alerts, chWarn: ch.warnings, pooled: pooled });
+  renderVariable(ch, cap, ad, { n: n, subs: subs.length, dropped: dropped, LSL: LSL, USL: USL, alerts: alerts, chWarn: ch.warnings, pooled: pooled, sampleNos: nos });
 }
 
 function runAttribute() {
@@ -1665,6 +1716,7 @@ function renderVariable(ch, cap, ad, meta) {
 
   h += mtCard({
     title: chartEn + ' Chart of ' + prod,
+    top: chartToolbar() + excludedStrip(),
     id: 'chartMain',
     second: ch.secondary ? { id: 'chartSec' } : null,
     testsMain: mtTests(ch.primary, isI ? 'Individuals Chart' : 'Xbar Chart'),
@@ -1687,22 +1739,21 @@ function renderVariable(ch, cap, ad, meta) {
       '</div></div>';
   }
   h += calcHTML(calcLinesVariable(ch, cap, meta));
-  $('results').innerHTML = h;
+  var dtHtml = detailsHTML(ch, cap, ad, meta);
+  $('results').innerHTML = resTabs() + '<div class="res-pane" data-pane="ov">' + h + '</div>' +
+    '<div class="res-pane" data-pane="dt" hidden>' + dtHtml + '</div>';
   $('results').style.opacity = '';
   state.hasResults = true;
 
-  var labels = []; for (var i = 0; i < ch.primary.points.length; i++) labels.push(String(i + 1));
-  drawControl('chartMain', ch.primary, labels, {
-    xTitle: isI ? 'Observation' : 'Sample Number', zones: $('ckZones').checked,
-    tipName: isI ? 'Observation' : 'Sample', seriesName: isI ? 'Individual value' : 'Sample mean'
-  });
-  if (ch.secondary) {
-    var l2 = []; for (var j = 0; j < ch.secondary.points.length; j++) l2.push(String(j + 1 + (isI ? 1 : 0)));
-    drawControl('chartSec', ch.secondary, l2, {
-      xTitle: isI ? 'Observation' : 'Sample Number', zones: $('ckZones').checked,
-      tipName: isI ? 'Observation' : 'Sample', seriesName: isI ? 'Moving range' : (ch.kind === 'xbarS' ? 'Sample StDev' : 'Sample range')
-    });
-  }
+  var labels = (meta.sampleNos && meta.sampleNos.length === ch.primary.points.length)
+    ? meta.sampleNos.map(String)
+    : ch.primary.points.map(function (_, i) { return String(i + 1); });
+  var labels2 = ch.secondary
+    ? (isI ? labels.slice(1) : labels.slice(0, ch.secondary.points.length))
+    : null;
+  state.last = { ch: ch, cap: cap, ad: ad, meta: meta, labels: labels, labels2: labels2, prod: prod, isI: isI };
+  UI.view = null; UI.yz = 1; UI.hover = null;
+  redrawCharts();
   if (cap && document.getElementById('chartCap') && meta.pooled) {
     drawHist('chartCap', meta.pooled, cap.mu, cap.sdOverall, meta.LSL, meta.USL,
       (num($('inTarget').value) || null), prod);
@@ -1715,6 +1766,7 @@ function renderVariable(ch, cap, ad, meta) {
            caps: [(isI ? 'Individuals' : 'Xbar') + ' Chart of ' + prod,
                   (isI ? 'Moving Range' : (ch.kind === 'xbarS' ? 'S' : 'R')) + ' Chart of ' + prod],
            stats: stats.filter(function (s) { return true; }), reading: readHtml };
+  applyTab();
   animNums($('results'));
   saveSoon();
 }
@@ -1869,6 +1921,26 @@ var mtPlugin = {
     var ctx = chart.ctx, ca = chart.chartArea;
     if (!ca) return;
     ctx.save();
+    if (o.sync && chart.$mt && UI.hover != null) {
+      var pos = chart.$mt.idx.indexOf(UI.hover);
+      if (pos >= 0) {
+        var hx = chart.scales.x.getPixelForValue(pos);
+        ctx.strokeStyle = 'rgba(20,20,20,.42)'; ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(hx, ca.top); ctx.lineTo(hx, ca.bottom); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(20,20,20,.55)';
+        ctx.beginPath(); ctx.arc(hx, ca.top + 3, 2.2, 0, 6.2832); ctx.fill();
+      }
+    }
+    if (UI.brush && UI.brush.id === chart.canvas.id) {
+      var bx0 = Math.max(ca.left, Math.min(UI.brush.x0, UI.brush.x1));
+      var bx1 = Math.min(ca.right, Math.max(UI.brush.x0, UI.brush.x1));
+      ctx.fillStyle = 'rgba(28,111,184,.12)';
+      ctx.fillRect(bx0, ca.top, bx1 - bx0, ca.bottom - ca.top);
+      ctx.strokeStyle = 'rgba(28,111,184,.55)'; ctx.lineWidth = 1;
+      ctx.strokeRect(bx0 + .5, ca.top + .5, bx1 - bx0, ca.bottom - ca.top);
+    }
     ctx.strokeStyle = MT.frame; ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(ca.left, ca.top); ctx.lineTo(ca.right, ca.top);
@@ -1899,80 +1971,91 @@ var mtPlugin = {
   }
 };
 
-/* ---------- control chart ---------- */
+/* ---------- interactive control chart ---------- */
+function viewIdx(k) {
+  var v = UI.view;
+  var i0 = v ? Math.max(0, v.from) : 0;
+  var i1 = v ? Math.min(k - 1, v.to) : k - 1;
+  var out = []; for (var i = i0; i <= i1; i++) out.push(i);
+  return out;
+}
 function drawControl(id, series, labels, opt) {
   opt = opt || {};
   var el = document.getElementById(id); if (!el || !window.Chart) return;
   destroyChart(id);
-  var k = series.points.length, i;
-  var ucl = series.uclArr || fill(series.ucl, k);
-  var lcl = series.lclArr || fill(series.lcl, k);
-  var cl = fill(series.cl, k);
-  var sig = series.sigmaArr || fill(series.sigma, k);
-  var inViol = {}, flag = [], circ = [], hit = [];
+  var k = series.points.length;
+  var uclA = series.uclArr || fill(series.ucl, k);
+  var lclA = series.lclArr || fill(series.lcl, k);
+  var sigA = series.sigmaArr || fill(series.sigma, k);
+  var inViol = {};
   (series.violations || []).forEach(function (v) { for (var j = v.from; j <= v.to; j++) inViol[j] = true; });
-  for (i = 0; i < k; i++) {
-    var beyond = (series.points[i] > ucl[i] || series.points[i] < lcl[i]);
-    flag.push(beyond ? MT.red : MT.blue);
-    circ.push(inViol[i] ? series.points[i] : null);
-    hit.push((series.points[i] > ucl[i] || series.points[i] < lcl[i]) ? 2 : (inViol[i] ? 1 : 0));
-  }
+  var idx = viewIdx(k);
+  var L = idx.map(function (i) { return labels[i]; });
+  var P = idx.map(function (i) { return series.points[i]; });
+  var U = idx.map(function (i) { return uclA[i]; });
+  var LO = idx.map(function (i) { return lclA[i]; });
+  var C = idx.map(function () { return series.cl; });
+  var flag = idx.map(function (i) { return (series.points[i] > uclA[i] || series.points[i] < lclA[i]) ? MT.red : MT.blue; });
+  var circ = idx.map(function (i) { return inViol[i] ? series.points[i] : null; });
+
   var ds = [];
   if (opt.zones && series.sigma > 0) {
-    var mk = function (m) {
-      var arr = [];
-      for (var j = 0; j < k; j++) arr.push(series.cl + m * (series.sigmaArr ? series.sigmaArr[j] : series.sigma));
-      return arr;
-    };
     [1, -1, 2, -2].forEach(function (m) {
-      ds.push({ label: '_z' + m, data: mk(m), borderColor: 'rgba(120,120,120,.35)', borderWidth: 1,
-                borderDash: [2, 4], pointRadius: 0, fill: false, tension: 0, order: 5 });
+      ds.push({ label: '_z' + m, data: idx.map(function (i) { return series.cl + m * sigA[i]; }),
+        borderColor: 'rgba(120,120,120,.32)', borderWidth: 1, borderDash: [2, 4],
+        pointRadius: 0, fill: false, tension: 0, order: 5 });
     });
   }
-  ds.push({ label: 'LCL', data: lcl, borderColor: MT.red, borderWidth: 1.1, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0, order: 4 });
-  ds.push({ label: 'UCL', data: ucl, borderColor: MT.red, borderWidth: 1.1, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0, order: 4 });
-  ds.push({ label: 'CL', data: cl, borderColor: MT.green, borderWidth: 1.3, pointRadius: 0, fill: false, tension: 0, order: 4 });
-  ds.push({ label: opt.seriesName || 'value', data: series.points, borderColor: MT.blue, borderWidth: 1,
-            pointBackgroundColor: flag, pointBorderColor: flag, pointBorderWidth: 0,
-            pointRadius: flag.map(function (c) { return c === MT.red ? 3.4 : 2.6; }),
-            pointHoverRadius: 5, fill: false, tension: 0, order: 2, _hit: hit });
+  ds.push({ label: 'LCL', data: LO, borderColor: MT.red, borderWidth: 1.1, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0, order: 4 });
+  ds.push({ label: 'UCL', data: U, borderColor: MT.red, borderWidth: 1.1, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0, order: 4 });
+  ds.push({ label: 'CL', data: C, borderColor: MT.green, borderWidth: 1.3, pointRadius: 0, fill: false, tension: 0, order: 4 });
+  ds.push({ label: opt.seriesName || 'value', data: P, borderColor: MT.blue, borderWidth: 1,
+    pointBackgroundColor: flag, pointBorderColor: flag, pointBorderWidth: 0,
+    pointRadius: flag.map(function (c) { return c === MT.red ? 3.4 : 2.6; }),
+    pointHoverRadius: 5.5, pointHoverBorderWidth: 2, pointHoverBorderColor: '#fff',
+    fill: false, tension: 0, order: 2 });
   ds.push({ label: '_circle', data: circ, borderColor: MT.red, borderWidth: 1.2,
-            pointBackgroundColor: 'rgba(0,0,0,0)', pointBorderColor: MT.red, pointBorderWidth: 1.2,
-            pointRadius: circ.map(function (v) { return v === null ? 0 : 6.5; }), pointHoverRadius: 0,
-            showLine: false, fill: false, order: 1 });
+    pointBackgroundColor: 'rgba(0,0,0,0)', pointBorderColor: MT.red, pointBorderWidth: 1.2,
+    pointRadius: circ.map(function (v) { return v === null ? 0 : 6.5; }), pointHoverRadius: 0,
+    showLine: false, fill: false, order: 1 });
 
-  var lim = [{ v: series.ucl, c: MT.red }, { v: series.cl, c: MT.green }, { v: series.lcl, c: MT.red }];
-  if (series.uclArr) lim[0].v = series.uclArr[k - 1];
-  if (series.lclArr) lim[2].v = series.lclArr[k - 1];
+  var lim = [{ v: uclA[idx[idx.length - 1]], c: MT.red }, { v: series.cl, c: MT.green }, { v: lclA[idx[idx.length - 1]], c: MT.red }];
+  var yMin, yMax;
+  if (UI.yz > 1) {
+    var all = P.concat(U).concat(LO).filter(function (x) { return typeof x === 'number'; });
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    var mid = (mn + mx) / 2, half = (mx - mn) / 2 / UI.yz;
+    yMin = mid - half; yMax = mid + half;
+  }
 
-  charts[id] = new Chart(el.getContext('2d'), {
+  var cfg = {
     type: 'line',
-    data: { labels: labels, datasets: ds },
+    data: { labels: L, datasets: ds },
     plugins: [mtPlugin],
     options: {
-      responsive: true, maintainAspectRatio: false, animation: { duration: 420 },
+      responsive: true, maintainAspectRatio: false, animation: { duration: 260 },
       layout: { padding: { top: 26, right: 62, bottom: 24, left: 2 } },
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: false },
-        mt: { title: opt.title, xTitle: opt.xTitle || 'Sample Number', limits: lim },
+        mt: { title: opt.title, xTitle: opt.xTitle || 'Sample Number', limits: lim, sync: true },
         tooltip: {
           backgroundColor: 'rgba(255,255,255,.98)', titleColor: '#111', bodyColor: '#333',
           borderColor: '#c9c9c9', borderWidth: 1, padding: 9, displayColors: false,
+          rtl: true, textDirection: 'rtl', titleAlign: 'right', bodyAlign: 'right', caretPadding: 8,
           titleFont: { family: MTF, size: 11.5, weight: 'bold' }, bodyFont: { family: MTF, size: 11 },
           callbacks: {
             title: function (it) { return (opt.tipName || 'Sample') + ' ' + it[0].label; },
             label: function (c) {
-              var dsIdx = c.datasetIndex, base = ds.length - 2;
-              if (dsIdx !== base) return null;
-              var j = c.dataIndex, v = series.points[j];
-              var s = sig[j] || 0;
-              var z = s > 0 ? (v - series.cl) / s : 0;
-              var out = [mtNum(v) + (opt.unit ? ' ' + opt.unit : '')];
-              if (s > 0) out.push('z = ' + (z >= 0 ? '+' : '') + z.toFixed(2));
-              out.push('UCL ' + mtNum(ucl[j]) + ' · CL ' + mtNum(series.cl) + ' · LCL ' + mtNum(lcl[j]));
-              if (hit[j] === 2) out.push('● beyond control limit');
-              else if (hit[j] === 1) out.push('● test failed');
+              var base = ds.length - 2;
+              if (c.datasetIndex !== base) return null;
+              var j = c.dataIndex, fi = idx[j];
+              var val = series.points[fi], s = sigA[fi] || 0;
+              var z = s > 0 ? (val - series.cl) / s : 0;
+              var out = [mtNum(val) + (opt.unit ? ' ' + opt.unit : '')];
+              if (s > 0) out.push('الانحراف عن المركز: ' + (z >= 0 ? '+' : '') + z.toFixed(2) + 'σ');
+              out.push('UCL ' + mtNum(uclA[fi]) + ' · CL ' + mtNum(series.cl) + ' · LCL ' + mtNum(lclA[fi]));
+              out.push(inViol[fi] ? (val > uclA[fi] || val < lclA[fi] ? '✖ خارج حد الضبط' : '✖ قاعدة فاشلة') : '✓ داخل الحدود');
               return out;
             }
           }
@@ -1982,13 +2065,158 @@ function drawControl(id, series, labels, opt) {
         x: { grid: { display: false }, border: { color: MT.frame },
              ticks: { color: '#333', font: { family: MTF, size: 10 }, maxTicksLimit: 14, maxRotation: 0, autoSkip: true } },
         y: { position: 'left', grid: { color: MT.grid, drawTicks: false }, border: { color: MT.frame },
+             min: yMin, max: yMax,
              ticks: { color: '#333', font: { family: MTF, size: 10 }, padding: 5,
-                      callback: function (v) {
-                        var d = decFor(this.max - this.min);
-                        return (+v).toFixed(d);
-                      } } }
+                      callback: function (v) { return (+v).toFixed(decFor(this.max - this.min)); } } }
       }
     }
+  };
+  var chart = new Chart(el.getContext('2d'), cfg);
+  chart.$mt = { series: series, labels: labels, idx: idx, opt: opt };
+  charts[id] = chart;
+  attachChartUI(id, el, chart, series, labels, idx, opt);
+}
+
+/* ---------- hover sync, zoom, brush, pan, point click ---------- */
+function redrawCharts() {
+  var S = state.last; if (!S) return;
+  var isI = S.ch.kind === 'imr';
+  drawControl('chartMain', S.ch.primary, S.labels, {
+    xTitle: isI ? 'Observation' : 'Sample Number', zones: $('ckZones').checked,
+    tipName: isI ? 'Observation' : 'Sample', seriesName: isI ? 'Individual value' : 'Sample mean'
+  });
+  if (S.ch.secondary) drawControl('chartSec', S.ch.secondary, S.labels2, {
+    xTitle: isI ? 'Observation' : 'Sample Number', zones: $('ckZones').checked,
+    tipName: isI ? 'Observation' : 'Sample', seriesName: isI ? 'Moving range' : (S.ch.kind === 'xbarS' ? 'Sample StDev' : 'Sample range')
+  });
+  applyLegendState();
+  updateViewBar();
+}
+function applyLegendState() {
+  ['chartMain', 'chartSec'].forEach(function (id) {
+    var c = charts[id]; if (!c) return;
+    c.data.datasets.forEach(function (d, i) {
+      if (UI.hidden[d.label]) c.setDatasetVisibility(i, false);
+    });
+    c.update('none');
+  });
+}
+function toggleSeries(label) {
+  UI.hidden[label] = !UI.hidden[label];
+  ['chartMain', 'chartSec'].forEach(function (id) {
+    var c = charts[id]; if (!c) return;
+    c.data.datasets.forEach(function (d, i) { if (d.label === label) c.setDatasetVisibility(i, !UI.hidden[label]); });
+    c.update('none');
+  });
+  updateLegendChips();
+  saveSoon();
+}
+function updateLegendChips() {
+  var box = $('mtLegend'); if (!box) return;
+  [].forEach.call(box.querySelectorAll('[data-ser]'), function (b) {
+    b.classList.toggle('is-off', !!UI.hidden[b.dataset.ser]);
+  });
+}
+function updateViewBar() {
+  var el = $('viewBar'); if (!el) return;
+  var k = state.last ? state.last.ch.primary.points.length : 0;
+  var idx = viewIdx(k);
+  var txt = idx.length === k ? 'كل العينات (' + k + ')' :
+    'عرض ' + state.last.labels[idx[0]] + ' – ' + state.last.labels[idx[idx.length - 1]] + ' (' + idx.length + ' من ' + k + ')';
+  if (UI.yz > 1) txt += ' · تكبير رأسي ×' + UI.yz.toFixed(1);
+  el.innerHTML = '<span>' + txt + '</span>';
+  var rb = $('btnResetView'); if (rb) rb.style.display = (UI.view || UI.yz > 1) ? '' : 'none';
+}
+function zoomX(f, anchor) {
+  var S = state.last; if (!S) return;
+  var k = S.ch.primary.points.length;
+  var v = UI.view || { from: 0, to: k - 1 };
+  var span = v.to - v.from;
+  var ns = Math.round(span / f);
+  if (ns >= k - 1) { UI.view = null; redrawCharts(); return; }
+  ns = Math.max(3, ns);
+  var a = (anchor == null) ? (v.from + v.to) / 2 : anchor;
+  var from = Math.round(a - ns / 2);
+  from = Math.max(0, Math.min(k - 1 - ns, from));
+  UI.view = { from: from, to: from + ns };
+  redrawCharts();
+}
+function zoomY(f) {
+  UI.yz = Math.max(1, Math.min(8, UI.yz * f));
+  redrawCharts();
+}
+function panX(delta) {
+  var S = state.last; if (!S) return;
+  var k = S.ch.primary.points.length;
+  var v = UI.view; if (!v) return;
+  var span = v.to - v.from;
+  var from = Math.max(0, Math.min(k - 1 - span, v.from + delta));
+  UI.view = { from: from, to: from + span };
+  redrawCharts();
+}
+function resetView() { UI.view = null; UI.yz = 1; redrawCharts(); }
+
+function attachChartUI(id, el, chart, series, labels, idx, opt) {
+  el.style.cursor = 'crosshair';
+  el.onmousemove = function (e) {
+    if (UI.drag) return;
+    var pts = chart.getElementsAtEventForMode(e, 'index', { intersect: false }, false);
+    var j = pts.length ? pts[0].index : null;
+    var full = j == null ? null : idx[j];
+    if (full !== UI.hover) { UI.hover = full; Object.keys(charts).forEach(function (c) { try { charts[c].draw(); } catch (x) {} }); }
+  };
+  el.onmouseleave = function () {
+    if (UI.hover !== null) { UI.hover = null; Object.keys(charts).forEach(function (c) { try { charts[c].draw(); } catch (x) {} }); }
+  };
+  el.onclick = function (e) {
+    if (UI.moved) { UI.moved = false; return; }
+    var pts = chart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, false);
+    if (!pts.length) return;
+    var fi = idx[pts[0].index];
+    excludeSample(+labels[fi]);
+  };
+  el.ondblclick = function () { resetView(); };
+  el.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    var r = el.getBoundingClientRect();
+    var px = e.clientX - r.left;
+    var v = chart.scales.x.getValueForPixel(px);
+    var j = Math.round(v);
+    var fi = idx[Math.max(0, Math.min(idx.length - 1, j))];
+    zoomX(e.deltaY < 0 ? 1.6 : 0.62, fi);
+  }, { passive: false });
+  el.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    var r = el.getBoundingClientRect();
+    UI.drag = { x0: e.clientX - r.left, x1: e.clientX - r.left, alt: e.altKey, id: id };
+    UI.moved = false;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!UI.drag || UI.drag.id !== id) return;
+    var r = el.getBoundingClientRect();
+    UI.drag.x1 = e.clientX - r.left;
+    if (Math.abs(UI.drag.x1 - UI.drag.x0) > 3) UI.moved = true;
+    if (!UI.drag.alt) { UI.brush = { id: id, x0: UI.drag.x0, x1: UI.drag.x1 }; }
+    try { chart.draw(); } catch (x) {}
+  });
+  window.addEventListener('mouseup', function (e) {
+    if (!UI.drag || UI.drag.id !== id) return;
+    var d = UI.drag; UI.drag = null; UI.brush = null;
+    if (!d) return;
+    var area = chart.chartArea;
+    if (d.alt) {
+      var perPx = idx.length / (area.right - area.left);
+      panX(Math.round(-(d.x1 - d.x0) * perPx));
+      return;
+    }
+    if (Math.abs(d.x1 - d.x0) < 6) { try { chart.draw(); } catch (x) {} return; }
+    var a = Math.min(d.x0, d.x1), b = Math.max(d.x0, d.x1);
+    var va = chart.scales.x.getValueForPixel(a), vb = chart.scales.x.getValueForPixel(b);
+    var ja = Math.max(0, Math.round(va)), jb = Math.min(idx.length - 1, Math.round(vb));
+    if (jb - ja >= 2) { UI.view = { from: idx[ja], to: idx[jb] }; }
+    redrawCharts();
   });
 }
 
@@ -2034,6 +2262,7 @@ function mtCard(opt) {
   var h = '<div class="mt-card">';
   h += '<div class="mt-title">' + opt.title + '</div>';
   if (opt.sub) h += '<div class="mt-sub">' + opt.sub + '</div>';
+  if (opt.top) h += opt.top;
   h += '<div class="mt-plot"><canvas id="' + opt.id + '"></canvas></div>';
   if (opt.second) h += '<div class="mt-plot mt-plot2"><canvas id="' + opt.second.id + '"></canvas></div>';
   if (opt.testsMain) h += opt.testsMain;
@@ -2504,6 +2733,7 @@ function restore(s) {
   run();
 }
 function loadSample() {
+  state.excluded = [];
   state.type = 'variable'; state.attr = 'p'; state.n = 5;
   state.name = 'Bolt Diameter';
   state.rows = SAMPLE.map(function (r) { return r.map(function (v) { return v.toFixed(3); }); });
@@ -2528,6 +2758,154 @@ function boot() {
     if (e.target.closest('.side')) saveSoon();
   });
 }
+
+
+/* ---------- point exclusion ---------- */
+function excludeSample(no) {
+  if (!no) return;
+  if (state.excluded.indexOf(no) >= 0) return;
+  state.excluded.push(no);
+  state.excluded.sort(function (a, b) { return a - b; });
+  run();
+}
+function restoreSample(no) {
+  state.excluded = state.excluded.filter(function (x) { return x !== no; });
+  run();
+}
+function excludedStrip() {
+  if (!state.excluded.length) return '';
+  return '<div class="excl">' +
+    state.excluded.map(function (n) {
+      return '<span class="excl-i">النقطة <b>' + n + '</b> مستبعدة من الحساب ' +
+        '<button type="button" class="excl-b" data-restore="' + n + '">رجّعها</button></span>';
+    }).join('') +
+    '<span class="excl-n">الحدود والإحصاءات محسوبة من جديد بعد الاستبعاد</span></div>';
+}
+
+/* ---------- confidence intervals ---------- */
+function chi2inv(p, df) {
+  var z = SPC.ninv(p);
+  var t = 1 - 2 / (9 * df) + z * Math.sqrt(2 / (9 * df));
+  return df * t * t * t;
+}
+function cpCI(cp, n, a) {
+  if (!(cp > 0) || !(n > 2)) return null;
+  var df = n - 1;
+  return [cp * Math.sqrt(chi2inv(a / 2, df) / df), cp * Math.sqrt(chi2inv(1 - a / 2, df) / df)];
+}
+function cpkCI(cpk, n, a) {
+  if (!(cpk > 0) || !(n > 2)) return null;
+  var z = SPC.ninv(1 - a / 2);
+  var se = cpk * Math.sqrt(1 / (9 * n * cpk * cpk) + 1 / (2 * (n - 1)));
+  return [cpk - z * se, cpk + z * se];
+}
+
+/* ---------- details pane ---------- */
+function detailsHTML(ch, cap, ad, meta) {
+  var isI = ch.kind === 'imr';
+  var n = meta.sampleNos ? meta.sampleNos.length : ch.k;
+  var N = ch.totalObs;
+  var h = '<div class="card"><div class="card-h"><span class="dot" style="background:#0ea5e9"></span>فترات الثقة 95%' +
+    '<span class="hint">Confidence intervals</span></div><div class="card-b">';
+  if (cap) {
+    var cpI = cap.Cp !== null ? cpCI(cap.Cp, N, 0.05) : null;
+    var cpkI = cap.Cpk !== null ? cpkCI(cap.Cpk, N, 0.05) : null;
+    h += '<div class="ci-grid">' +
+      [['Cp', cap.Cp, cpI], ['Cpk', cap.Cpk, cpkI]].map(function (r) {
+        return '<div class="ci"><span class="k">' + r[0] + '</span><span class="v">' + f(r[1], 3) + '</span>' +
+          '<span class="r">' + (r[2] ? f(r[2][0], 3) + ' – ' + f(r[2][1], 3) : '—') + '</span></div>';
+      }).join('') + '</div>';
+    h += '<div class="note">Cp: فترة مبنية على توزيع χ² بدرجات حرية N−1. Cpk: تقريب Bissell (خطأ معياري نسبي). ' +
+      'N = ' + N + ' قيمة. الفترة بتضيق مع زيادة البيانات — لو الحد الأدنى أقل من 1.33 فالقدرة مش مؤكدة إحصائيًا.</div>';
+  } else {
+    h += '<div class="note">مفيش حدود مواصفة، فمفيش فترات ثقة للقدرة.</div>';
+  }
+  h += '</div></div>';
+
+  h += '<div class="card"><div class="card-h"><span class="dot" style="background:#7c3aed"></span>مقارنة داخل/كلي' +
+    '<span class="hint">Within vs overall</span></div><div class="card-b">' +
+    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>المؤشر</th><th>داخل المجموعة</th><th>كلي</th><th>الفرق</th></tr></thead><tbody>';
+  h += '<tr><td>الانحراف المعياري</td><td class="n">' + f(ch.sigmaW, 5) + '</td><td class="n">' + f(ch.sdOverall, 5) + '</td><td class="n">' +
+    (ch.sigmaW > 0 ? f((ch.sdOverall / ch.sigmaW - 1) * 100, 1) + '%' : '—') + '</td></tr>';
+  if (cap) {
+    h += '<tr><td>Cp / Pp</td><td class="n">' + f(cap.Cp, 3) + '</td><td class="n">' + f(cap.Pp, 3) + '</td><td class="n">' + f(cap.Pp - cap.Cp, 3) + '</td></tr>';
+    h += '<tr><td>Cpk / Ppk</td><td class="n">' + f(cap.Cpk, 3) + '</td><td class="n">' + f(cap.Ppk, 3) + '</td><td class="n">' + f(cap.Ppk - cap.Cpk, 3) + '</td></tr>';
+  }
+  h += '</tbody></table></div>' +
+    '<div class="note">لو الفرق كبير (> 20%)، معناها إن التغيّر بين المجموعات أكبر من التغيّر جواها: انزياح زمني أو خلط مصادر — ' +
+    'وده اللي بيخلي Ppk أقل من Cpk.</div></div></div>';
+
+  h += '<div class="card"><div class="card-h"><span class="dot" style="background:#0f9d76"></span>جدول العينات' +
+    '<span class="hint">Sample table</span></div><div class="card-b">' +
+    '<div class="tbl-wrap tbl-scroll"><table class="tbl"><thead><tr><th>#</th><th>' +
+    (isI ? 'x' : 'x̄') + '</th><th>' + (isI ? 'MR' : (ch.kind === 'xbarS' ? 'S' : 'R')) + '</th><th>z</th><th>الحالة</th><th></th></tr></thead><tbody>';
+  var inViol = {};
+  (ch.primary.violations || []).forEach(function (v) { for (var j = v.from; j <= v.to; j++) inViol[j] = true; });
+  var k = ch.primary.points.length;
+  for (var i = 0; i < k; i++) {
+    var s = ch.primary.sigmaArr ? ch.primary.sigmaArr[i] : ch.primary.sigma;
+    var z = s > 0 ? (ch.primary.points[i] - ch.primary.cl) / s : 0;
+    var beyond = ch.primary.points[i] > (ch.primary.uclArr ? ch.primary.uclArr[i] : ch.primary.ucl) ||
+                 ch.primary.points[i] < (ch.primary.lclArr ? ch.primary.lclArr[i] : ch.primary.lcl);
+    var st = beyond ? '<span class="badge bad">خارج الحد</span>' :
+             inViol[i] ? '<span class="badge warn">قاعدة فاشلة</span>' : '<span class="badge ok">داخل</span>';
+    var no = meta.sampleNos ? meta.sampleNos[i] : (i + 1);
+    h += '<tr' + (beyond ? ' class="row-bad"' : '') + '><td class="n">' + no + '</td><td class="n">' + f(ch.primary.points[i], 4) + '</td>' +
+      '<td class="n">' + (ch.secondary ? f(ch.secondary.points[i], 4) : '—') + '</td>' +
+      '<td class="n">' + (z >= 0 ? '+' : '') + f(z, 2) + '</td><td>' + st + '</td>' +
+      '<td><button type="button" class="row-b" data-excl="' + no + '" title="استبعد العينة من الحساب">استبعاد</button></td></tr>';
+  }
+  h += '</tbody></table></div><div class="note">z = (القيمة − الخط المركزي) ÷ الانحراف المعياري المستخدم في قواعد اللوحة.</div></div></div>';
+  return h;
+}
+
+/* ---------- toolbar + legend ---------- */
+function chartToolbar() {
+  return '<div class="mt-bar">' +
+    '<div class="mt-legend" id="mtLegend">' +
+      ['Sample mean', 'UCL', 'CL', 'LCL'].map(function (s, i) {
+        var lab = ['القيم', 'حد أعلى', 'خط مركزي', 'حد أدنى'][i];
+        return '<button type="button" class="lg" data-ser="' + s + '"><i class="lg-d lg-' + i + '"></i>' + lab + '</button>';
+      }).join('') +
+    '</div>' +
+    '<div class="mt-zoom">' +
+      '<button type="button" class="zb" data-zoom="xout" title="تصغير أفقي">−</button>' +
+      '<button type="button" class="zb" data-zoom="xin" title="تكبير أفقي">+</button>' +
+      '<button type="button" class="zb" data-zoom="yin" title="تكبير رأسي">↕</button>' +
+      '<button type="button" class="zb zb-r" id="btnResetView" data-zoom="reset" title="رجوع للحجم الأصلي">↺</button>' +
+    '</div></div>' +
+    '<div class="viewbar" id="viewBar"></div>';
+}
+
+/* ---------- result tabs ---------- */
+function resTabs() {
+  return '<div class="res-tabs"><button type="button" data-tab="ov" class="is-on">نظرة عامة</button>' +
+    '<button type="button" data-tab="dt">تفاصيل العينات والقدرة</button></div>';
+}
+function applyTab() {
+  var tabs = document.querySelectorAll('#results .res-tabs button');
+  if (!tabs.length) return;
+  [].forEach.call(tabs, function (b) { b.classList.toggle('is-on', b.dataset.tab === UI.tab); });
+  [].forEach.call(document.querySelectorAll('#results .res-pane'), function (p) {
+    p.hidden = (p.dataset.pane !== UI.tab);
+  });
+  if (UI.tab === 'ov' && state.last) { redrawCharts(); }
+}
+
+/* ---------- delegated UI events ---------- */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-tab],[data-excl],[data-restore],[data-zoom],[data-ser]') : null;
+  if (!t) return;
+  if (t.dataset.tab) { UI.tab = t.dataset.tab; applyTab(); saveSoon(); return; }
+  if (t.dataset.excl) { excludeSample(+t.dataset.excl); return; }
+  if (t.dataset.restore) { restoreSample(+t.dataset.restore); return; }
+  if (t.dataset.ser) { toggleSeries(t.dataset.ser); return; }
+  var z = t.dataset.zoom;
+  if (z === 'xin') zoomX(1.7);
+  else if (z === 'xout') zoomX(0.6);
+  else if (z === 'yin') zoomY(1.6);
+  else if (z === 'reset') resetView();
+});
 
 boot();
 $('btnReport').addEventListener('click', buildReport);
