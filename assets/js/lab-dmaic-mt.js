@@ -110,7 +110,7 @@
       extra: T('الحقول بتتحفظ على جهازك (localStorage) وتفضل موجودة لما ترجع.', 'Fields are saved on your device (localStorage) and stay when you come back.')
     });
     MT.panel.calc('#dmCalc', PH.map(function (p, i) {
-      return '<b>' + p.k + '</b> — ' + (MT.isEn() ? p.en : p.ar) + ': ' + perPhase[i].c + ' من ' + perPhase[i].n + ' (' + perPhase[i].pct + '٪)';
+      return '<b>' + p.k + '</b> — ' + (MT.isEn() ? p.en : p.ar) + ': ' + perPhase[i].c + T(' من ', ' of ') + perPhase[i].n + ' (' + perPhase[i].pct + T('٪', '%') + ')';
     }).concat([T('الانتقال للمرحلة التالية مسموح فقط لما المرحلة الحالية توصل ١٠٠٪.', 'Moving to the next phase is allowed only when the current one reaches 100%.')]), T('البوابات', 'The gates'));
   }
   function showPhase() {
@@ -254,8 +254,8 @@
       extra: T('لوحة الضبط هنا على بيانات ما بعد التحسين فقط — الحدود القديمة مش صالحة للحكم على عملية اتغيرت.', 'The chart uses post-improvement data only; the old limits cannot judge a process that has changed.')
     });
     MT.panel.calc('#dmCalc4', [
-      't = (x̄ بعد − x̄ قبل) / √(s₁²/n₁ + s₂²/n₂) = ' + f(r.diff, 4) + ' / ' + f(r.se, 4) + ' = ' + f(r.t, 4) + '   ·   p = ' + p4(r.p),
-      'لوحة I: x̄ = ' + f(ch.mean, 3) + '   ·   MR̄ = ' + f(ch.mrbar, 3) + '   ·   σ̂ = ' + f(ch.sigma, 3),
+      T('t = (x̄ بعد − x̄ قبل) / √(s₁²/n₁ + s₂²/n₂) = ', 't = (x̄ after − x̄ before) / √(s₁²/n₁ + s₂²/n₂) = ') + f(r.diff, 4) + ' / ' + f(r.se, 4) + ' = ' + f(r.t, 4) + '   ·   p = ' + p4(r.p),
+      T('لوحة I: x̄ = ', 'I chart: x̄ = ') + f(ch.mean, 3) + '   ·   MR̄ = ' + f(ch.mrbar, 3) + '   ·   σ̂ = ' + f(ch.sigma, 3),
       'UCL = x̄ + 2.66 × MR̄ = ' + f(ch.ucl, 3) + '   ·   LCL = ' + f(Math.max(0, ch.lcl), 3)
     ], T('الحساب', 'The arithmetic'));
   }
@@ -313,6 +313,11 @@
     host.setAttribute('data-bound', '1');
     buildPhases();
     load();
+    var pe = $('#dmPareto'), pn = $('#dmParetoN');
+    if (pe && !pe.value) pe.value = MT.lang() === 'en'
+      ? 'Contamination\nOverweight\nColour mismatch\nMoisture\nDamaged packaging\nOther'
+      : 'شوائب\nوزن زائد\nلون غير مطابق\nرطوبة\nتغليف تالف\nأخرى';
+    if (pn && !pn.value) pn.value = '48 26 14 9 5 3';
     showPhase();
     host.addEventListener('input', function (e) {
       if (e.target.id === 'dmBaseD') st.baseD = +e.target.value || 0;
@@ -328,6 +333,7 @@
     host.addEventListener('change', function (e) {
       if (e.target.id === 'dmShift') { st.shift = e.target.checked; render(); }
     });
+    MT.langSwitch('#dmLangBar');
     MT.tabs('#dmTabs', function (name) { st.tab = name; render(); });
     ['dmPareto', 'dmParetoN', 'dmBefore', 'dmAfter'].forEach(function (id) {
       var el = $('#' + id);

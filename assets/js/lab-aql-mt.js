@@ -225,12 +225,12 @@
     });
 
     MT.panel.calc('#aqlCalc', [
-      'البحث عن أصغر n يحقق: Pa(AQL) ≥ 1−α = ' + f(1 - st.alpha, 2) + ' و Pa(RQL) ≤ β = ' + f(st.beta, 2),
-      'النتيجة: n = <b>' + pl.n + '</b>   ·   c = <b>' + pl.c + '</b>',
+      T('البحث عن أصغر n يحقق: Pa(AQL) ≥ 1−α = ', 'Smallest n meeting Pa(AQL) ≥ 1−α = ') + f(1 - st.alpha, 2) + T(' و Pa(RQL) ≤ β = ', ' and Pa(RQL) ≤ β = ') + f(st.beta, 2),
+      T('النتيجة: n = <b>', 'Result: n = <b>') + pl.n + '</b>   ·   c = <b>' + pl.c + '</b>',
       'Pa(AQL) = P(X ≤ ' + pl.c + ' | n = ' + pl.n + ', p = ' + f(aql, 4) + ') = ' + f(pl.paAql, 4),
       'Pa(RQL) = P(X ≤ ' + pl.c + ' | n = ' + pl.n + ', p = ' + f(rql, 4) + ') = ' + f(pl.paRql, 4),
       'AOQ(p) = Pa(p) × p × (N − n)/N   ·   ATI(p) = n + (1 − Pa)(N − n)',
-      'التوزيع المستخدم: ' + (st.dist === 'hyper' ? 'فائق الهندسة (دفعة محدودة N = ' + f(st.lot, 0) + ')' : 'ذو الحدين (عملية مستمرة)')
+      T('التوزيع المستخدم: ', 'Distribution used: ') + (st.dist === 'hyper' ? T('فائق الهندسة (دفعة محدودة N = ', 'hypergeometric (finite lot N = ') + f(st.lot, 0) + ')' : T('ذو الحدين (عملية مستمرة)', 'binomial (ongoing process)'))
     ], T('كيف اتحددت الخطة', 'How the plan was found'));
 
     referenceTable(pl);
@@ -308,10 +308,10 @@
         'The double plan is harder to run: the inspector must know when to stop after the first sample and not reopen it without a reason.')
     });
     MT.panel.calc('#aqlCalcD', [
-      'Pa = P(d₁ ≤ c₁) + Σ P(d₁ = i) × P(d₂ ≤ c₂ − i)  حيث i من c₁+1 إلى r₁−1',
-      'P(الاستمرار) = P(c₁ < d₁ < r₁)   ·   ASN = n₁ + n₂ × P(الاستمرار)',
-      'عند AQL: Pa = ' + f(paA, 4) + '   ·   ASN = ' + f(asnA, 2),
-      'عند RQL: Pa = ' + f(paR, 4) + '   ·   ASN = ' + f(pl.asn(rql), 2)
+      T('Pa = P(d₁ ≤ c₁) + Σ P(d₁ = i) × P(d₂ ≤ c₂ − i)  حيث i من c₁+1 إلى r₁−1', 'Pa = P(d₁ ≤ c₁) + Σ P(d₁ = i) × P(d₂ ≤ c₂ − i), i from c₁+1 to r₁−1'),
+      T('P(الاستمرار) = P(c₁ < d₁ < r₁)   ·   ASN = n₁ + n₂ × P(الاستمرار)', 'P(continue) = P(c₁ < d₁ < r₁)   ·   ASN = n₁ + n₂ × P(continue)'),
+      T('عند AQL: Pa = ', 'At the AQL: Pa = ') + f(paA, 4) + '   ·   ASN = ' + f(asnA, 2),
+      T('عند RQL: Pa = ', 'At the RQL: Pa = ') + f(paR, 4) + '   ·   ASN = ' + f(pl.asn(rql), 2)
     ], T('الحساب', 'The arithmetic'));
   }
 
@@ -367,10 +367,10 @@
         'ASN here is computed at the AQL; at worse quality it approaches the sum of all three stages.')
     });
     MT.panel.calc('#aqlCalcM', [
-      'المرحلة i: عينة n، قبول لو مجموع المعيب ≤ cᵢ، رفض لو ≥ cᵢ+1، غير كده المرحلة اللي بعدها',
-      'Pa محسوبة باحتمال كل مسار: توزيع ذو الحدين لكل مرحلة، مع ترحيل الحالات غير المحسومة',
-      'عند AQL: Pa = ' + f(paA, 4) + '   ·   ASN = ' + f(asnA, 2),
-      'عند RQL: Pa = ' + f(paR, 4) + '   ·   ASN = ' + f(pl.asn(rql), 2)
+      T('المرحلة i: عينة n، قبول لو مجموع المعيب ≤ cᵢ، رفض لو ≥ cᵢ+1، غير كده المرحلة اللي بعدها', 'Stage i: sample n, accept when cumulative defectives ≤ cᵢ, reject at ≥ cᵢ+1, otherwise the next stage'),
+      T('Pa محسوبة باحتمال كل مسار: توزيع ذو الحدين لكل مرحلة، مع ترحيل الحالات غير المحسومة', 'Pa is summed over every path: a binomial at each stage, carrying undecided cases forward'),
+      T('عند AQL: Pa = ', 'At the AQL: Pa = ') + f(paA, 4) + '   ·   ASN = ' + f(asnA, 2),
+      T('عند RQL: Pa = ', 'At the RQL: Pa = ') + f(paR, 4) + '   ·   ASN = ' + f(pl.asn(rql), 2)
     ], T('الحساب', 'The arithmetic'));
   }
 
@@ -464,6 +464,7 @@
     host.addEventListener('change', function (e) {
       if (e.target.matches('input,select')) { readInputs(); render(); }
     });
+    MT.langSwitch('#aqlLangBar');
     MT.tabs('#aqlTabs', function (name) { st.tab = name; render(); });
     var obs = $('#aqlObs');
     if (obs && window.DataInput) {

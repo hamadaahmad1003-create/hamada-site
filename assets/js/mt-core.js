@@ -20,13 +20,42 @@
   /* ───────────────────────── numbers ───────────────────────── */
   function n(v) { return typeof v === 'number' && isFinite(v); }
   MT.num = n;
+  MT.lang = function () { return ((root.document && root.document.documentElement.lang) || 'ar').indexOf('en') === 0 ? 'en' : 'ar'; };
   MT.f = function (v, d) {
-    if (!n(v)) return '—';
+    if (!n(v)) return MT.lang() === 'en' ? 'n/a' : '—';
     d = d == null ? 2 : d;
+    var en = MT.lang() === 'en';
     var s = Math.abs(v).toFixed(d);
     var parts = s.split('.');
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return (v < 0 ? '-' : '') + parts.join('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '\u066C');
+    return (v < 0 ? '-' : '') + parts.join(en ? '.' : '\u066B');
+  };
+  MT.setLang = function (lang) {
+    lang = lang === 'en' ? 'en' : 'ar';
+    if (root.haLang && root.haLang.set) { root.haLang.set(lang); return; }
+    root.document.documentElement.lang = lang;
+    root.document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    try { localStorage.setItem('ha_lang', lang); } catch (e) {}
+    root.document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+  };
+  MT.langSwitch = function (sel) {
+    var el = typeof sel === 'string' ? root.document.querySelector(sel) : sel;
+    if (!el) return;
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lang]');
+      if (!b) return;
+      MT.setLang(b.getAttribute('data-lang'));
+    });
+    var sync = function () {
+      var cur = MT.lang();
+      [].forEach.call(el.querySelectorAll('[data-lang]'), function (b) {
+        var on = b.getAttribute('data-lang') === cur;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    sync();
+    root.document.addEventListener('langchange', sync);
   };
   MT.p = function (v) { return n(v) ? (v < 0.0001 ? '<0.0001' : v.toFixed(4)) : '—'; };
   MT.sig = function (v, d) { if (!n(v)) return '—'; d = d || 4; return String(parseFloat(v.toPrecision(d))); };
@@ -555,7 +584,7 @@
     (spec.limits || []).forEach(function (l) {
       ds.push({
         type: 'line',
-        label: l.t || ('حد ' + MT.f(l.v, 3)), data: idx.map(function () { return l.v; }),
+        label: l.t || (MT.T('حد ', 'Limit ') + MT.f(l.v, 3)), data: idx.map(function () { return l.v; }),
         borderColor: l.c || C.red, borderWidth: 1.1, borderDash: l.dash || [5, 3],
         pointRadius: 0, pointStyle: false, fill: false, tension: 0, order: 4,
         _limit: true
@@ -693,13 +722,13 @@
     var spec = specs[id], v = view[id];
     var k = spec ? spec.labels.length : 0;
     var idx = slice(id, k);
-    var txt = idx.length === k ? ('كل النقاط (' + k + ')')
-      : ('عرض ' + spec.labels[idx[0]] + ' – ' + spec.labels[idx[idx.length - 1]] + ' (' + idx.length + ' من ' + k + ')');
-    if (v && v.yz > 1) txt += ' · تكبير رأسي ×' + v.yz.toFixed(1);
+    var txt = idx.length === k ? (MT.T('كل النقاط', 'All points') + ' (' + k + ')')
+      : (MT.T('عرض ', 'Showing ') + spec.labels[idx[0]] + ' – ' + spec.labels[idx[idx.length - 1]] + ' (' + idx.length + MT.T(' من ', ' of ') + k + ')');
+    if (v && v.yz > 1) txt += MT.T(' · تكبير رأسي ×', ' · vertical zoom ×') + v.yz.toFixed(1);
     el.innerHTML = '<span>' + txt + '</span>' +
-      '<button type="button" class="mt-mini" data-mt-zoom="in">تكبير +</button>' +
-      '<button type="button" class="mt-mini" data-mt-zoom="out">تصغير −</button>' +
-      '<button type="button" class="mt-mini" data-mt-zoom="reset"' + ((v && (v.yz > 1 || v.to - v.from < k - 1)) ? '' : ' hidden') + '>إعادة الضبط</button>';
+      '<button type="button" class="mt-mini" data-mt-zoom="in">' + MT.T('تكبير', 'Zoom in') + ' +</button>' +
+      '<button type="button" class="mt-mini" data-mt-zoom="out">' + MT.T('تصغير', 'Zoom out') + ' −</button>' +
+      '<button type="button" class="mt-mini" data-mt-zoom="reset"' + ((v && (v.yz > 1 || v.to - v.from < k - 1)) ? '' : ' hidden') + '>' + MT.T('إعادة الضبط', 'Reset') + '</button>';
     el.querySelectorAll('[data-mt-zoom]').forEach(function (b) {
       b.onclick = function () {
         var a = b.getAttribute('data-mt-zoom');
@@ -761,17 +790,17 @@
     var el = typeof sel === 'string' ? document.querySelector(sel) : sel;
     if (!el) return;
     el.innerHTML = '<div class="mt-read is-' + (r.level || 'ok') + '">' +
-      '<div class="mt-read__h"><span class="mt-read__badge">' + (r.badge || 'قراءة النتيجة') + '</span>' +
+      '<div class="mt-read__h"><span class="mt-read__badge">' + (r.badge || MT.T('قراءة النتيجة', 'Reading the result')) + '</span>' +
       '<b>' + r.what + '</b></div>' +
-      '<div class="mt-read__row"><span>السبب المحتمل</span><p>' + r.why + '</p></div>' +
-      '<div class="mt-read__row"><span>الإجراء المقترح</span><p>' + r.action + '</p></div>' +
-      (r.extra ? '<div class="mt-read__row"><span>ملاحظة</span><p>' + r.extra + '</p></div>' : '') +
+      '<div class="mt-read__row"><span>' + MT.T('السبب المحتمل', 'Likely cause') + '</span><p>' + r.why + '</p></div>' +
+      '<div class="mt-read__row"><span>' + MT.T('الإجراء المقترح', 'Suggested action') + '</span><p>' + r.action + '</p></div>' +
+      (r.extra ? '<div class="mt-read__row"><span>' + MT.T('ملاحظة', 'Note') + '</span><p>' + r.extra + '</p></div>' : '') +
       '</div>';
   };
   MT.panel.calc = function (sel, lines, title) {
     var el = typeof sel === 'string' ? document.querySelector(sel) : sel;
     if (!el) return;
-    el.innerHTML = '<div class="mt-calc"><div class="mt-calc__h">' + (title || 'الخطوات والحساب') + '</div>' +
+    el.innerHTML = '<div class="mt-calc"><div class="mt-calc__h">' + (title || MT.T('الخطوات والحساب', 'Steps and arithmetic')) + '</div>' +
       '<ol>' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ol></div>';
   };
   MT.panel.table = function (sel, head, rows, title, note) {
@@ -787,14 +816,23 @@
       }).join('') + '</tbody></table>' + (note ? '<p class="mt-tbl__note">' + note + '</p>' : '') + '</div>';
   };
   MT.panel.verify = function (sel, rows, note) {
+    function norm(v) {
+      if (v == null) return '—';
+      var str = String(v);
+      if (/^-?\d+(\.\d+)?$/.test(str)) {
+        var dec = (str.split('.')[1] || '').length;
+        return MT.f(parseFloat(str), dec);
+      }
+      return str;
+    }
     var el = typeof sel === 'string' ? document.querySelector(sel) : sel;
     if (!el) return;
-    el.innerHTML = '<div class="mt-verify"><div class="mt-calc__h">جدول التحقق — الأرقام مقابل المصدر</div>' +
+    el.innerHTML = '<div class="mt-verify"><div class="mt-calc__h">' + MT.T('جدول التحقق — الأرقام مقابل المصدر', 'Verification table — the tool against the source') + '</div>' +
       '<div class="mt-tbl-wrap"><table class="mt-tbl mt-tbl--v"><thead><tr>' +
-      '<th>البند</th><th>المصدر</th><th>القيمة المنشورة</th><th>مخرج الأداة</th><th>الفرق</th><th>الحالة</th></tr></thead><tbody>' +
+      '<th>' + MT.T('البند', 'Item') + '</th><th>' + MT.T('المصدر', 'Source') + '</th><th>' + MT.T('القيمة المنشورة', 'Published') + '</th><th>' + MT.T('مخرج الأداة', 'Tool output') + '</th><th>' + MT.T('الفرق', 'Difference') + '</th><th>' + MT.T('الحالة', 'Status') + '</th></tr></thead><tbody>' +
       rows.map(function (r) {
-        var st = r.ok === true ? '<span class="mt-ok">مطابق</span>' : r.ok === 'near' ? '<span class="mt-near">داخل التقريب</span>' : '<span class="mt-bad">مراجعة</span>';
-        return '<tr><td class="mt-tbl__k">' + r.item + '</td><td class="mt-src">' + r.src + '</td><td class="num">' + r.pub + '</td><td class="num">' + r.got + '</td><td class="num">' + (r.diff || '—') + '</td><td>' + st + '</td></tr>';
+        var st = r.ok === true ? '<span class="mt-ok">' + MT.T('مطابق', 'Match') + '</span>' : r.ok === 'near' ? '<span class="mt-near">' + MT.T('داخل التقريب', 'Within rounding') + '</span>' : '<span class="mt-bad">' + MT.T('مراجعة', 'Check') + '</span>';
+        return '<tr><td class="mt-tbl__k">' + r.item + '</td><td class="mt-src">' + r.src + '</td><td class="num">' + norm(r.pub) + '</td><td class="num">' + norm(r.got) + '</td><td class="num">' + norm(r.diff) + '</td><td>' + st + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
       (note ? '<p class="mt-tbl__note">' + note + '</p>' : '') + '</div>';
   };

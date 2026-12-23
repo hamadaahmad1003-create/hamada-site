@@ -70,6 +70,22 @@
   ];
   var REL = [0, 1, 3, 9];
 
+  var DEF = {
+    ceAr: ['شوائب المادة الخام', 'ضبط ماكينة غير دقيق', 'تدريب غير كافٍ', 'معيار تشغيل قديم'],
+    ceEn: ['Raw material contamination', 'Inaccurate machine setting', 'Insufficient training', 'Outdated work standard'],
+    fmAr: ['شوائب المادة الخام', 'ضبط ماكينة غير دقيق', 'تدريب غير كافٍ', 'معيار تشغيل قديم'],
+    fmEn: ['Raw material contamination', 'Inaccurate machine setting', 'Insufficient training', 'Outdated work standard']
+  };
+  function syncDefaults() {
+    var en = MT.lang() === 'en';
+    var same = function (arr, ref) { return arr.length === ref.length && arr.every(function (v, i) { return v === ref[i]; }); };
+    if (same(st.ce.causes, en ? DEF.ceAr : DEF.ceEn)) st.ce.causes = (en ? DEF.ceEn : DEF.ceAr).slice();
+    if (same(st.fmea.map(function (r) { return r[0]; }), en ? DEF.fmAr : DEF.fmEn)) {
+      var names = en ? DEF.fmEn : DEF.fmAr;
+      st.fmea = st.fmea.map(function (r, i) { return [names[i] || r[0], r[1], r[2], r[3]]; });
+    }
+  }
+
   var st = {
     tab: 'assess',
     score: {}, weight: {}, target: 80,
@@ -114,8 +130,8 @@
   }
   function renderAssess() {
     var host = $('#fmGrid');
-    if (host && !host.getAttribute('data-built')) {
-      host.setAttribute('data-built', '1');
+    if (host && host.getAttribute('data-built') !== MT.lang()) {
+      host.setAttribute('data-built', MT.lang());
       host.innerHTML = CATS.map(function (c) {
         return '<div class="mt-box" style="margin-bottom:12px"><div class="mt-box__h">' + (MT.isEn() ? c.en : c.ar) + ' <span class="mt-pill is-info" data-fm-pct="' + c.k + '">0%</span></div><div class="mt-box__b" style="gap:4px">' +
           c.items.map(function (it, i) {
@@ -123,9 +139,9 @@
             return '<div class="fm-row" data-item="' + id + '" style="display:grid;grid-template-columns:minmax(0,1fr) 84px 62px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid var(--mt-line2)">' +
               '<span style="font-size:12px">' + (MT.isEn() ? it[1] : it[0]) + '</span>' +
               '<select class="fm-score" data-fm-score="' + id + '" style="border:1px solid var(--mt-line);border-radius:6px;padding:3px;font-size:11px">' +
-              '<option value="0">فجوة</option><option value="1">جزئي</option><option value="2">سليم</option></select>' +
+              '<option value="0">' + T('فجوة', 'Gap') + '</option><option value="1">' + T('جزئي', 'Partial') + '</option><option value="2">' + T('سليم', 'Sound') + '</option></select>' +
               '<select class="fm-w" data-fm-weight="' + id + '" style="border:1px solid var(--mt-line);border-radius:6px;padding:3px;font-size:11px">' +
-              '<option value="1">وزن ١</option><option value="2">وزن ٢</option><option value="3">وزن ٣</option></select>' +
+              '<option value="1">' + T('وزن ١', 'W1') + '</option><option value="2">' + T('وزن ٢', 'W2') + '</option><option value="3">' + T('وزن ٣', 'W3') + '</option></select>' +
               '</div>';
           }).join('') + '</div></div>';
       }).join('');
@@ -347,6 +363,7 @@
   }
 
   function render() {
+    syncDefaults();
     if (st.tab === 'assess') renderAssess();
     else if (st.tab === 'ce') renderCE();
     else if (st.tab === 'fmea') renderFMEA();
@@ -356,6 +373,7 @@
     var host = $('#fmTool');
     if (!host || host.getAttribute('data-bound')) return;
     host.setAttribute('data-bound', '1');
+    MT.langSwitch('#fmLangBar');
     MT.tabs('#fmTabs', function (name) { st.tab = name; render(); });
     var tg = $('#fmTarget');
     if (tg) tg.addEventListener('input', function () { st.target = Math.max(1, Math.min(100, +tg.value || 80)); render(); });

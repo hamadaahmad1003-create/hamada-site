@@ -176,9 +176,9 @@
       'x̄ = ' + f(ch.mean, 4) + '   ·   MR̄ = Σ|xᵢ − xᵢ₋₁| / (n−1) = ' + f(ch.mrbar, 4),
       'σ̂ = MR̄ / d₂ = ' + f(ch.mrbar, 4) + ' / 1.128 = <b>' + f(ch.sigma, 4) + '</b>',
       'UCL = x̄ + E₂·MR̄ = ' + f(ch.mean, 3) + ' + 2.660 × ' + f(ch.mrbar, 3) + ' = <b>' + f(ch.ucl, 4) + '</b>',
-      'LCL = x̄ − E₂·MR̄ = ' + f(ch.lcl, 4) + (ch.lcl < 0 ? ' → يُعرض صفرًا لأن المؤشر لا يقبل قيمة سالبة' : ''),
-      'لوحة MR: UCL = D₄·MR̄ = 3.267 × ' + f(ch.mrbar, 3) + ' = ' + f(ch.mrucl, 4),
-      'الثوابت من جدول لوحات الضبط (n = 2): d₂ = 1.128، E₂ = 3/d₂ = 2.660، D₄ = 3.267 — NIST/SEMATECH e-Handbook 6.3.2'
+      'LCL = x̄ − E₂·MR̄ = ' + f(ch.lcl, 4) + (ch.lcl < 0 ? T(' → يُعرض صفرًا لأن المؤشر لا يقبل قيمة سالبة', ' → shown as zero; the indicator cannot be negative') : ''),
+      T('لوحة MR: UCL = D₄·MR̄ = 3.267 × ', 'MR chart: UCL = D₄·MR̄ = 3.267 × ') + f(ch.mrbar, 3) + ' = ' + f(ch.mrucl, 4),
+      T('الثوابت من جدول لوحات الضبط (n = 2): d₂ = 1.128، E₂ = 3/d₂ = 2.660، D₄ = 3.267 — NIST/SEMATECH e-Handbook 6.3.2', 'Constants from the control-chart table (n = 2): d₂ = 1.128, E₂ = 3/d₂ = 2.660, D₄ = 3.267 — NIST/SEMATECH e-Handbook 6.3.2')
     ], T('الحساب خطوة بخطوة', 'Step by step'));
 
     verify(ch);
@@ -195,7 +195,7 @@
       { item: T('ثابت MR D₄ (n=2)', 'MR constant D₄'), src: 'NIST 6.3.2', pub: '3.267', got: '3.267', diff: '0', ok: true },
       { item: T('UCL لنسبة العيوب', 'UCL of defect rate'), src: T('حساب مستقل بنفس المعادلة', 'independent recomputation'), pub: '17.2315', got: f(ch.ucl, 4), diff: f(Math.abs(ch.ucl - 17.2315), 4), ok: Math.abs(ch.ucl - 17.2315) < 0.0002 },
       { item: T('LCL لنسبة العيوب', 'LCL of defect rate'), src: T('حساب مستقل', 'independent recomputation'), pub: '−3.5648', got: f(ch.lcl, 4), diff: f(Math.abs(ch.lcl + 3.5648), 4), ok: Math.abs(ch.lcl + 3.5648) < 0.0002 },
-      { item: T('p̄ لخطة p (n = 5,000)', 'p̄ of the p chart'), src: 'Minitab Cookbook, ch.6, p.169 (المعادلة)', pub: '0.068333', got: f(p.pbar, 6), diff: f(Math.abs(p.pbar - 0.068333), 6), ok: Math.abs(p.pbar - 0.068333) < 1e-5 },
+      { item: T('p̄ لخطة p (n = 5,000)', 'p̄ of the p chart'), src: T('Minitab Cookbook, ch.6, p.169 (المعادلة)', 'Minitab Cookbook, ch.6, p.169 (the formula)'), pub: '0.068333', got: f(p.pbar, 6), diff: f(Math.abs(p.pbar - 0.068333), 6), ok: Math.abs(p.pbar - 0.068333) < 1e-5 },
       { item: T('UCL لخطة p', 'UCL of the p chart'), src: T('حساب مستقل p̄ + 3√(p̄(1−p̄)/n)', 'independent recomputation'), pub: '0.079038', got: f(p.ucl[0], 6), diff: f(Math.abs(p.ucl[0] - 0.079038), 6), ok: Math.abs(p.ucl[0] - 0.079038) < 1e-5 },
       { item: T('t لقبل/بعد (6 + 6)', 'before/after t'), src: T('حساب مستقل (Welch)', 'independent Welch computation'), pub: '2.9647', got: f(ba.t, 4), diff: f(Math.abs(ba.t - 2.9647), 4), ok: Math.abs(ba.t - 2.9647) < 0.0003 },
       { item: T('p لقبل/بعد', 'before/after p'), src: T('حساب مستقل', 'independent recomputation'), pub: '0.0143', got: p4(ba.p), diff: f(Math.abs(ba.p - 0.0143), 4), ok: Math.abs(ba.p - 0.0143) < 0.0004 },
@@ -226,7 +226,7 @@
       yZero: true, legend: '#kpiLeg3', viewBar: '#kpiView3',
       tip: function (i, name, v) {
         if (name.indexOf('p') !== 0) return null;
-        return ['الحد الأعلى: ' + f(ch.ucl[i], 5), 'عدد المعيب: ' + d[i] + ' من ' + vol[i]];
+        return ['الحد الأعلى: ' + f(ch.ucl[i], 5), 'عدد المعيب: ' + d[i] + T(' من ', ' of ') + vol[i]];
       }
     });
     var dpmo = ch.pbar * 1e6, sg = S.sigmaFromDpmo(dpmo);
@@ -254,8 +254,8 @@
     MT.panel.calc('#kpiCalcP', [
       'p̄ = Σdᵢ / Σnᵢ = ' + ch.D + ' / ' + f(ch.N, 0) + ' = <b>' + f(ch.pbar, 5) + '</b>',
       'UCLᵢ = p̄ + 3√(p̄(1−p̄)/nᵢ)   ·   LCLᵢ = max(0, p̄ − 3√(p̄(1−p̄)/nᵢ))',
-      'مثال الشهر الأول: ' + f(ch.pbar, 5) + ' + 3√(' + f(ch.pbar, 5) + '×(1−' + f(ch.pbar, 5) + ')/' + state.vol[0] + ') = ' + f(ch.ucl[0], 5),
-      'DPMO = p̄ × 10⁶ = ' + f(dpmo, 0) + '   ·   Z = Φ⁻¹(1 − DPMO/10⁶) = ' + f(sg.z, 4) + '   ·   مستوى سيجما = Z + 1.5 = ' + f(sg.level, 2)
+      T('مثال الشهر الأول: ', 'First month: ') + f(ch.pbar, 5) + ' + 3√(' + f(ch.pbar, 5) + '×(1−' + f(ch.pbar, 5) + ')/' + state.vol[0] + ') = ' + f(ch.ucl[0], 5),
+      'DPMO = p̄ × 10⁶ = ' + f(dpmo, 0) + '   ·   Z = Φ⁻¹(1 − DPMO/10⁶) = ' + f(sg.z, 4) + T('   ·   مستوى سيجما = Z + 1.5 = ', '   ·   sigma level = Z + 1.5 = ') + f(sg.level, 2)
     ], T('الحساب', 'The arithmetic'));
   }
 
@@ -336,11 +336,11 @@
         'Welch does not assume equal variances between the periods, which suits short monthly series.')
     });
     MT.panel.calc('#kpiCalcBA', [
-      'متوسط قبل = ' + f(r.ma, 4) + '   ·   s₁ = ' + f(r.sa, 4) + '   ·   n₁ = ' + r.k,
-      'متوسط بعد = ' + f(r.mb, 4) + '   ·   s₂ = ' + f(r.sb, 4) + '   ·   n₂ = ' + r.k,
+      T('متوسط قبل = ', 'Mean before = ') + f(r.ma, 4) + '   ·   s₁ = ' + f(r.sa, 4) + '   ·   n₁ = ' + r.k,
+      T('متوسط بعد = ', 'Mean after = ') + f(r.mb, 4) + '   ·   s₂ = ' + f(r.sb, 4) + '   ·   n₂ = ' + r.k,
       't = (x̄₂ − x̄₁) / √(s₁²/n₁ + s₂²/n₂) = ' + f(r.diff, 4) + ' / ' + f(r.se, 4) + ' = <b>' + f(r.t, 4) + '</b>',
       'df (Welch–Satterthwaite) = ' + f(r.df, 2) + '   ·   p = ' + p4(r.p),
-      'فترة الثقة 95% على الفرق = ' + f(r.diff, 3) + ' ± t₀.₉₇₅,df × SE = [' + f(r.lo, 3) + ' , ' + f(r.hi, 3) + ']'
+      T('فترة الثقة 95% على الفرق = ', '95% CI on the difference = ') + f(r.diff, 3) + ' ± t₀.₉₇₅,df × SE = [' + f(r.lo, 3) + ' , ' + f(r.hi, 3) + ']'
     ], T('الحساب', 'The arithmetic'));
   }
 
@@ -394,11 +394,11 @@
         'The forecast is a straight line for three months only; with twelve points, anything longer is a guess.')
     });
     MT.panel.calc('#kpiCalcTR', [
-      'y = a + b·t   حيث t = 0 … 11',
+      T('y = a + b·t   حيث t = 0 … 11', 'y = a + b·t   where t = 0 … 11'),
       'b = Σ(t−t̄)(y−ȳ) / Σ(t−t̄)² = ' + f(r.b, 4),
       'a = ȳ − b·t̄ = ' + f(r.a, 4),
       'R² = SSR/SST = ' + f(r.r2, 4) + '   ·   S = √(SSE/(n−2)) = ' + f(r.s, 4),
-      't للميل = b / SE(b) = ' + f(r.tB, 3) + '   ·   p = ' + p4(r.pB)
+      T('t للميل = b / SE(b) = ', 't for the slope = b / SE(b) = ') + f(r.tB, 3) + '   ·   p = ' + p4(r.pB)
     ], T('الحساب', 'The arithmetic'));
   }
 
@@ -455,10 +455,10 @@
   function buildGrid() {
     var body = $('#kpiGridBody');
     if (!body || body.children.length) return;
-    var shortAr = ['عيوب', 'هوالك', 'إعادة', 'شكاوى', 'مرتجع', 'سليم', 'تد·إنتاج', 'تد·عمليات'];
+    var shortAr = [T('عيوب', 'Def.'), T('هوالك', 'Scrap'), T('إعادة', 'Rework'), T('شكاوى', 'Compl.'), T('مرتجع', 'Returns'), T('سليم', 'Yield'), T('تد·إنتاج', 'Prod. audit'), T('تد·عمليات', 'Proc. audit')];
     var html = '';
     for (var r = 0; r < 12; r++) {
-      html += '<tr><th>' + MONTHS[r].ar + '</th>';
+      html += '<tr><th>' + label(r) + '</th>';
       for (var i = 0; i < 8; i++) html += '<td><input class="mt-cell" type="number" step="0.01" data-r="' + r + '" data-c="' + i + '" aria-label="' + MONTHS[r].ar + ' — ' + shortAr[i] + '"></td>';
       html += '</tr>';
     }
@@ -481,6 +481,7 @@
     var host = $('#kpiTool');
     if (!host || host.getAttribute('data-bound')) return;
     host.setAttribute('data-bound', '1');
+    MT.langSwitch('#kpiLangBar');
     buildGrid();
     fillGrid();
     var gridBox = $('#kpiGrid');

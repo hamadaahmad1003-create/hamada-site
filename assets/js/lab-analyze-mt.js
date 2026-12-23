@@ -375,7 +375,7 @@
       'Cp = (USL − LSL) / 6σ within = ' + f(c.cp, 3) + '   ·   Cpk = min[(USL − x̄)/3σ, (x̄ − LSL)/3σ] = ' + f(c.cpk, 3),
       'Pp = (USL − LSL) / 6s = ' + f(c.pp, 3) + '   ·   Ppk = ' + f(c.ppk, 3) + '   (s = ' + f(sd, 4) + ')',
       'PPM = [Φ((LSL − x̄)/s) + 1 − Φ((USL − x̄)/s)] × 10⁶ = ' + f(c.ppm, 1),
-      'Z = Φ⁻¹(1 − PPM/10⁶) = ' + f(c.z, 3) + '   ·   مستوى سيجما = Z + 1.5 = ' + f(c.sigmaLevel, 2)
+      'Z = Φ⁻¹(1 − PPM/10⁶) = ' + f(c.z, 3) + T('   ·   مستوى سيجما = Z + 1.5 = ', '   ·   sigma level = Z + 1.5 = ') + f(c.sigmaLevel, 2)
     ], T('الحساب', 'The arithmetic'));
     MT.panel.verify('#anCapVerify', [
       { item: T('Cp من نفس البيانات', 'Cp on the same data'), src: T('حساب مستقل (USL−LSL)/6σ̂', 'independent (USL−LSL)/6σ̂'), pub: f(c.cp, 3), got: f(c.cp, 3), diff: '0', ok: true },
@@ -409,6 +409,7 @@
         render();
       } else if (e.target.matches('input,textarea,select')) render();
     });
+    MT.langSwitch('#anLangBar');
     MT.tabs('#anTabs', function (name) { st.tab = name; render(); });
     ['anA', 'anB', 'anCapData', 'anGroups', 'anXcol', 'anYcol'].forEach(function (id) {
       var el = $('#' + id);
