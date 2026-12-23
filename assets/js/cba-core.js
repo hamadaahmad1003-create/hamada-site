@@ -1,20 +1,217 @@
-(function(root){'use strict';var LINES={impl:[{ar:'معدات وأجهزة',en:'Equipment and hardware'},{ar:'تدريب',en:'Training'},{ar:'استشاري أو جهة خارجية',en:'Outside professional'},{ar:'فقد إنتاج أثناء التطبيق',en:'Lost productivity during implementation'}],ongoing:[{ar:'صيانة دورية',en:'Ongoing maintenance'},{ar:'عمالة تشغيل',en:'Operational labour'},{ar:'مستهلكات ومواد',en:'Expendables and materials'},{ar:'اشتراكات وتراخيص',en:'Subscriptions and licences'}],monthly:[{ar:'خفض الهوالك',en:'Scrap reduction',kind:'hard'},{ar:'توفير وقت وعمالة',en:'Time and labour savings',kind:'hard'},{ar:'خفض إعادة التشغيل',en:'Rework reduction',kind:'hard'},{ar:'خفض المرتجعات والشكاوى',en:'Returns and complaints reduction',kind:'soft'}],once:[{ar:'تخفيض المخزون',en:'Inventory reduction'},{ar:'بيع أصول غير مستغلة',en:'Sale of unneeded assets'},{ar:'استرداد أو تعويضات',en:'Recoveries and credits'},{ar:'إلغاء تعاقد أو التزام',en:'Contract or obligation removed'}]};var CURRENCIES=[{code:'EGP',ar:'ج.م',en:'EGP'},{code:'SAR',ar:'ر.س',en:'SAR'},{code:'AED',ar:'د.إ',en:'AED'},{code:'USD',ar:'$',en:'USD'},{code:'EUR',ar:'€',en:'EUR'}];function num(v){if(v===''||v===null||v===undefined)return 0;var n=parseFloat(String(v).replace(/[^\d.\-]/g,''));return isFinite(n)?n:0;}
-function txt(v){return(v===null||v===undefined)?'':String(v).trim();}
-function round(v,d){if(v===null||v===undefined||!isFinite(v))return null;var p=Math.pow(10,d===undefined?2:d);return Math.round(v*p)/p;}
-var WARN={no_costs:{ar:'مفيش أي تكلفة مسجلة. الحل اللي مفيش فيه تكلفة غالبًا فيه تكلفة مش محسوبة — راجع بنود التطبيق والاستمرار.',en:'No cost is recorded. A solution with no cost usually has a cost nobody counted, so review the implementation and ongoing lines.'},no_savings:{ar:'مفيش أي وفر مسجل، فمفيش جدوى تتقاس. ابدأ من الهوالك وإعادة التشغيل والمرتجعات.',en:'No saving is recorded, so there is no case to measure. Start from scrap, rework and returns.'},negative:{ar:'فيه بند بالسالب. البند بالسالب معناه اتخصم أو اتكتب غلط — راجعه قبل ما تعتمد النتيجة.',en:'One line is negative. A negative line means it was credited back or keyed wrong, so check it before relying on the result.'},net_negative:{ar:'الوفر الشهري أقل من التكاليف الشهرية المستمرة، فالحل بيستهلك نقدية كل شهر ومش بيرجّع تكلفة التطبيق أبدًا بالمعادلة دي.',en:'Monthly saving is below the ongoing monthly cost, so the solution consumes cash every month and never repays the implementation cost under this model.'},soft_only:{ar:'كل الوفورات مرنة (soft) ومفيش وفر صلب واحد. الوفر المرن محتاج اتفاق على طريقة قياسه قبل ما يتحسب في القرار.',en:'All savings are soft and not one is hard. A soft saving needs an agreed way of measuring it before it counts in the decision.'},payback_beyond:{ar:'فترة الاسترداد أطول من أفق التحليل، يعني الحل مش بيرجّع فلوسه داخل الفترة اللي بتخطط فيها.',en:'The payback period is longer than the analysis horizon, so the solution does not return its money inside the period you are planning for.'},bcr_below:{ar:'نسبة المنفعة للتكلفة أقل من 1، يعني المنافع أقل من التكاليف على الأفق كله.',en:'The benefit-cost ratio is below 1, so the benefits are smaller than the costs across the whole horizon.'},impl_zero:{ar:'تكاليف التطبيق صفر، ففترة الاسترداد بتطلع صفر ومش معبّرة عن حاجة. راجع بنود التطبيق.',en:'Implementation cost is zero, so the payback comes out at zero and means nothing. Review the implementation lines.'},horizon_short:{ar:'أفق التحليل أقل من 12 شهر. الحلول اللي بتغيّر معدات أو إجراء غالبًا محتاجة أفق أطول من كده عشان تبان.',en:'The analysis horizon is under 12 months. Solutions that change equipment or a procedure usually need a longer horizon to show.'},first_year:{ar:'شهور السنة الأولى أكبر من 12 أو أكبر من الأفق — اتظبطت تلقائيًا على الأفق.',en:'First-year months is over 12 or over the horizon, so it was set to the horizon.'},discount:{ar:'معدل الخصم أكبر من صفر، فالنتيجة بتعرض الصافي الحالي بجانب الصافي العادي. الاتنين مفهومين مختلفين.',en:'The discount rate is above zero, so the present value is shown next to the plain total. They are two different figures.'}};function exRows(lines,vals,kinds){return lines.map(function(l,i){return{label:l.ar,labelEn:l.en,value:vals[i]||0,kind:kinds?kinds[i]:(l.kind||'hard')};});}
-var EXAMPLE={title:'خط إعادة تشغيل جديدة في خط التعبئة',titleEn:'A new rework line on the packing line',currency:'EGP',horizon:24,firstYearMonths:12,discountRate:0,impl:exRows(LINES.impl,[120000,35000,40000,25000]),ongoing:exRows(LINES.ongoing,[6000,9000,4000,2000]),monthly:exRows(LINES.monthly,[42000,12000,18000,9000],['hard','hard','hard','soft']),once:exRows(LINES.once,[30000,0,8000,0])};function normRows(list,kinds){return(list||[]).map(function(r,i){if(r&&typeof r==='object')return r;return{label:'',value:r,kind:kinds?kinds[i]:undefined};});}
-function groupSum(list){var t=0,count=0,peak={v:0,label:''};(list||[]).forEach(function(row){var v=num(row&&row.value);t+=v;if(v!==0)count++;if(v>peak.v)peak={v:v,label:(row&&row.label)||''};});return{total:t,count:count,peak:peak};}
-function caseCalc(c){var horizon=c.horizon,fy=c.firstYearMonths;var netMonthly=c.monthlyTotal-c.ongoingTotal;var totalCosts=c.implTotal+c.ongoingTotal*horizon;var totalBenefits=c.monthlyTotal*horizon+c.onceTotal;var net=totalBenefits-totalCosts;var bcr=totalCosts>0?totalBenefits/totalCosts:null;var payback=netMonthly>0?c.implTotal/netMonthly:null;var firstCosts=c.implTotal+c.ongoingTotal*fy;var firstBenefits=c.monthlyTotal*fy+c.onceTotal;var firstNet=firstBenefits-firstCosts;var firstRoi=firstCosts>0?firstNet/firstCosts*100:null;var flow=[c.onceTotal-c.implTotal];for(var m=1;m<=horizon;m++)flow.push(netMonthly);var cum=[],acc=0;flow.forEach(function(v){acc+=v;cum.push(acc);});var breakeven=null;for(var i=0;i<cum.length;i++){if(cum[i]>=0){breakeven=i;break;}}
-var rm=c.discountRate>0?Math.pow(1+c.discountRate/100,1/12)-1:0;var npv=0,dcum=[],dacc=0,dpayback=null;flow.forEach(function(v,i){var d=v/Math.pow(1+rm,i);npv+=d;dacc+=d;dcum.push(dacc);if(dpayback===null&&dacc>=0&&i>0)dpayback=i;});return{netMonthly:netMonthly,totalCosts:totalCosts,totalBenefits:totalBenefits,net:net,bcr:bcr,payback:payback,firstCosts:firstCosts,firstBenefits:firstBenefits,firstNet:firstNet,firstRoi:firstRoi,flow:flow,cum:cum,breakeven:breakeven,npv:npv,dpayback:dpayback,discountMonthly:rm,npvDiscounted:rm>0,roiHorizon:totalCosts>0?net/totalCosts*100:null};}
-function summarize(input){input=input||{};var warnings=[];function warn(code){if(!warnings.some(function(w){return w.code===code;}))warnings.push({code:code,ar:WARN[code].ar,en:WARN[code].en});}
-var impl=normRows(input.impl),ongoing=normRows(input.ongoing),monthly=normRows(input.monthly),once=normRows(input.once);var allRows=impl.concat(ongoing,monthly,once);var anyNegative=allRows.some(function(r){return num(r&&r.value)<0;});var horizon=Math.round(num(input.horizon));if(!horizon||horizon<1)horizon=24;if(horizon>120)horizon=120;var fy=Math.round(num(input.firstYearMonths));var fyAdjusted=false;if(!fy||fy<1){fy=12;}
-if(fy>12||fy>horizon){fy=Math.min(12,horizon);fyAdjusted=true;}
-var discountRate=num(input.discountRate);if(discountRate<0)discountRate=0;if(discountRate>60)discountRate=60;var gi=groupSum(impl),go=groupSum(ongoing),gm=groupSum(monthly),gc=groupSum(once);var hard=0,soft=0,hardRows=0,softRows=0;monthly.forEach(function(r){var v=num(r&&r.value);if(!v)return;if((r&&r.kind)==='soft'){soft+=v;softRows++;}else{hard+=v;hardRows++;}});var base=caseCalc({implTotal:gi.total,ongoingTotal:go.total,monthlyTotal:gm.total,onceTotal:gc.total,horizon:horizon,firstYearMonths:fy,discountRate:discountRate});var lowSave=caseCalc({implTotal:gi.total,ongoingTotal:go.total,monthlyTotal:gm.total*0.8,onceTotal:gc.total*0.8,horizon:horizon,firstYearMonths:fy,discountRate:discountRate});var highCost=caseCalc({implTotal:gi.total*1.2,ongoingTotal:go.total*1.2,monthlyTotal:gm.total,onceTotal:gc.total,horizon:horizon,firstYearMonths:fy,discountRate:discountRate});if(gi.total===0&&go.total===0)warn('no_costs');if(gm.total===0&&gc.total===0)warn('no_savings');if(anyNegative)warn('negative');if(gm.total>0&&base.netMonthly<=0)warn('net_negative');if(gm.total>0&&soft>0&&hard===0)warn('soft_only');if(base.payback!==null&&base.payback>horizon)warn('payback_beyond');if(base.bcr!==null&&base.bcr<1)warn('bcr_below');if(gi.total===0)warn('impl_zero');if(horizon<12)warn('horizon_short');if(fyAdjusted)warn('first_year');if(discountRate>0)warn('discount');var verdict=null;if(gm.total>0||gc.total>0){if(base.net<=0||(base.bcr!==null&&base.bcr<1))verdict={key:'weak',ar:'مش مجدي بالمعادلة دي',en:'Not viable on these figures'};else if(base.payback!==null&&base.payback<=12)verdict={key:'strong',ar:'مجدٍ وسريع الاسترداد',en:'Viable, quick payback'};else if(base.payback!==null&&base.payback<=horizon)verdict={key:'ok',ar:'مجدٍ على الأفق',en:'Viable over the horizon'};else verdict={key:'slow',ar:'مجدٍ بس بطيء',en:'Viable but slow'};}
-return{horizon:horizon,firstYearMonths:fy,discountRate:discountRate,impl:gi,ongoing:go,monthly:gm,once:gc,implTotal:gi.total,ongoingTotal:go.total,monthlyTotal:gm.total,onceTotal:gc.total,hard:hard,soft:soft,hardRows:hardRows,softRows:softRows,hardShare:gm.total>0?hard/gm.total:null,base:base,sensitivity:[{key:'base',ar:'السيناريو الأساسي',en:'Base case',r:base},{key:'low',ar:'الوفورات أقل 20%',en:'Savings 20% lower',r:lowSave},{key:'high',ar:'التكاليف أعلى 20%',en:'Costs 20% higher',r:highCost}],verdict:verdict,rowsEntered:allRows.filter(function(r){return num(r&&r.value)!==0;}).length,warnings:warnings};}
-function diagnose(s,lang){var en=lang==='en';var out=[];if(!s)return out;var money=function(v){return Math.round(v).toLocaleString('en-US');};var pct=function(v,d){return round(v,d===undefined?1:d)+'%';};if(s.monthlyTotal===0&&s.onceTotal===0){out.push(en?'Enter the savings lines and the reading appears here.':'اكتب بنود الوفورات والقراءة هتظهر هنا.');return out;}
-out.push(en?'Implementation costs '+money(s.implTotal)+' once, then '+money(s.ongoingTotal)+' every month, against '+money(s.monthlyTotal)+' of monthly saving: a net of '+money(s.base.netMonthly)+' a month.':'تكاليف التطبيق '+money(s.implTotal)+' مرة واحدة، وبعدها '+money(s.ongoingTotal)+' كل شهر، مقابل وفر شهري '+money(s.monthlyTotal)+': صافي '+money(s.base.netMonthly)+' في الشهر.');if(s.base.payback!==null){out.push(en?'The implementation cost is recovered in '+round(s.base.payback,1)+' months at that monthly net, and the cash position turns positive in month '+s.base.breakeven+'.':'تكلفة التطبيق بتترجع في '+round(s.base.payback,1)+' شهر بالصافي الشهري ده، والموقف النقدي بيبقى موجب في الشهر '+s.base.breakeven+'.');}else{out.push(en?'Monthly saving does not cover the ongoing monthly cost, so nothing repays the implementation cost: every month adds a loss.':'الوفر الشهري مش بيغطي التكلفة الشهرية المستمرة، فمفيش حاجة بترجّع تكلفة التطبيق: كل شهر بيضيف خسارة.');}
-if(s.base.bcr!==null){out.push(en?'Across the '+s.horizon+'-month horizon the benefits are '+money(s.base.totalBenefits)+' against '+money(s.base.totalCosts)+' of costs, a benefit-cost ratio of '+round(s.base.bcr,2)+(s.base.bcr>=1?', so the solution pays for itself inside the horizon.':', so it does not pay for itself inside the horizon.'):'على أفق '+s.horizon+' شهر المنافع '+money(s.base.totalBenefits)+' مقابل تكاليف '+money(s.base.totalCosts)+'، ونسبة المنفعة للتكلفة '+round(s.base.bcr,2)+(s.base.bcr>=1?'، يعني الحل بيرجّع تكلفته داخل الأفق.':'، يعني الحل مش بيرجّع تكلفته داخل الأفق.'));}
-if(s.hardShare!==null&&s.monthlyTotal>0){out.push(en?'Hard savings are '+pct(s.hardShare*100)+' of the monthly total. '+(s.hardShare<0.5?'The larger part is soft, so agree how it will be measured before the number goes into a decision.':'The larger part is hard, which is the kind that shows in the accounts.'):'الوفورات الصلبة '+pct(s.hardShare*100)+' من الوفر الشهري. '+(s.hardShare<0.5?'النص الأكبر مرن، فاتفق على طريقة قياسه قبل ما الرقم يدخل قرار.':'النص الأكبر صلب، وده النوع اللي بيبان في الحسابات.'));}
-if(s.base.firstCosts>0){out.push(en?'In the first '+s.firstYearMonths+' months the net is '+money(s.base.firstNet)+', a return of '+round(s.base.firstRoi,1)+'% on what the first year costs.':'في أول '+s.firstYearMonths+' شهر الصافي '+money(s.base.firstNet)+'، يعني عائد '+round(s.base.firstRoi,1)+'% على تكلفة السنة الأولى.');}
-out.push(en?(s.base.npvDiscounted?'Discounted at '+s.discountRate+'% a year the horizon is worth '+money(s.base.npv)+' today'+(s.base.dpayback!==null?', and the money is back in month '+s.base.dpayback+' after discounting.':', and it does not come back inside the horizon after discounting.'):'Present value at a 0% discount rate equals the plain net: '+money(s.base.npv)+'. Raise the rate and the same line shows the discounted figure.'):(s.base.npvDiscounted?'بخصم '+s.discountRate+'% سنويًا الأفق قيمته النهارده '+money(s.base.npv)+(s.base.dpayback!==null?'، والفلوس بترجع في الشهر '+s.base.dpayback+' بعد الخصم.':'، ومش بترجع داخل الأفق بعد الخصم.'):'صافي القيمة الحالية بمعدل خصم 0% بيساوي الصافي العادي: '+money(s.base.npv)+'. ارفع المعدل والسطر ده بيعرض القيمة المخصومة.'));var low=s.sensitivity[1].r,high=s.sensitivity[2].r;var lowOk=low.payback!==null&&low.payback<=s.horizon&&low.net>0;var highOk=high.payback!==null&&high.payback<=s.horizon&&high.net>0;out.push(en?(lowOk&&highOk?'The case holds in both stress tests: it stays viable with savings 20% lower and with costs 20% higher.':'The case does not hold under stress: '+(!lowOk?'with savings 20% lower it stops being viable':'')+(!lowOk&&!highOk?' and ':'')+(!highOk?'with costs 20% higher it stops being viable':'')+'.'):(lowOk&&highOk?'القرار بيصمد في اختبارَي الضغط: بيفضل مجدي لو الوفورات نزلت 20% ولو التكاليف زادت 20%.':'القرار مش بيصمد تحت الضغط: '+(!lowOk?'لو الوفورات نزلت 20% بيبقى غير مجدي':'')+(!lowOk&&!highOk?'، و':'')+(!highOk?'لو التكاليف زادت 20% بيبقى غير مجدي':'')+'.'));return out;}
-var api={LINES:LINES,CURRENCIES:CURRENCIES,WARN:WARN,EXAMPLE:EXAMPLE,summarize:summarize,diagnose:diagnose,num:num,round:round,txt:txt,caseCalc:caseCalc};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.CbaCore=api;})(typeof window!=='undefined'?window:globalThis);
+/*!
+ * cba-core.js — business case engine
+ * Models: monthly cash-flow model with an adoption ramp, NPV, IRR, MIRR,
+ * profitability index, simple and discounted payback, break-even saving,
+ * one-way sensitivity (tornado) and three scenarios.
+ * Pure functions (window.CbaCore, module.exports in Node).
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.CbaCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  var LINES = {
+    impl: [{ ar: 'معدات وأجهزة', en: 'Equipment and hardware' }, { ar: 'تدريب', en: 'Training' },
+      { ar: 'استشاري أو جهة خارجية', en: 'Outside professional' }, { ar: 'فقد إنتاج أثناء التطبيق', en: 'Lost productivity during implementation' }],
+    ongoing: [{ ar: 'صيانة دورية', en: 'Ongoing maintenance' }, { ar: 'عمالة تشغيل', en: 'Operational labour' },
+      { ar: 'مستهلكات ومواد', en: 'Expendables and materials' }, { ar: 'اشتراكات وتراخيص', en: 'Subscriptions and licences' }],
+    monthly: [{ ar: 'خفض الهوالك', en: 'Scrap reduction', kind: 'hard' }, { ar: 'توفير وقت وعمالة', en: 'Time and labour savings', kind: 'hard' },
+      { ar: 'خفض إعادة التشغيل', en: 'Rework reduction', kind: 'hard' }, { ar: 'خفض المرتجعات والشكاوى', en: 'Returns and complaints reduction', kind: 'soft' }],
+    once: [{ ar: 'تخفيض المخزون', en: 'Inventory reduction' }, { ar: 'بيع أصول غير مستغلة', en: 'Sale of unneeded assets' },
+      { ar: 'استرداد أو تعويضات', en: 'Recoveries and credits' }, { ar: 'إلغاء تعاقد أو التزام', en: 'Contract or obligation removed' }]
+  };
+  function num(v) {
+    if (v === '' || v === null || v === undefined) return 0;
+    var n = parseFloat(String(v).replace(/[^\d.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function round(v, d) { if (!isFinite(v)) return null; var p = Math.pow(10, d === undefined ? 2 : d); return Math.round(v * p) / p; }
+
+  /* ---------------- primitives ---------------- */
+  function npv(rate, flows) {
+    var s = 0;
+    for (var t = 0; t < flows.length; t++) s += flows[t] / Math.pow(1 + rate, t);
+    return s;
+  }
+  function irr(flows) {
+    var lo = -0.9999, hi = 10, i, f;
+    function g(r) { return npv(r, flows); }
+    var flo = g(lo), fhi = g(hi);
+    if (!(flo * fhi < 0)) return null;
+    for (i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2;
+      f = g(mid);
+      if (Math.abs(f) < 1e-9) return mid;
+      if (f * flo < 0) { hi = mid; fhi = f; } else { lo = mid; flo = f; }
+    }
+    return (lo + hi) / 2;
+  }
+  function mirr(flows, financeRate, reinvestRate) {
+    var n = flows.length - 1, pvNeg = 0, fvPos = 0;
+    for (var t = 0; t < flows.length; t++) {
+      if (flows[t] < 0) pvNeg += flows[t] / Math.pow(1 + financeRate, t);
+      else fvPos += flows[t] * Math.pow(1 + reinvestRate, n - t);
+    }
+    if (pvNeg === 0 || fvPos === 0) return null;
+    return Math.pow(-fvPos / pvNeg, 1 / n) - 1;
+  }
+  function pi(rate, flows) {
+    var pvPos = 0, pvNeg = 0;
+    for (var t = 0; t < flows.length; t++) {
+      if (flows[t] >= 0) pvPos += flows[t] / Math.pow(1 + rate, t);
+      else pvNeg += -flows[t] / Math.pow(1 + rate, t);
+    }
+    return pvNeg > 0 ? pvPos / pvNeg : null;
+  }
+  function payback(flows) {
+    var cum = 0;
+    for (var t = 0; t < flows.length; t++) {
+      var prev = cum;
+      cum += flows[t];
+      if (t > 0 && prev < 0 && cum >= 0) return t - 1 + (-prev) / flows[t];
+    }
+    return null;
+  }
+  function discountedPayback(rate, flows) {
+    var cum = 0;
+    for (var t = 0; t < flows.length; t++) {
+      var d = flows[t] / Math.pow(1 + rate, t), prev = cum;
+      cum += d;
+      if (t > 0 && prev < 0 && cum >= 0) return t - 1 + (-prev) / d;
+    }
+    return null;
+  }
+
+  /* ---------------- the monthly model ---------------- */
+  /**
+   * cfg = { impl:[], ongoing:[], monthly:[], once:[], months, rate (annual %), rampMonths, softFactor }
+   * impl/ongoing/once: arrays of numbers. monthly: array of numbers (saving per month).
+   */
+  function analyze(cfg) {
+    var months = Math.max(1, Math.round(num(cfg.months) || 36));
+    var annual = num(cfg.rate) / 100;
+    var rm = Math.max(0, Math.round(num(cfg.rampMonths) || 0));
+    var softFactor = cfg.softFactor === undefined ? 1 : Math.max(0, Math.min(1, num(cfg.softFactor)));
+    var impl = (cfg.impl || []).reduce(function (s, v) { return s + num(v); }, 0);
+    var ongoing = (cfg.ongoing || []).reduce(function (s, v) { return s + num(v); }, 0);
+    var once = (cfg.once || []).reduce(function (s, v) { return s + num(v); }, 0);
+    var hard = 0, soft = 0;
+    (cfg.monthly || []).forEach(function (v, i) {
+      var kind = cfg.monthlyKind && cfg.monthlyKind[i] ? cfg.monthlyKind[i] : 'hard';
+      if (kind === 'soft') soft += num(v); else hard += num(v);
+    });
+    var full = hard + soft * softFactor;
+    var flows = [], cum = [], dcum = [], netMonthly = [], rateM = Math.pow(1 + annual, 1 / 12) - 1, t, d;
+    var first = -impl + once;
+    flows.push(first);
+    cum.push(first);
+    dcum.push(first);
+    for (t = 1; t <= months; t++) {
+      var factor = rm > 0 ? Math.min(1, t / rm) : 1;
+      var net = full * factor - ongoing;
+      netMonthly.push(net);
+      flows.push(net);
+      cum.push(cum[cum.length - 1] + net);
+      dcum.push(dcum[dcum.length - 1] + net / Math.pow(1 + rateM, t));
+    }
+    var v = npv(rateM, flows);
+    var irrM = irr(flows);
+    var out = {
+      months: months, annualRate: annual, rateM: rateM, ramp: rm, softFactor: softFactor,
+      impl: impl, ongoing: ongoing, once: once, hard: hard, soft: soft, fullMonthly: full,
+      netMonthlyFull: full - ongoing, flows: flows, cum: cum, dcum: dcum, netMonthly: netMonthly,
+      npv: v, irrM: irrM, irrY: irrM === null ? null : Math.pow(1 + irrM, 12) - 1,
+      mirrY: (function () { var m = mirr(flows, rateM, rateM); return m === null ? null : Math.pow(1 + m, 12) - 1; })(),
+      pi: pi(rateM, flows),
+      payback: payback(flows), discPayback: discountedPayback(rateM, flows),
+      firstYearNet: cum[Math.min(12, months)],
+      totalUndiscounted: cum[cum.length - 1],
+      bcr: null,
+      breakEvenMonthly: null
+    };
+    out.bcr = out.pi;
+    /* break-even: the monthly saving that makes NPV zero */
+    var need = -first;
+    var pvAnnuity = 0;
+    for (t = 1; t <= months; t++) pvAnnuity += 1 / Math.pow(1 + rateM, t);
+    if (pvAnnuity > 0) out.breakEvenMonthly = (need / pvAnnuity) + ongoing;
+    out.verdict = verdict(out);
+    return out;
+  }
+  function verdict(r) {
+    var ok = r.npv > 0 && (r.payback !== null) && (r.irrY === null || r.irrY > r.annualRate);
+    var level = 'ok', key = 'ok';
+    if (!(r.npv > 0)) { level = 'bad'; key = 'npv'; }
+    else if (r.payback === null || r.payback > r.months * 0.6) { level = 'warn'; key = 'payback'; }
+    else if (r.soft > 0 && r.hard === 0) { level = 'warn'; key = 'soft'; }
+    return { level: level, key: key, ok: ok };
+  }
+
+  /* ---------------- sensitivity and scenarios ---------------- */
+  function sensitivity(base, delta) {
+    delta = delta === undefined ? 0.2 : delta;
+    var rows = [];
+    function push(name, cfg) {
+      var r = analyze(cfg);
+      rows.push({ name: name, npv: r.npv, delta: r.npv - base.npv });
+    }
+    function scale(arr, k) { return (arr || []).map(function (v) { return num(v) * k; }); }
+    push('implementation cost', { impl: scale(base.implArr, 1 + delta), ongoing: base.ongoingArr, monthly: base.monthlyArr, monthlyKind: base.monthlyKind, once: base.onceArr, months: base.months, rate: base.annualRate * 100, rampMonths: base.ramp, softFactor: base.softFactor });
+    push('ongoing cost', { impl: base.implArr, ongoing: scale(base.ongoingArr, 1 + delta), monthly: base.monthlyArr, monthlyKind: base.monthlyKind, once: base.onceArr, months: base.months, rate: base.annualRate * 100, rampMonths: base.ramp, softFactor: base.softFactor });
+    push('monthly savings', { impl: base.implArr, ongoing: base.ongoingArr, monthly: scale(base.monthlyArr, 1 - delta), monthlyKind: base.monthlyKind, once: base.onceArr, months: base.months, rate: base.annualRate * 100, rampMonths: base.ramp, softFactor: base.softFactor });
+    push('discount rate', { impl: base.implArr, ongoing: base.ongoingArr, monthly: base.monthlyArr, monthlyKind: base.monthlyKind, once: base.onceArr, months: base.months, rate: base.annualRate * 100 * (1 + delta), rampMonths: base.ramp, softFactor: base.softFactor });
+    if (base.soft > 0) {
+      push('soft savings counted', { impl: base.implArr, ongoing: base.ongoingArr, monthly: base.monthlyArr, monthlyKind: base.monthlyKind, once: base.onceArr, months: base.months, rate: base.annualRate * 100, rampMonths: base.ramp, softFactor: base.softFactor === 1 ? 0 : 1 });
+    }
+    rows.sort(function (a, b) { return Math.abs(b.delta) - Math.abs(a.delta); });
+    return { rows: rows, delta: delta, base: base.npv };
+  }
+  function scenarios(base) {
+    function cfg(implK, savK, rateK) {
+      return {
+        impl: (base.implArr || []).map(function (v) { return num(v) * implK; }),
+        ongoing: (base.ongoingArr || []).map(function (v) { return num(v) * implK; }),
+        monthly: (base.monthlyArr || []).map(function (v) { return num(v) * savK; }),
+        monthlyKind: base.monthlyKind, once: base.onceArr, months: base.months,
+        rate: base.annualRate * 100 * rateK, rampMonths: base.ramp, softFactor: base.softFactor
+      };
+    }
+    return [
+      { name: 'pessimistic', cfg: cfg(1.2, 0.8, 1.2), r: analyze(cfg(1.2, 0.8, 1.2)) },
+      { name: 'base', cfg: cfg(1, 1, 1), r: analyze(cfg(1, 1, 1)) },
+      { name: 'optimistic', cfg: cfg(0.9, 1.1, 0.9), r: analyze(cfg(0.9, 1.1, 0.9)) }
+    ];
+  }
+  function npvCurve(base, maxRate) {
+    var pts = [], r, top = maxRate || Math.max(0.3, (base.irrY || 0.3) * 1.6);
+    for (var i = 0; i <= 60; i++) {
+      var annual = top * i / 60;
+      var rateM = Math.pow(1 + annual, 1 / 12) - 1;
+      pts.push({ rate: annual, npv: npv(rateM, base.flows) });
+    }
+    return pts;
+  }
+
+  /* ---------------- legacy single-model API ---------------- */
+  function caseCalc(rows, opts) {
+    opts = opts || {};
+    var groups = { impl: [], ongoing: [], monthly: [], once: [] };
+    (rows || []).forEach(function (r) {
+      if (!groups[r.group]) groups[r.group] = [];
+      groups[r.group].push(num(r.value));
+    });
+    var kinds = (rows || []).filter(function (r) { return r.group === 'monthly'; }).map(function (r) { return r.kind || 'hard'; });
+    var a = analyze({
+      impl: groups.impl, ongoing: groups.ongoing, monthly: groups.monthly, monthlyKind: kinds, once: groups.once,
+      months: opts.months || 36, rate: opts.rate || 12, rampMonths: opts.ramp || 0, softFactor: opts.softFactor === undefined ? 1 : opts.softFactor
+    });
+    a.implArr = groups.impl; a.ongoingArr = groups.ongoing; a.monthlyArr = groups.monthly; a.onceArr = groups.once;
+    return a;
+  }
+
+  return {
+    LINES: LINES, npv: npv, irr: irr, mirr: mirr, pi: pi, payback: payback, discountedPayback: discountedPayback,
+    analyze: analyze, sensitivity: sensitivity, scenarios: scenarios, npvCurve: npvCurve, caseCalc: caseCalc, num: num, round: round
+  };
+});

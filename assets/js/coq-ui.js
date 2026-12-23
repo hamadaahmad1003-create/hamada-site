@@ -1,47 +1,428 @@
-(function(){'use strict';var KEY='ha_coq_input';var C=window.CoqCore;function round(v,d){return C.round(v,d);}
-function q(s,r){return(r||document).querySelector(s);}
-function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-function isEn(){return(document.documentElement.lang||'ar').indexOf('en')===0;}
-var T={ar:{empty:'املا بنود التكلفة والمبيعات عشان الحساب يظهر',total:'إجمالي تكلفة الجودة',qci:'نسبة من المبيعات',perUnit:'تكلفة الوحدة',perGood:'تكلفة الوحدة السليمة',pf:'الوقاية والفحص : الفشل',split:'الاستثمار مقابل الفشل',invest:'وقاية وفحص',failure:'فشل داخلي وخارجي',dist:'توزيع التكلفة على الأربع مجموعات',ice:'التكلفة الخفية (تقدير)',visible:'فشل مرئي في السجلات',hidden:'تقديري غير مسجل',trueCoq:'الإجمالي التقديري',iceNote:'المضاعف من شيتك: الفشل المرئي × {f}. ده تقدير بيفترض إن اللي مش متسجل أكبر من اللي متسجل، مش قياس.',eq:'الإجمالي التقديري {t} = إجمالي تكلفة الجودة {a} + التكلفة الخفية {b}',roi:'لو خفّضت الفشل {p}%',saving:'توفير',back:'عائد على اللي بتستثمره',roiOff:'حرّك نسبة التخفيض عشان تشوف التوفير المحتمل.',diag:'التشخيص',warn:'قبل ما تعتمد النتيجة',noWarn:'',cur:'الأرقام بأي عملة تكتبها — المهم إنها كلها بنفس العملة.',of:'من'},en:{empty:'Fill in the cost lines and sales to see the reading',total:'Total cost of quality',qci:'Share of sales',perUnit:'Cost per unit',perGood:'Cost per good unit',pf:'Prevention and appraisal : failure',split:'Investment against failure',invest:'prevention and appraisal',failure:'internal and external failure',dist:'How the cost splits across the four groups',ice:'Hidden cost (estimate)',visible:'Failure already in the records',hidden:'Estimated, not recorded',trueCoq:'Estimated total',iceNote:'The multiplier comes from your sheet: visible failure x {f}. It is an estimate that assumes the unrecorded part is larger than the recorded part, not a measurement.',eq:'Estimated total {t} = total cost of quality {a} + hidden cost {b}',roi:'If failure drops {p}%',saving:'saving',back:'return on what you invest',roiOff:'Move the reduction slider to see the potential saving.',diag:'The reading',warn:'Before you rely on this',noWarn:'',cur:'Amounts are in whatever currency you type, as long as they all use the same one.',of:'of'}};function L(){return isEn()?T.en:T.ar;}
-function money(v,dec){if(v===null||v===undefined||!isFinite(v))return'—';if(dec){var k=Math.pow(10,dec);var r=Math.round(v*k)/k;return r.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
-return Math.round(v).toLocaleString('en-US');}
-function pc(v,d){if(v===null||v===undefined||!isFinite(v))return'—';var k=Math.pow(10,d===undefined?1:d);return(Math.round(v*k)/k).toString()+'%';}
-function readInputs(){var values=[];for(var i=0;i<32;i++){var el=q('[data-cq-i="'+i+'"]');values.push(el?el.value:'');}
-var get=function(k){var el=q('[data-cq="'+k+'"]');return el?el.value:'';};return{values:values,sales:get('sales'),units:get('units'),goodUnits:get('goodUnits'),hiddenFactor:get('factor'),reducePct:get('reduce')};}
-function render(){var host=q('[data-cq-out]');if(!host)return;var t=L();var s=C.summarize(readInputs());var card=host.closest?host.closest('.lab__tool'):null;if(!s.total){host.innerHTML='<div class="vr__verdict is-empty"><b>'+t.empty+'</b></div>';if(card)card.removeAttribute('data-result');return;}
-var out='';if(s.warnings.length){out+='<div class="cq__warn"><h4>'+t.warn+'</h4><ul>'+s.warnings.map(function(w){return'<li>'+(isEn()?w.en:w.ar)+'</li>';}).join('')+'</ul></div>';}
-out+='<div class="cq__tiles">';out+='<div class="cq__tile cq__tile--main"><span>'+t.total+'</span><b dir="ltr">'+money(s.total)+'</b></div>';out+='<div class="cq__tile"><span>'+t.qci+'</span><b dir="ltr">'+(s.qciPct===null?'—':pc(s.qciPct,1))+'</b>'+
-(s.band?'<i class="cq__band cq__band--'+s.band.key+'">'+(isEn()?s.band.en:s.band.ar)+'</i>':'')+'</div>';out+='<div class="cq__tile"><span>'+t.perUnit+'</span><b dir="ltr">'+(s.costPerUnit===null?'—':money(s.costPerUnit,2))+'</b></div>';out+='<div class="cq__tile"><span>'+t.perGood+'</span><b dir="ltr">'+(s.costPerGoodUnit===null?'—':money(s.costPerGoodUnit,2))+'</b></div>';out+='<div class="cq__tile"><span>'+t.pf+'</span><b dir="ltr">'+(s.pfText||'—')+'</b>'+
-(s.mode?'<i class="cq__band cq__band--'+s.mode.key+'">'+(isEn()?s.mode.en:s.mode.ar)+'</i>':'')+'</div>';out+='</div>';if(s.total>0){var ip=Math.round(s.investShare*1000)/10;out+='<div class="cq__split"><div class="cq__split-bar" role="img" aria-label="'+t.split+'">'+
-'<span class="cq__split-a" style="width:'+ip+'%"></span>'+
-'<span class="cq__split-b" style="width:'+(Math.round((100-ip)*10)/10)+'%"></span></div>'+
-'<div class="cq__split-legend"><span><i class="dot dot--a"></i>'+t.invest+' · '+pc(ip,1)+' · '+money(s.invest)+'</span>'+
-'<span><i class="dot dot--b"></i>'+t.failure+' · '+pc(100-ip,1)+' · '+money(s.failure)+'</span></div></div>';}
-out+='<div class="cq__dist"><h4>'+t.dist+'</h4>';s.groups.forEach(function(g,i){var sh=s.shares[i]*100;out+='<div class="cq__row"><span class="cq__row-name">'+(isEn()?g.en:g.ar)+'</span>'+
-'<span class="cq__row-bar"><i class="cq__row-fill cq__row-fill--'+g.key+'" style="width:'+(Math.round(sh*10)/10)+'%"></i></span>'+
-'<span class="cq__row-val" dir="ltr">'+money(g.total)+' · '+pc(sh,1)+'</span></div>';});out+='</div>';out+='<div class="cq__ice"><h4>'+t.ice+'</h4>'+
-'<div class="cq__ice-rows">'+
-'<div><span>'+t.visible+'</span><b dir="ltr">'+money(s.iceberg.visible)+'</b></div>'+
-'<div><span>'+t.hidden+' (×'+s.iceberg.factor+')</span><b dir="ltr">'+money(s.iceberg.hidden)+'</b></div>'+
-'<div class="is-total"><span>'+t.trueCoq+'</span><b dir="ltr">'+money(s.iceberg.trueCoq)+'</b></div>'+
-'</div><p class="cq__eq" dir="auto">'+t.eq.replace('{t}',money(s.iceberg.trueCoq)).replace('{a}',money(s.total)).replace('{b}',money(s.iceberg.hidden))+'</p>'+
-'<p class="small cq__note">'+t.iceNote.replace('{f}',s.iceberg.factor)+'</p></div>';out+='<div class="cq__roi">';if(s.roi){out+='<h4>'+t.roi.replace('{p}',s.roi.reducePct)+'</h4><div class="cq__roi-rows">'+
-'<div><span>'+t.saving+'</span><b dir="ltr">'+money(s.roi.savings)+'</b></div>'+
-(s.roi.roiPct===null?'':'<div><span>'+t.back+'</span><b dir="ltr">'+pc(s.roi.roiPct,0)+'</b></div>')+
-'</div>';}else{out+='<p class="small">'+t.roiOff+'</p>';}
-out+='</div>';var lines=C.diagnose(s,isEn()?'en':'ar');out+='<div class="st__cheb cq__diag"><h4>'+t.diag+'</h4><ul>'+lines.map(function(x){return'<li>'+x+'</li>';}).join('')+'</ul><p class="small cq__note">'+t.cur+'</p></div>';host.innerHTML=out;if(card){var flat=[t.total+': '+money(s.total)];if(s.qciPct!==null)flat.push(t.qci+': '+pc(s.qciPct,2)+(s.band?' ('+(isEn()?s.band.en:s.band.ar)+')':''));if(s.pfText)flat.push(t.pf+': '+s.pfText+(s.mode?' ('+(isEn()?s.mode.en:s.mode.ar)+')':''));if(s.costPerUnit!==null)flat.push(t.perUnit+': '+money(s.costPerUnit));if(s.costPerGoodUnit!==null)flat.push(t.perGood+': '+money(s.costPerGoodUnit));s.groups.forEach(function(g,i){flat.push((isEn()?g.en:g.ar)+': '+money(g.total)+' ('+pc(s.shares[i]*100,1)+')');});flat=flat.concat(lines);card.setAttribute('data-result',flat.join('\n'));}}
-function fill(src){for(var i=0;i<32;i++){var el=q('[data-cq-i="'+i+'"]');if(el)el.value=(src.values&&src.values[i]!==undefined&&src.values[i]!==0)?src.values[i]:(src.values?'':'');}
-[['sales','sales'],['units','units'],['goodUnits','goodUnits'],['factor','hiddenFactor'],['reduce','reducePct']].forEach(function(pair){var el=q('[data-cq="'+pair[0]+'"]');var v=src[pair[1]];if(el)el.value=v===undefined||v===null?'':v;});}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(readInputs()));}catch(e){}}
-function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return false;var s=JSON.parse(raw);for(var i=0;i<32;i++){var el=q('[data-cq-i="'+i+'"]');if(el)el.value=(s.values&&s.values[i]!==undefined&&s.values[i]!==null)?s.values[i]:'';}
-['sales','units','goodUnits','factor','reduce'].forEach(function(k){var el=q('[data-cq="'+k+'"]');if(el)el.value=s[k]===undefined||s[k]===null?'':s[k];});return true;}catch(e){return false;}}
-function init(){if(!C)return;if(!load())fill(C.EXAMPLE);qa('[data-cq],[data-cq-i]').forEach(function(el){el.addEventListener('input',function(){render();save();});el.addEventListener('change',function(){render();save();});});var ex=q('[data-cq-example]');if(ex)ex.addEventListener('click',function(){fill(C.EXAMPLE);render();save();});var clr=q('[data-cq-clear]');if(clr)clr.addEventListener('click',function(){qa('[data-cq],[data-cq-i]').forEach(function(el){el.value='';});render();save();});render();}
-function reportSpec(){var host=q('[data-cq-out]');if(!host)return null;var raw=readInputs();var s=C.summarize(raw);if(!s.total)return null;var en=isEn();var sections=[];var base=[];base.push([en?'Net sales':'صافي المبيعات',money(s.sales)]);base.push([en?'Units produced':'الوحدات المنتجة',money(s.units)]);if(s.goodUnits!==null)base.push([en?'Good units':'الوحدات السليمة',money(s.goodUnits)]);base.push([en?'Hidden-cost multiplier':'مضاعف التكلفة الخفية','×'+s.iceberg.factor]);if(s.roi)base.push([en?'Assumed failure reduction':'نسبة تخفيض الفشل المفترضة',s.roi.reducePct+'%']);sections.push({title:en?'Inputs you entered':'المدخلات اللي كتبتها',rows:base});var flat=C.flat();var vals=raw.values.map(C.num);s.groups.forEach(function(g,gi){var rows=[];for(var ii=0;ii<8;ii++){var v=vals[gi*8+ii]||0;rows.push([(en?flat[gi*8+ii].en:flat[gi*8+ii].ar),v===0?'—':money(v)]);}
-rows.push([(en?'Group total':'إجمالي المجموعة'),money(g.total)]);sections.push({title:(en?g.en:g.ar)+': '+money(g.total)+' — '+pc(s.shares[gi]*100,1)+(en?' of the cost':' من التكلفة'),rows:rows});});var results=[];results.push([en?'Total cost of quality':'إجمالي تكلفة الجودة',money(s.total)]);if(s.qciPct!==null)results.push([en?'Share of sales':'نسبة من المبيعات',pc(s.qciPct,2)+' — '+(en?s.band.en:s.band.ar)]);if(s.costPerUnit!==null)results.push([en?'Cost per unit':'تكلفة الوحدة',money(s.costPerUnit,2)]);if(s.costPerGoodUnit!==null)results.push([en?'Cost per good unit':'تكلفة الوحدة السليمة',money(s.costPerGoodUnit,2)]);if(s.pfText)results.push([en?'Prevention and appraisal : failure':'الوقاية والفحص : الفشل',s.pfText+' — '+(en?s.mode.en:s.mode.ar)]);s.groups.forEach(function(g,i){results.push([(en?g.en:g.ar),money(g.total)+' · '+pc(s.shares[i]*100,1)]);});results.push([en?'Visible failure cost':'الفشل المرئي في السجلات',money(s.iceberg.visible)]);results.push([en?'Estimated hidden cost (×'+s.iceberg.factor+')':'التكلفة الخفية التقديرية (×'+s.iceberg.factor+')',money(s.iceberg.hidden)]);results.push([en?'Estimated total = COQ + hidden':'الإجمالي التقديري = تكلفة الجودة + الخفية',money(s.iceberg.trueCoq)]);if(s.roi){results.push([en?'Saving if failure drops '+s.roi.reducePct+'%':'التوفير لو الفشل نزل '+s.roi.reducePct+'%',money(s.roi.savings)]);if(s.roi.roiPct!==null)results.push([en?'Return on prevention and appraisal':'العائد على الوقاية والفحص',pc(s.roi.roiPct,0)]);}
-var isExample=JSON.stringify(raw.values.map(C.num))===JSON.stringify(C.EXAMPLE.values.map(C.num))&&s.sales===C.EXAMPLE.sales;var order2=s.groups.slice().sort(function(a,b){return b.total-a.total;});var big=order2[0];var bigShare=s.total?big.total/s.total*100:0;var exec=[{label:en?'Total cost of quality':'إجمالي تكلفة الجودة',value:money(s.total),main:true},{label:en?'Share of sales':'نسبتها من المبيعات',value:s.qciPct===null?'—':pc(s.qciPct,1),note:s.band?(en?s.band.en:s.band.ar):''},{label:en?'Saving if failure drops '+(s.roi?s.roi.reducePct:0)+'%':'التوفير لو الفشل نزل '+(s.roi?s.roi.reducePct:0)+'%',value:s.roi?money(s.roi.savings):'—',note:s.roi&&s.roi.roiPct!==null?(en?'return ':'عائد ')+pc(s.roi.roiPct,0):''}];var verdict=en?'Cost of quality is '+money(s.total)+' across '+s.itemsEntered+' lines, '+(s.qciPct===null?'with sales not given':round(s.qciPct,1)+'% of sales')+
-', and '+pc(bigShare,0)+' of it sits in '+big.en+'.':'تكلفة الجودة '+money(s.total)+' موزعة على '+s.itemsEntered+' بندًا، '+
-(s.qciPct===null?'من غير مبيعات محددة':'بنسبة '+round(s.qciPct,1)+'% من المبيعات')+
-'، و'+pc(bigShare,0)+' منها في «'+big.ar+'».';var charts=[{type:'bars',title:en?'Cost of quality across the four groups':'توزيع تكلفة الجودة على المجموعات الأربع',total:s.total,items:s.groups.map(function(g,i){return{key:g.key,label:en?g.en:g.ar,value:g.total,valueText:money(g.total),pctText:pc(s.shares[i]*100,1)};})},(function(){var flatItems=C.flat().map(function(it,idx){return{idx:idx,key:it.group.key,label:en?it.en:it.ar,value:vals[idx]||0};}).filter(function(x){return x.value>0;}).sort(function(a,b){return b.value-a.value;}).slice(0,6);var mx=flatItems.length?flatItems[0].value:1;return{type:'bars',title:en?'The six largest single lines':'أكبر ستة بنود مفردة',total:s.total,items:flatItems.map(function(x){return{key:x.key,label:x.label.length>30?x.label.slice(0,29)+'…':x.label,value:x.value,valueText:money(x.value),pctText:pc(s.total?x.value/s.total*100:0,1)};})};})(),{type:'split',title:en?'Prevention and appraisal against failure':'الوقاية والفحص مقابل الفشل',investPct:s.total?s.invest/s.total*100:0,investLabel:en?'Prevention and appraisal':'وقاية وفحص',investValue:money(s.invest),failureLabel:en?'Internal and external failure':'فشل داخلي وخارجي',failureValue:money(s.failure)}];var recs=[];if(en){recs.push('Start with '+big.en+': '+money(big.total)+', which is '+pc(bigShare,1)+' of the total. Every point off it is worth about '+money(big.total/100)+'.');if(s.topLine)recs.push('The single largest line is "'+s.topLine.en+'" at '+money(s.topLine.value)+'. It is one number in one place, so an action there shows up fastest.');if(s.pf!==null)recs.push('Every 1 spent on prevention and appraisal carries '+round(s.pf,1)+' of failure cost ('+s.mode.en.toLowerCase()+'). Move part of the fixing budget into prevention.');if(s.external>0)recs.push('External failure is '+money(s.external)+', '+pc(s.external/s.failure*100,1)+' of all failure cost. Review warranty terms, complaint response time and shipping protection.');if(s.qciPct!==null&&s.qciPct>15)recs.push('Cost of quality is '+round(s.qciPct,1)+'% of sales. Bringing it down to 15% would free '+money(s.total-s.sales*0.15)+'.');if(s.costPerUnit!==null)recs.push('Every unit carries '+money(s.costPerUnit,2)+' of quality cost'+(s.costPerGoodUnit!==null?', and every good unit '+money(s.costPerGoodUnit,2):'')+'. Put that number in front of the production meeting.');}else{recs.push('ابدأ بـ«'+big.ar+'»: '+money(big.total)+' أي '+pc(bigShare,1)+' من الإجمالي. كل نقطة تخفيض فيها تساوي حوالي '+money(big.total/100)+'.');if(s.topLine)recs.push('أكبر بند لوحده «'+s.topLine.ar+'» بـ'+money(s.topLine.value)+' — رقم واحد في مكان واحد، فأي إجراء عليه بيبان أسرع.');if(s.pf!==null)recs.push('كل جنيه في الوقاية والفحص بيقابله '+round(s.pf,1)+' جنيه خسارة فشل ('+s.mode.ar+'). انقل جزء من ميزانية الإصلاح للوقاية.');if(s.external>0)recs.push('الفشل الخارجي '+money(s.external)+' أي '+pc(s.external/s.failure*100,1)+' من خسائر الفشل. راجع شروط الضمان وسرعة الرد على الشكوى وحماية الشحن.');if(s.qciPct!==null&&s.qciPct>15)recs.push('النسبة من المبيعات '+round(s.qciPct,1)+'%. لو نزلت لحد 15% التوفير '+money(s.total-s.sales*0.15)+'.');if(s.costPerUnit!==null)recs.push('كل وحدة شايلة '+money(s.costPerUnit,2)+' تكلفة جودة'+(s.costPerGoodUnit!==null?'، والوحدة السليمة '+money(s.costPerGoodUnit,2):'')+'. خلّي الرقم ده في اجتماع الإنتاج.');}
-return{exec:exec,verdict:verdict,charts:charts,chartsTitle:en?'Cost distribution':'توزيع التكلفة',recommendations:recs,method:en?['Model: prevention, appraisal, internal failure and external failure, with the same 32 lines as the Quality Mastermind workbook.','The 5% and 15% bands are the thresholds used in that workbook, not an external standard.','Hidden cost is an estimate at the multiplier shown on the visible failure cost; it is not a measurement.','Amounts are in the single currency entered; no conversion is applied.','Nothing here is calculated from external benchmarks: every figure comes from the numbers entered on the tool page.']:['النموذج: الوقاية والفحص والفشل الداخلي والفشل الخارجي، بنفس الـ32 بندًا اللي في ملف Quality Mastermind.','حدود 5% و15% هي الحدود المستخدمة في الملف نفسه، مش معيار خارجي.','التكلفة الخفية تقدير بمضاعف على الفشل المرئي، مش قياس.','الأرقام بعملة واحدة زي ما اتكتبت، ومن غير أي تحويل.','مفيش رقم هنا جاي من مرجع خارجي: كل رقم محسوب من المدخلات اللي على صفحة الأداة.'],lang:en?'en':'ar',title:en?'Cost of quality report':'تقرير تكلفة الجودة',subtitle:en?'Prevention, appraisal, internal and external failure — the same 32 lines as the Quality Mastermind workbook, with a written reading.':'الوقاية والفحص والفشل الداخلي والخارجي — نفس الـ32 بندًا اللي في ملف Quality Mastermind، مع قراءة مكتوبة.',toolAr:'تكلفة الجودة',toolEn:'Cost of quality',client:((q('[data-cq-client]')||{}).value||'').trim(),sections:sections,resultsTitle:en?'The result: '+money(s.total)+(s.qciPct===null?'':', '+pc(s.qciPct,1)+' of sales'):'النتيجة: '+money(s.total)+(s.qciPct===null?'':' — '+pc(s.qciPct,1)+' من المبيعات'),results:results,diagnosisTitle:en?'The reading':'القراءة',diagnosis:C.diagnose(s,en?'en':'ar'),warningsTitle:en?'Warnings that applied':'التحذيرات اللي ظهرت',warnings:s.warnings.map(function(w){return en?w.en:w.ar;}),note:(isExample?(en?'The figures in this report are the illustrative example built into the tool, not a real company data. ':'الأرقام في التقرير ده هي المثال التوضيحي الموجود في الأداة، مش أرقام شركة حقيقية. '):'')+
-(en?'Amounts are in the currency entered; all lines use the same currency. The hidden cost is an estimate at the multiplier shown, not a measurement.':'الأرقام بعملة واحدة زي ما اتكتبت. التكلفة الخفية تقدير بالمضاعف المكتوب، مش قياس.'),pdfTitle:(en?'Cost of quality report':'تقرير تكلفة الجودة'),pdfSubject:en?'Cost of quality on the prevention, appraisal and failure model — share of sales, cost per unit and hidden cost':'تكلفة الجودة بنموذج الوقاية والفحص والفشل — نسبة من المبيعات وتكلفة الوحدة والتكلفة الخفية',filename:'ExcellenceOS-QualityCost-'+(function(){var d=new Date(),mm=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(mm<10?'0'+mm:mm)+'-'+(dd<10?'0'+dd:dd);})()+'.pdf'};}
-window.haReport=reportSpec;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();document.addEventListener('ha:lang',render);})();
+/*!
+ * coq-ui.js — cost of quality workspace
+ * Tabs: PAF summary, by product or line, trend by period, economic conformance
+ * level, session. Plots zoom and toggle series; the reading says where the money
+ * sits and where to start.
+ */
+(function () {
+  'use strict';
+  var C = window.CoqCore, M = window.LabMT;
+  if (!C || !M) return;
+  var T = function (ar, en) { return M.T(ar, en); };
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = 'ha_coq', KEY2 = 'ha_coq_mt';
+
+  var EXAMPLE = {
+    sales: 61075, units: 7000, goodUnits: 7000, factor: 3, reduce: 20,
+    lines: { 0: 2931.6, 8: 6253.1, 16: 4519.4, 24: 327.8 }
+  };
+  var PRODUCTS = [
+    { name: 'خط 1 — شirt', sales: 26000, prevention: 1100, appraisal: 2400, internal: 1800, external: 140 },
+    { name: 'خط 2 — بنطلون', sales: 21000, prevention: 1200, appraisal: 2300, internal: 1600, external: 120 },
+    { name: 'خط 3 — جاكيت', sales: 14075, prevention: 631, appraisal: 1553, internal: 1119, external: 68 }
+  ];
+  var PERIODS = [
+    { name: 'Q1', sales: 56000, prevention: 2200, appraisal: 5600, internal: 5200, external: 700 },
+    { name: 'Q2', sales: 58000, prevention: 2600, appraisal: 5400, internal: 4700, external: 560 },
+    { name: 'Q3', sales: 60000, prevention: 2900, appraisal: 5200, internal: 4100, external: 420 },
+    { name: 'Q4', sales: 61075, prevention: 2932, appraisal: 6253, internal: 4519, external: 328 }
+  ];
+
+  var st = { tab: 'sum', products: null, periods: null, opt: { p: null, f: null, e: 0.5 } };
+
+  function f(v, d) { return M.fmt(v, d); }
+  function money(v, d) { return M.fmt(v, d === undefined ? 0 : d); }
+  function items() {
+    var out = [];
+    for (var i = 0; i < 32; i++) { var el = q('[data-cq-i="' + i + '"]'); out.push(el ? el.value : 0); }
+    return out;
+  }
+  function params() {
+    var g = function (k) { var el = q('[data-cq="' + k + '"]'); return el ? el.value : ''; };
+    return { sales: g('sales'), units: g('units'), goodUnits: g('goodUnits'), factor: g('factor'), reduce: g('reduce') };
+  }
+  function readProducts() {
+    var rows = [];
+    for (var r = 0; r < 3; r++) {
+      var nm = q('[data-cq-p="' + r + '-name"]');
+      rows.push({
+        name: nm ? nm.value : '',
+        sales: (q('[data-cq-p="' + r + '-sales"]') || {}).value,
+        prevention: (q('[data-cq-p="' + r + '-prevention"]') || {}).value,
+        appraisal: (q('[data-cq-p="' + r + '-appraisal"]') || {}).value,
+        internal: (q('[data-cq-p="' + r + '-internal"]') || {}).value,
+        external: (q('[data-cq-p="' + r + '-external"]') || {}).value
+      });
+    }
+    return rows;
+  }
+  function readPeriods() {
+    var rows = [];
+    for (var r = 0; r < 4; r++) {
+      var nm = q('[data-cq-t="' + r + '-name"]');
+      rows.push({
+        name: nm ? nm.value : '',
+        sales: (q('[data-cq-t="' + r + '-sales"]') || {}).value,
+        prevention: (q('[data-cq-t="' + r + '-prevention"]') || {}).value,
+        appraisal: (q('[data-cq-t="' + r + '-appraisal"]') || {}).value,
+        internal: (q('[data-cq-t="' + r + '-internal"]') || {}).value,
+        external: (q('[data-cq-t="' + r + '-external"]') || {}).value
+      });
+    }
+    return rows;
+  }
+
+  /* ---------------- charts ---------------- */
+  function drawGroups(r) {
+    var host = q('[data-cq-groups]');
+    if (!host) return;
+    var labels = r.groups.map(function (g) { return M.isEn() ? g.en : g.ar; });
+    M.plot(host, {
+      title: T('توزيع تكلفة الجودة على المجموعات الأربع', 'Cost of quality across the four groups'),
+      type: 'bar', labels: labels,
+      datasets: [
+        { label: T('القيمة', 'Value'), data: r.groups.map(function (g) { return g.total; }), color: '#1f7ae0', fillColor: '#8fc0ee',
+          pointColors: null }
+      ],
+      yMin: 0,
+      yTick: function (v) { return v >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      tipTitle: function (i) { return labels[i]; },
+      tipLabel: function (i, name, c) {
+        return [T('القيمة: ', 'Value: ') + money(r.groups[i].total),
+          T('النسبة: ', 'Share: ') + f(r.shares[i] * 100, 1) + '%'];
+      },
+      foot: function () {
+        return '<span>' + T('استثمار', 'Invest') + ' <b>' + money(r.invest) + '</b></span><span>' + T('فشل', 'Failure') + ' <b>' + money(r.failure) + '</b></span>' +
+          '<span>' + T('النسبة', 'Ratio') + ' <b>' + (r.pf !== null ? f(r.pf, 2) : '—') + ' : 1</b></span>';
+      }
+    });
+  }
+  function drawPareto(p) {
+    var host = q('[data-cq-pareto]');
+    if (!host) return;
+    if (!p.rows.length) { host.innerHTML = '<div class="mt-empty">' + T('أدخل بنود التكلفة لعرض باريتو', 'Enter cost lines to see the Pareto') + '</div>'; return; }
+    var top = p.rows.slice(0, 10);
+    var labels = top.map(function (r, i) { return String(i + 1); });
+    M.plot(host, {
+      title: T('باريتو: أكبر 10 بنود في تكلفة الجودة', 'Pareto: the ten largest cost lines'),
+      type: 'bar', labels: labels,
+      datasets: [
+        { label: T('القيمة', 'Value'), type: 'bar', data: top.map(function (r) { return r.value; }), color: '#1f7ae0', fillColor: '#8fc0ee', order: 2 },
+        { label: T('التراكمي %', 'Cumulative %'), type: 'line', data: top.map(function (r) { return r.cum * 100; }), color: '#d92b2b', width: 1.8, radius: 2.4, y2: true, order: 1 }
+      ],
+      y2: { min: 0, max: 100, tick: function (v) { return f(v, 0) + '%'; } },
+      yTick: function (v) { return v >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      tipTitle: function (i) { return top[i] ? (M.isEn() ? top[i].en : top[i].ar) : ''; },
+      tipLabel: function (i, name) {
+        if (!top[i]) return null;
+        return [T('القيمة: ', 'Value: ') + money(top[i].value), T('النسبة: ', 'Share: ') + f(top[i].share * 100, 1) + '%',
+          T('التراكمي: ', 'Cumulative: ') + f(top[i].cum * 100, 1) + '%'];
+      },
+      foot: function () {
+        var first80 = 0;
+        p.rows.forEach(function (r) { if (r.cum <= 0.8 + 1e-9) first80++; });
+        return '<span>' + T('عدد البنود حتى 80%', 'lines to reach 80%') + ' <b>' + first80 + '</b></span><span>' + T('إجمالي البنود', 'lines with cost') + ' <b>' + p.rows.length + '</b></span>';
+      }
+    });
+  }
+  function drawProducts(pl) {
+    var host = q('[data-cq-prod-chart]');
+    if (!host) return;
+    if (!pl.rows.length) { host.innerHTML = '<div class="mt-empty">' + T('أدخل بيانات المنتجات أو الخطوط', 'Enter the product or line data') + '</div>'; return; }
+    var labels = pl.rows.map(function (r, i) { return r.name || ('#' + (i + 1)); });
+    M.plot(host, {
+      title: T('تكلفة الجودة كنسبة من مبيعات كل منتج', 'Cost of quality as a share of each product sales'),
+      type: 'bar', labels: labels,
+      datasets: [
+        { label: T('تكلفة الجودة %', 'CoQ %'), type: 'bar', data: pl.rows.map(function (r) { return r.qci === null ? null : r.qci * 100; }), color: '#1f7ae0', fillColor: '#8fc0ee', order: 2 },
+        { label: T('الفشل %', 'Failure %'), type: 'line', data: pl.rows.map(function (r) { return r.copq === null ? null : r.copq * 100; }), color: '#d92b2b', width: 1.8, radius: 2.6, order: 1 }
+      ],
+      yMin: 0,
+      yTick: function (v) { return f(v, 0) + '%'; },
+      tipTitle: function (i) { return labels[i]; },
+      tipLabel: function (i, name, c) { return f(c.parsed.y, 2) + '%'; },
+      foot: function () {
+        return '<span>' + T('إجمالي المبيعات', 'Sales') + ' <b>' + money(pl.totals.sales) + '</b></span>' +
+          '<span>' + T('إجمالي التكلفة', 'CoQ') + ' <b>' + money(pl.totals.total) + '</b></span>' +
+          '<span>' + T('النسبة', 'Share') + ' <b>' + (pl.totals.qci !== null ? f(pl.totals.qci * 100, 2) + '%' : '—') + '</b></span>';
+      }
+    });
+  }
+  function drawTrend(tr) {
+    var host = q('[data-cq-trend-chart]');
+    if (!host) return;
+    if (!tr.rows.length) { host.innerHTML = '<div class="mt-empty">' + T('أدخل فترات لمقارنة الاتجاه', 'Enter periods to see the trend') + '</div>'; return; }
+    var labels = tr.rows.map(function (r) { return r.name; });
+    M.plot(host, {
+      title: T('تكلفة الجودة عبر الفترات', 'Cost of quality across periods'),
+      type: 'bar', labels: labels,
+      datasets: [
+        { label: T('وقاية', 'Prevention'), type: 'bar', data: tr.rows.map(function (r) { return r.prevention; }), color: '#0f9d76', fillColor: '#7fd0b6', order: 4 },
+        { label: T('تقييم', 'Appraisal'), type: 'bar', data: tr.rows.map(function (r) { return r.appraisal; }), color: '#1f7ae0', fillColor: '#8fc0ee', order: 4 },
+        { label: T('فشل داخلي', 'Internal'), type: 'bar', data: tr.rows.map(function (r) { return r.internal; }), color: '#b45309', fillColor: '#e6b980', order: 4 },
+        { label: T('فشل خارجي', 'External'), type: 'bar', data: tr.rows.map(function (r) { return r.external; }), color: '#d92b2b', fillColor: '#f0a3a3', order: 4 },
+        { label: T('النسبة %', 'CoQ %'), type: 'line', data: tr.rows.map(function (r) { return r.qci === null ? null : r.qci * 100; }), color: '#0f172a', width: 2, radius: 3, y2: true, order: 1 }
+      ],
+      y2: { min: 0, beginAtZero: true, tick: function (v) { return f(v, 0) + '%'; } },
+      yTick: function (v) { return v >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      tipTitle: function (i) { return labels[i]; },
+      tipLabel: function (i, name, c) {
+        if (name === T('النسبة %', 'CoQ %')) return f(c.parsed.y, 2) + '%';
+        return money(c.parsed.y);
+      },
+      foot: function () {
+        return (tr.slope === null ? '' : '<span>' + T('ميل النسبة', 'slope') + ' <b>' + f(tr.slope * 100, 3) + ' ' + T('نقطة/فترة', 'pt/period') + '</b></span><span>R² <b>' + f(tr.r2, 3) + '</b></span>') +
+          (tr.first && tr.last ? '<span>' + T('من', 'from') + ' <b>' + (tr.first.qci !== null ? f(tr.first.qci * 100, 2) + '%' : '—') + '</b> ' + T('إلى', 'to') + ' <b>' + (tr.last.qci !== null ? f(tr.last.qci * 100, 2) + '%' : '—') + '</b></span>' : '');
+      }
+    });
+  }
+  function drawOptimum(op) {
+    var host = q('[data-cq-opt-chart]');
+    if (!host) return;
+    var pts = op.points;
+    var labels = pts.map(function (p) { return f(p.p, 0); });
+    M.plot(host, {
+      title: T('المستوى الاقتصادي للجودة: وقاية + فشل', 'Economic conformance level: prevention + failure'),
+      sub: T('الخط الأسود هو الإجمالي — أدنى نقطة هي المستوى الأمثل', 'the dark line is the total - its lowest point is the optimum'),
+      type: 'line', labels: labels,
+      datasets: [
+        { label: T('الإجمالي', 'Total'), data: pts.map(function (p) { return p.total; }), color: '#0f172a', width: 2.2, order: 1 },
+        { label: T('الوقاية + التقييم', 'Prevention + appraisal'), data: pts.map(function (p) { return p.p; }), color: '#0f9d76', width: 1.6, order: 2 },
+        { label: T('الفشل', 'Failure'), data: pts.map(function (p) { return p.fail; }), color: '#d92b2b', width: 1.6, dash: [5, 3], order: 2 }
+      ],
+      yMin: 0,
+      yTick: function (v) { return v >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      xTick: function (v, i) { return i % 2 ? '' : v; },
+      tipTitle: function (i) { return T('استثمار وقاية ', 'Prevention ') + money(pts[i] && pts[i].p); },
+      tipLabel: function (i, name, c) {
+        if (!pts[i]) return null;
+        return [T('الإجمالي: ', 'Total: ') + money(pts[i].total), T('وقاية: ', 'Prevention: ') + money(pts[i].p), T('فشل: ', 'Failure: ') + money(pts[i].fail)];
+      },
+      foot: function () {
+        return '<span>' + T('الأمثل', 'optimum') + ' <b>' + money(op.best.p) + '</b></span><span>' + T('أدنى إجمالي', 'min total') + ' <b>' + money(op.best.total) + '</b></span>' +
+          '<span>' + T('الوضع الحالي', 'current') + ' <b>' + money(op.current.total) + '</b></span><span>' + T('الوفر الممكن', 'possible gain') + ' <b>' + money(op.gain) + '</b></span>';
+      }
+    });
+  }
+
+  /* ---------------- reading ---------------- */
+  function reading(r, p, pl, tr) {
+    var host = q('[data-cq-read]');
+    if (!host) return;
+    if (!r.total) { host.innerHTML = '<div class="mt-empty">' + T('أدخل بنود التكلفة والمبيعات لعرض القراءة', 'Enter the cost lines and sales to see the reading') + '</div>'; return; }
+    var top = p.rows[0];
+    var what = T('إجمالي تكلفة الجودة ' + money(r.total) + '، أي ' + (r.qciPct !== null ? f(r.qciPct, 2) + '% من المبيعات' : 'بدون مبيعات محددة') +
+      '. منها ' + money(r.failure) + ' تكلفة فشل (' + (r.failureShare !== null ? f(r.failureShare * 100, 1) : '—') + '% من التكلفة) و' + money(r.invest) + ' استثمار في المنع والفحص.',
+      'Total cost of quality is ' + money(r.total) + (r.qciPct !== null ? ', or ' + f(r.qciPct, 2) + '% of sales' : '') +
+      ': ' + money(r.failure) + ' of failure cost (' + (r.failureShare !== null ? f(r.failureShare * 100, 1) : '—') + '% of the total) and ' + money(r.invest) + ' invested in prevention and appraisal.');
+    var level = 'ok', badge = T('تحت السيطرة', 'In hand');
+    if (r.qciPct !== null) {
+      if (r.qciPct > 15) { level = 'bad'; badge = T('مرتفعة', 'High'); }
+      else if (r.qciPct > 8) { level = 'warn'; badge = T('تحت المراقبة', 'Watch'); }
+    }
+    if (r.failureShare !== null && r.failureShare > 0.5) { if (level === 'ok') { level = 'warn'; badge = T('الفشل غالب', 'Failure-dominated'); } }
+    var cause, action;
+    if (r.failureShare !== null && r.failureShare > 0.6) {
+      cause = T('الفشل بياكل ' + f(r.failureShare * 100, 0) + '% من تكلفة الجودة' + (top ? '، وأكبر بند فيه «' + (M.isEn() ? top.en : top.ar) + '» بـ ' + money(top.value) : '') + '. النسبة دي معناها إن المال بيتصرف بعد ما العيب بيحصل، مش قبلها.',
+        'Failure takes ' + f(r.failureShare * 100, 0) + '% of the cost of quality' + (top ? ', and the largest line is "' + (M.isEn() ? top.en : top.ar) + '" at ' + money(top.value) : '') + '. That share means the money is spent after defects happen, not before.');
+      action = T('ابدأ من أكبر بند فشل: حلّل أسبابه الجذرية، وحوّل جزء من المبلغ المصروف على الفشل إلى منع (تدريب، صيانة وقائية، ضبط عملية). القاعدة العملية: كل جنيه في المنع لازم يوفّر أكتر من جنيه في الفشل داخل نفس السنة.',
+        'Start from the largest failure line: root-cause it, then move part of the failure spend into prevention (training, preventive maintenance, process control). The practical rule: every pound of prevention has to save more than a pound of failure within the same year.');
+    } else if (r.failureShare !== null && r.failureShare < 0.3) {
+      cause = T('الفشل ' + f(r.failureShare * 100, 0) + '% بس من التكلفة، والاستثمار في المنع والفحص هو الأكبر. النظام ناضج، لكن راجع هل الفحص نفسه بيضيف قيمة ولا بيغطي على مشكلة مش محلولة.',
+        'Failure is only ' + f(r.failureShare * 100, 0) + '% of the cost, and prevention plus appraisal dominates. The system is mature, but check whether the appraisal work adds value or is covering an unsolved problem.');
+      action = T('راجع بنود الفحص والتقييم: أي بند مش بيمنع عيبًا ولا بيكشفه قبل الخروج، فهو تكلفة بلا عائد. حوّل جزءًا منه إلى منع، وأعد قياس النسبة بعد ربع سنة.',
+        'Review the appraisal lines: any line that neither prevents a defect nor catches one before it leaves is cost without return. Move part of it to prevention and re-measure the ratio after a quarter.');
+    } else {
+      cause = T('النسبة بين الفشل والاستثمار ' + (r.pf !== null ? f(r.pf, 2) : '—') + ' : 1، أي أن كل وحدة استثمار في المنع والفحص يقابلها ' + (r.pf !== null ? f(r.pf, 2) : '—') + ' في الفشل. التوازن ده هو اللي بيحدد هل تزود المنع ولا تقلل الفحص.',
+        'Failure to investment is ' + (r.pf !== null ? f(r.pf, 2) : '—') + ' : 1: every unit spent on prevention and appraisal meets ' + (r.pf !== null ? f(r.pf, 2) : '—') + ' of failure. That balance decides whether to raise prevention or cut appraisal.');
+      action = T('استخدم تبويب «المستوى الأمثل»: حرّك استثمار المنع وشوف أين تصل التكلفة الكلية لأقل قيمة، ثم اختبر التغيير على بند واحد قبل تعميمه.',
+        'Use the economic conformance tab: move the prevention spend and see where the total cost is lowest, then test the change on one line before rolling it out.');
+    }
+    var note = T('التكلفة الخفية المقدّرة (بمضاعف ' + r.hiddenFactor + '×) ' + money(r.hidden) + ' إضافية على الفشل المسجّل. ولو انخفض الفشل ' + f(r.reducePct, 0) + '% بالاستثمار في المنع، الوفر السنوي المتوقع ' + money(r.reduction) + '.',
+      'Estimated hidden cost at a ' + r.hiddenFactor + 'x multiplier is a further ' + money(r.hidden) + ' on top of recorded failure. If failure drops ' + f(r.reducePct, 0) + '% through prevention, the expected annual saving is ' + money(r.reduction) + '.');
+    if (tr && tr.slope !== null && tr.rows.length >= 3) {
+      note += ' ' + T('اتجاه النسبة ' + (tr.slope < 0 ? 'نازل' : 'صاعد') + ' بمقدار ' + f(Math.abs(tr.slope * 100), 3) + ' نقطة في الفترة (R² = ' + f(tr.r2, 2) + ').',
+        'The ratio trend is ' + (tr.slope < 0 ? 'falling' : 'rising') + ' by ' + f(Math.abs(tr.slope * 100), 3) + ' points per period (R² = ' + f(tr.r2, 2) + ').');
+    }
+    host.innerHTML = M.reading({ level: level, badge: badge, head: r.qciPct !== null ? 'CoQ ' + f(r.qciPct, 1) + '%' : money(r.total), what: what, cause: cause, action: action, note: note });
+  }
+
+  function sessionText(r, p, pl, tr, op) {
+    function pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+    var s = 'Cost of Quality — PAF Summary\n' + '='.repeat(44) + '\n\n';
+    s += '  ' + pad('Line', 34) + pad('Cost', 12) + '% of CoQ\n';
+    r.groups.forEach(function (g, i) {
+      s += '  ' + pad((M.isEn() ? g.en : g.ar), 34) + pad(money(g.total), 12) + f(r.shares[i] * 100, 2) + '%\n';
+    });
+    s += '  ' + pad('Total cost of quality', 34) + pad(money(r.total), 12) + '100.00%\n';
+    s += '  ' + pad('Cost of poor quality (COPQ)', 34) + pad(money(r.failure), 12) + (r.total ? f(r.failure / r.total * 100, 2) : '-') + '%\n\n';
+    if (r.sales) s += '  ' + pad('Net sales', 34) + money(r.sales) + '\n' + '  ' + pad('CoQ as % of sales', 34) + f(r.qciPct, 2) + '%\n';
+    if (r.units) s += '  ' + pad('Units produced', 34) + money(r.units) + '\n' + '  ' + pad('CoQ per unit', 34) + f(r.costPerUnit, 3) + '\n';
+    if (r.costPerGoodUnit) s += '  ' + pad('CoQ per good unit', 34) + f(r.costPerGoodUnit, 3) + '\n';
+    s += '  ' + pad('Prevention + appraisal', 34) + money(r.invest) + '\n' + '  ' + pad('Failure / investment ratio', 34) + (r.pf !== null ? f(r.pf, 2) : '-') + '\n';
+    s += '  ' + pad('Hidden cost estimate (' + r.hiddenFactor + 'x)', 34) + money(r.hidden) + '\n';
+    if (p.rows.length) {
+      s += '\n  Pareto (top 8)\n';
+      p.rows.slice(0, 8).forEach(function (row, i) {
+        s += '  ' + pad((i + 1) + '. ' + (M.isEn() ? row.en : row.ar), 40) + pad(money(row.value), 12) + f(row.cum * 100, 1) + '% cum\n';
+      });
+    }
+    if (pl.rows.length) {
+      s += '\n  By product / line\n';
+      pl.rows.forEach(function (row) {
+        s += '  ' + pad(row.name || '-', 26) + pad(money(row.total), 12) + (row.qci !== null ? f(row.qci * 100, 2) + '% of sales' : '-') + '\n';
+      });
+    }
+    if (tr.rows.length) {
+      s += '\n  Trend\n';
+      tr.rows.forEach(function (row) {
+        s += '  ' + pad(row.name, 10) + pad(money(row.total), 12) + (row.qci !== null ? f(row.qci * 100, 2) + '%' : '-') + '\n';
+      });
+      if (tr.slope !== null) s += '  slope ' + f(tr.slope * 100, 4) + ' points/period, R2 ' + f(tr.r2, 3) + '\n';
+    }
+    if (op) s += '\n  Economic conformance level\n  current ' + money(op.current.total) + ' -> optimum ' + money(op.best.total) + ' at prevention ' + money(op.best.p) + '\n';
+    return s;
+  }
+
+  function render() {
+    var pa = params();
+    var r = C.summarize(items(), pa);
+    var p = C.pareto(items());
+    var pl = C.lines(readProducts());
+    var tr = C.trend(readPeriods());
+    var pEl = q('[data-cqopt="p"]'), fEl = q('[data-cqopt="f"]'), eEl = q('[data-cqopt="e"]');
+    if (pEl && !pEl.value) pEl.value = Math.round(r.invest);
+    if (fEl && !fEl.value) fEl.value = Math.round(r.failure);
+    var op = C.optimum({ p: parseFloat(pEl && pEl.value) || r.invest || 1, f: parseFloat(fEl && fEl.value) || r.failure || 0, e: parseFloat(eEl && eEl.value) || 0.5 });
+
+    var kp = q('[data-cq-kpis]');
+    if (kp) {
+      kp.innerHTML = M.kpis([
+        [T('تكلفة الجودة', 'CoQ'), money(r.total), T('كل البنود', 'all lines')],
+        [T('من المبيعات', '% of sales'), r.qciPct !== null ? f(r.qciPct, 2) + '%' : '—', '', r.qciPct > 15 ? 'is-bad' : r.qciPct > 8 ? 'is-warn' : 'is-ok'],
+        ['COPQ', money(r.failure), T('فشل داخلي + خارجي', 'internal + external')],
+        [T('نسبة الفشل', 'Failure share'), r.failureShare !== null ? f(r.failureShare * 100, 1) + '%' : '—', '', r.failureShare > 0.6 ? 'is-bad' : r.failureShare < 0.3 ? 'is-ok' : ''],
+        [T('استثمار', 'Invest'), money(r.invest), T('منع + فحص', 'prevention + appraisal')],
+        [T('فشل : استثمار', 'Failure : invest'), r.pf !== null ? f(r.pf, 2) : '—', ''],
+        [T('تكلفة الوحدة', 'Per unit'), r.costPerUnit !== null ? f(r.costPerUnit, 2) : '—', ''],
+        [T('خفية مقدّرة', 'Hidden'), money(r.hidden), '× ' + r.hiddenFactor]
+      ]);
+    }
+    drawGroups(r); drawPareto(p); drawProducts(pl); drawTrend(tr); drawOptimum(op);
+    reading(r, p, pl, tr);
+
+    var pt = q('[data-cq-prod-table]');
+    if (pt) {
+      pt.innerHTML = pl.rows.length ? M.table([T('المنتج/الخط', 'Product'), T('المبيعات', 'Sales'), T('تكلفة الجودة', 'CoQ'), T('CoQ %', 'CoQ %'), T('الفشل %', 'Failure %')],
+        pl.rows.map(function (row) {
+          return [row.name || '—', money(row.sales), money(row.total), row.qci !== null ? f(row.qci * 100, 2) + '%' : '—', row.copq !== null ? f(row.copq * 100, 2) + '%' : '—'];
+        }).concat([[T('الإجمالي', 'Total'), money(pl.totals.sales), money(pl.totals.total), pl.totals.qci !== null ? f(pl.totals.qci * 100, 2) + '%' : '—', pl.totals.copq !== null ? f(pl.totals.copq * 100, 2) + '%' : '—']]),
+        { caption: T('مقارنة المنتجات تكشف اللي بيولّد الفشل: منتج بنسبة فشل أعلى من المتوسط هو أول مكان للتحسين، ومش بالضرورة أكبر منتج.', 'Comparing products exposes where failure comes from: a product above the average failure share is the first place to improve, and not necessarily the largest one.') }) : '';
+    }
+    var ot = q('[data-cq-opt-out]');
+    if (ot) {
+      ot.innerHTML = M.kpis([
+        [T('الوضع الحالي', 'Current'), money(op.current.total), T('وقاية + فشل', 'prevention + failure')],
+        [T('الأمثل', 'Optimum'), money(op.best.total), T('عند وقاية ', 'at prevention ') + money(op.best.p), 'is-ok'],
+        [T('الوفر الممكن', 'Possible gain'), money(op.gain), op.gainPct !== null ? f(op.gainPct * 100, 1) + '%' : ''],
+        [T('نسبة الوقاية للفشل', 'Prevention : failure'), op.bestRatio !== null ? f(op.bestRatio, 2) : '—', T('عند المستوى الأمثل', 'at the optimum')]
+      ]) + '<p class="mt-note" style="margin-block-start:8px">' + T('الموديل: الفشل = الفشل الحالي × (الاستثمار الحالي ÷ الاستثمار الجديد)^المرونة. المرونة 0.5 معناها أن مضاعفة الاستثمار في المنع تنصّف الفشل تقريبًا. ده تقدير بافتراض صريح، مش وعد — غيّر المرونة وشوف القرار بيتغير ولا لأ.',
+        'Model: failure = current failure x (current prevention / new prevention)^elasticity. An elasticity of 0.5 means doubling prevention roughly halves failure. It is an estimate on an explicit assumption, not a promise: change the elasticity and see whether the decision changes.') + '</p>';
+    }
+    var sess = q('[data-cq-session]');
+    if (sess) sess.innerHTML = r.total ? M.session(sessionText(r, p, pl, tr, op)) : '<div class="mt-empty">' + T('لا توجد نتيجة بعد', 'No result yet') + '</div>';
+    var card = q('#coq');
+    if (card) card.setAttribute('data-result', r.total ? sessionText(r, p, pl, tr, op) : '');
+    save();
+  }
+
+  function save() {
+    try {
+      var vals = {};
+      for (var i = 0; i < 32; i++) { var el = q('[data-cq-i="' + i + '"]'); if (el) vals[i] = el.value; }
+      localStorage.setItem(KEY, JSON.stringify({ v: vals, p: params() }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!o) return false;
+      if (o.v) Object.keys(o.v).forEach(function (k) { var el = q('[data-cq-i="' + k + '"]'); if (el) el.value = o.v[k]; });
+      if (o.p) Object.keys(o.p).forEach(function (k) { var el = q('[data-cq="' + k + '"]'); if (el && o.p[k] !== '') el.value = o.p[k]; });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function bind() {
+    var card = q('#coq');
+    if (!card || card.getAttribute('data-mt-bound')) return;
+    card.setAttribute('data-mt-bound', '1');
+    var had = load();
+    M.mountTabs(q('[data-cq-tabs]'), [
+      { key: 'sum', label: T('ملخص PAF', 'PAF summary') },
+      { key: 'prod', label: T('بالمنتج / الخط', 'By product') },
+      { key: 'trend', label: T('الاتجاه', 'Trend') },
+      { key: 'opt', label: T('المستوى الأمثل', 'Economic level') },
+      { key: 'session', label: T('الجلسة', 'Session') }
+    ]);
+    card.addEventListener('input', function (e) {
+      if (e.target.matches && e.target.matches('[data-cq],[data-cq-i],[data-cq-p],[data-cq-t],[data-cqopt]')) render();
+    });
+    M.on(q('[data-cq-example]'), 'click', function () {
+      qa('[data-cq-i]').forEach(function (el) { el.value = ''; });
+      Object.keys(EXAMPLE.lines).forEach(function (k) { var el = q('[data-cq-i="' + k + '"]'); if (el) el.value = String(EXAMPLE.lines[k]); });
+      ['sales', 'units', 'goodUnits', 'factor', 'reduce'].forEach(function (k) { var el = q('[data-cq="' + k + '"]'); if (el) el.value = String(EXAMPLE[k]); });
+      fillProducts(PRODUCTS); fillPeriods(PERIODS);
+      var pEl = q('[data-cqopt="p"]'), fEl = q('[data-cqopt="f"]');
+      if (pEl) pEl.value = '9185';
+      if (fEl) fEl.value = '4847';
+      render();
+    });
+    M.on(q('[data-cq-clear]'), 'click', function () {
+      qa('[data-cq-i]').forEach(function (el) { el.value = ''; });
+      qa('[data-cq]').forEach(function (el) { el.value = ''; });
+      qa('[data-cqopt]').forEach(function (el) { el.value = ''; });
+      qa('[data-cq-p],[data-cq-t]').forEach(function (el) { el.value = ''; });
+      render();
+    });
+    M.on(q('[data-copy]'), 'click', function () {
+      var txt = card.getAttribute('data-result') || '';
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      var self = this, old = self.innerHTML;
+      self.textContent = T('اتنسخ', 'Copied');
+      setTimeout(function () { self.innerHTML = old; }, 1600);
+    });
+    M.on(q('[data-print]'), 'click', function () { window.print(); });
+    document.addEventListener('langchange', render);
+    if (!had) {
+      Object.keys(EXAMPLE.lines).forEach(function (k) { var el = q('[data-cq-i="' + k + '"]'); if (el) el.value = String(EXAMPLE.lines[k]); });
+      ['sales', 'units', 'goodUnits', 'factor', 'reduce'].forEach(function (k) { var el = q('[data-cq="' + k + '"]'); if (el) el.value = String(EXAMPLE[k]); });
+      fillProducts(PRODUCTS); fillPeriods(PERIODS);
+      var pEl = q('[data-cqopt="p"]'), fEl = q('[data-cqopt="f"]');
+      if (pEl) pEl.value = '9185';
+      if (fEl) fEl.value = '4847';
+    } else {
+      fillProducts(PRODUCTS); fillPeriods(PERIODS);
+    }
+    render();
+  }
+  function fillProducts(rows) {
+    rows.forEach(function (row, i) {
+      ['name', 'sales', 'prevention', 'appraisal', 'internal', 'external'].forEach(function (k) {
+        var el = q('[data-cq-p="' + i + '-' + k + '"]');
+        if (el) el.value = row[k] === undefined ? '' : String(row[k]);
+      });
+    });
+  }
+  function fillPeriods(rows) {
+    rows.forEach(function (row, i) {
+      ['name', 'sales', 'prevention', 'appraisal', 'internal', 'external'].forEach(function (k) {
+        var el = q('[data-cq-t="' + i + '-' + k + '"]');
+        if (el) el.value = row[k] === undefined ? '' : String(row[k]);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();

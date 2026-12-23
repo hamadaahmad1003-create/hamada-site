@@ -1,84 +1,365 @@
-(function(){'use strict';var C=window.CbaCore;var KEY='ha-cba-v1';var state=null;function q(s,r){return(r||document).querySelector(s);}
-function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-function isEn(){return(document.documentElement.lang||'ar').indexOf('en')===0;}
-function T(ar,en){return isEn()?en:ar;}
-function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function money(v,dec){if(v===null||v===undefined||!isFinite(v))return'—';var d=dec===undefined?0:dec;return Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
-function pc(v,d){if(v===null||v===undefined||!isFinite(v))return'—';return C.round(v,d===undefined?1:d)+'%';}
-function cur(){return state.currency||'EGP';}
-function curSym(){var c=C.CURRENCIES.filter(function(x){return x.code===cur();})[0];return c?(isEn()?c.en:c.ar):cur();}
-function withCur(v,dec){return money(v,dec)+' '+curSym();}
-function blank(){function rows(lines){return lines.map(function(l){return{label:isEn()?l.en:l.ar,labelAr:l.ar,labelEn:l.en,value:'',kind:l.kind||'hard'};});}
-return{title:'',currency:'EGP',horizon:24,firstYearMonths:12,discountRate:0,impl:rows(C.LINES.impl),ongoing:rows(C.LINES.ongoing),monthly:rows(C.LINES.monthly),once:rows(C.LINES.once)};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return false;var obj=JSON.parse(raw);var base=blank();['title','currency','horizon','firstYearMonths','discountRate'].forEach(function(k){if(obj[k]!==undefined)base[k]=obj[k];});['impl','ongoing','monthly','once'].forEach(function(k){if(Array.isArray(obj[k])&&obj[k].length){base[k]=obj[k].map(function(r){return{label:r.label||'',labelAr:r.labelAr||r.label||'',labelEn:r.labelEn||r.label||'',value:r.value===undefined?'':r.value,kind:r.kind||'hard'};});}});state=base;return true;}catch(e){return false;}}
-function flowSvg(s){var months=Math.min(s.horizon,24);var pts=s.base.cum.slice(0,months+1);if(!pts.length||months<1)return'';var narrow=(window.innerWidth||1200)<620;var W=narrow?340:640,H=narrow?190:210;var padL=narrow?52:66,padR=narrow?10:16,padT=narrow?22:16,padB=narrow?24:30;var fsTick=narrow?9.5:10,fsLab=narrow?10:10.5,fsMark=narrow?11:11.5;var mx=Math.max.apply(null,pts),mn=Math.min.apply(null,pts);if(mx===mn)mx=mn+1;var span=mx-mn;function X(i){return padL+(W-padL-padR)*(i/months);}
-function Y(v){return padT+(H-padT-padB)*(1-(v-mn)/span);}
-var d=pts.map(function(v,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);}).join(' ');var zero=Y(0);var area=d+' L'+X(pts.length-1).toFixed(1)+' '+zero.toFixed(1)+' L'+X(0).toFixed(1)+' '+zero.toFixed(1)+' Z';var g='<svg class="cb__svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+
-esc(T('التدفق النقدي التراكمي شهر بشهر','Cumulative cash flow month by month'))+'">';g+='<line x1="'+padL+'" y1="'+zero.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+zero.toFixed(1)+
-'" stroke="rgba(255,255,255,.38)" stroke-width="1" stroke-dasharray="4 4"/>';g+='<path d="'+area+'" fill="rgba(17,171,252,.15)"/>';g+='<path d="'+d+'" fill="none" stroke="#11ABFC" stroke-width="2.2" stroke-linejoin="round"/>';if(s.base.breakeven!==null&&s.base.breakeven!==undefined&&s.base.breakeven<=months){var bi=s.base.breakeven;var bx=X(bi),by=Y(pts[bi]===undefined?0:pts[bi]);g+='<line x1="'+bx.toFixed(1)+'" y1="'+(padT+18)+'" x2="'+bx.toFixed(1)+'" y2="'+(H-padB)+
-'" stroke="#31D0AA" stroke-width="1.4" stroke-dasharray="5 4"/>';g+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="4.8" fill="#31D0AA"/>';var lab=T('الاسترداد: شهر ','Breakeven: month ')+bi;var cx=Math.max(padL+60,Math.min(bx,W-padR-60));g+='<text x="'+cx.toFixed(1)+'" y="'+(padT+11).toFixed(1)+
-'" fill="#31D0AA" font-size="'+fsMark+'" font-weight="700" text-anchor="middle">'+esc(lab)+'</text>';}
-var step=months<=6?1:(months<=12?2:6);for(var i=0;i<=months;i+=step){g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-9)+'" fill="#8fa4b8" font-size="'+fsTick+'" text-anchor="middle">'+i+'</text>';}
-g+='<text x="'+(padL-7)+'" y="'+(padT+4)+'" fill="#8fa4b8" font-size="'+fsLab+'" text-anchor="end" direction="ltr">'+esc(money(mx))+'</text>';g+='<text x="'+(padL-7)+'" y="'+(H-padB+4)+'" fill="#8fa4b8" font-size="'+fsLab+'" text-anchor="end" direction="ltr">'+esc(money(mn))+'</text>';return g+'</svg>';}
-function verdictText(s,en){if(en){return'Implementation costs '+money(s.implTotal)+' once, a net of '+money(s.base.netMonthly)+' a month, a payback of '+
-(s.base.payback===null?'never at this monthly net':C.round(s.base.payback,1)+' months')+', and a benefit-cost ratio of '+
-(s.base.bcr===null?'-':C.round(s.base.bcr,2))+' over '+s.horizon+' months.';}
-return'تكاليف التطبيق '+money(s.implTotal)+' مرة واحدة، وصافي '+money(s.base.netMonthly)+' في الشهر، وفترة استرداد '+
-(s.base.payback===null?'غير محققة بالصافي ده':C.round(s.base.payback,1)+' شهر')+'، ونسبة منفعة لتكلفة '+
-(s.base.bcr===null?'-':C.round(s.base.bcr,2))+' على '+s.horizon+' شهر.';}
-function verdictClass(s){if(s.base.netMonthly<=0||s.base.bcr===null)return'weak';if(s.base.bcr>=2&&s.base.payback!==null&&s.base.payback<=s.horizon)return'strong';if(s.base.bcr>1)return(s.base.payback!==null&&s.base.payback>s.horizon)?'slow':'ok';return'weak';}
-function renderOut(){var host=q('[data-cb-out]');if(!host)return;var s=C.summarize(state);var en=isEn();if(!s.implTotal&&!s.ongoingTotal&&!s.monthlyTotal&&!s.onceTotal){host.innerHTML='<p class="cb__empty">'+esc(T('اكتب أرقام التكاليف أو الوفورات، والنتيجة تظهر هنا.','Enter cost or saving figures and the result appears here.'))+'</p>';host.removeAttribute('data-result');return;}
-var h='';var tiles=[{label:T('صافي الوفر الشهري','Net monthly saving'),value:withCur(s.base.netMonthly),note:''},{label:T('فترة الاسترداد','Payback'),value:s.base.payback===null?'-':C.round(s.base.payback,1),note:T('شهر','months'),main:true},{label:T('نسبة المنفعة للتكلفة','Benefit-cost ratio'),value:s.base.bcr===null?'-':C.round(s.base.bcr,2),note:T('على ','over ')+s.horizon+T(' شهر',' months')},{label:T('صافي الأفق','Net over the horizon'),value:withCur(s.base.net),note:curSym()}];h+='<div class="cb__tiles">'+tiles.map(function(t){return'<div class="cb__tile'+(t.main?' is-main':'')+'"><span>'+esc(t.label)+'</span><b dir="ltr">'+
-esc(t.value)+'</b>'+(t.note?'<i>'+esc(t.note)+'</i>':'')+'</div>';}).join('')+'</div>';h+='<p class="cb__verdict cb__verdict--'+verdictClass(s)+'">'+esc(verdictText(s,en))+'</p>';var mx=Math.max(s.implTotal,s.ongoingTotal*s.horizon,s.monthlyTotal*s.horizon,s.onceTotal,1);var items=[{label:T('تكاليف التطبيق','Implementation'),value:s.implTotal,cls:'cost'},{label:T('التكاليف المستمرة × '+s.horizon,'Ongoing × '+s.horizon),value:s.ongoingTotal*s.horizon,cls:'cost2'},{label:T('الوفورات الشهرية × '+s.horizon,'Savings × '+s.horizon),value:s.monthlyTotal*s.horizon,cls:'gain'},{label:T('وفورات لمرة واحدة','One-time savings'),value:s.onceTotal,cls:'gain2'}];h+='<div class="cb__chart"><h4>'+esc(T('التكاليف والوفورات على الأفق','Costs and benefits over the horizon'))+'</h4>';items.forEach(function(it){var w=Math.max(0,Math.min(100,it.value/mx*100));h+='<div class="cb__bar"><span class="cb__bar-l">'+esc(it.label)+'</span>'+
-'<span class="cb__bar-track"><span class="cb__bar-fill cb__bar-fill--'+it.cls+'" style="width:'+w.toFixed(1)+'%"></span></span>'+
-'<span class="cb__bar-v" dir="ltr">'+esc(money(it.value))+'</span>'+
-'<span class="cb__bar-p" dir="ltr">'+esc(pc(w))+'</span></div>';});h+='<p class="small cb__note">'+esc(T('النسبة على كل عمود من أكبر بند (الوفورات الشهرية × عدد الشهور)، مش من إجمالي المنافع.','Each percentage is measured against the largest line (monthly savings x months), not against total benefits.'))+'</p></div>';var months=Math.min(s.horizon,24);h+='<div class="cb__chart"><h4>'+esc(T('التدفق النقدي التراكمي — أول '+months+' شهر','Cumulative cash flow — first '+months+' months'))+
-'</h4>'+flowSvg(s)+'</div>';if(s.monthlyTotal>0){var hp=Math.round(s.hard/s.monthlyTotal*1000)/10;h+='<div class="cb__chart"><h4>'+esc(T('الوفورات الشهرية: صلب مقابل مرن','Monthly savings: hard against soft'))+'</h4>'+
-'<div class="cb__split"><span class="cb__split-a" style="width:'+hp+'%"></span><span class="cb__split-b" style="width:'+(100-hp)+'%"></span></div>'+
-'<div class="cb__legend"><span><i class="cb__dot cb__dot--a"></i>'+esc(T('صلب','Hard'))+' — <b dir="ltr">'+withCur(s.hard)+'</b> <span dir="ltr">('+pc(hp)+')</span></span>'+
-'<span><i class="cb__dot cb__dot--b"></i>'+esc(T('مرن','Soft'))+' — <b dir="ltr">'+withCur(s.soft)+'</b> <span dir="ltr">('+pc(100-hp)+')</span></span></div></div>';}
-var rows=[[T('إجمالي تكاليف التطبيق','Total implementation cost'),withCur(s.implTotal)],[T('إجمالي التكاليف الشهرية المستمرة','Total ongoing monthly cost'),withCur(s.ongoingTotal)],[T('إجمالي الوفورات الشهرية','Total monthly savings'),withCur(s.monthlyTotal)],[T('وفورات لمرة واحدة','One-time savings'),withCur(s.onceTotal)],[T('صافي الوفر الشهري','Net monthly saving'),withCur(s.base.netMonthly)],[T('فترة الاسترداد (شهور)','Payback (months)'),s.base.payback===null?'-':C.round(s.base.payback,1)],[T('أول شهر رصيد موجب','First positive month'),s.base.breakeven===null?'-':s.base.breakeven],[T('إجمالي التكاليف على الأفق','Total costs over the horizon'),withCur(s.base.totalCosts)],[T('إجمالي المنافع على الأفق','Total benefits over the horizon'),withCur(s.base.totalBenefits)],[T('صافي الأفق','Net over the horizon'),withCur(s.base.net)],[T('نسبة المنفعة للتكلفة','Benefit-cost ratio'),s.base.bcr===null?'-':C.round(s.base.bcr,2)],[T('العائد على الأفق','Return over the horizon'),s.base.roiHorizon===null?'-':pc(s.base.roiHorizon)],[T('صافي السنة الأولى ('+s.firstYearMonths+' شهر)','First-year net ('+s.firstYearMonths+' months)'),withCur(s.base.firstNet)],[T('عائد السنة الأولى','First-year return'),s.base.firstRoi===null?'-':pc(s.base.firstRoi)]];rows.push([T('صافي القيمة الحالية (بمعدل خصم '+s.discountRate+'%)','Present value (discount rate '+s.discountRate+'%)'),withCur(s.base.npv)]);if(s.base.npvDiscounted){rows.push([T('الاسترداد بعد الخصم (شهور)','Discounted payback (months)'),s.base.dpayback===null?'-':s.base.dpayback]);}
-h+='<div class="cb__chart"><h4>'+esc(T('النتائج','Results'))+'</h4><div class="cb__tbl-wrap"><table class="cb__tbl"><tbody>';rows.forEach(function(r){h+='<tr><th>'+esc(r[0])+'</th><td dir="ltr">'+esc(String(r[1]))+'</td></tr>';});h+='</tbody></table></div></div>';h+='<div class="cb__chart"><h4>'+esc(T('اختبار الضغط','Stress test'))+'</h4><div class="cb__tbl-wrap"><table class="cb__tbl cb__tbl--sens"><thead><tr><th>'+
-esc(T('السيناريو','Scenario'))+'</th><th>'+esc(T('فترة الاسترداد','Payback'))+'</th><th>'+esc(T('نسبة المنفعة','Ratio'))+'</th><th>'+
-esc(T('صافي الأفق','Net'))+'</th><th>'+esc(T('الحكم','Holds?'))+'</th></tr></thead><tbody>';s.sensitivity.forEach(function(sc){var okRow=sc.r.payback!==null&&sc.r.payback<=s.horizon&&sc.r.net>0;h+='<tr'+(okRow?'':' class="is-bad"')+'><td>'+esc(en?sc.en:sc.ar)+'</td><td dir="ltr">'+
-(sc.r.payback===null?'-':C.round(sc.r.payback,1))+'</td><td dir="ltr">'+
-(sc.r.bcr===null?'-':C.round(sc.r.bcr,2))+'</td><td dir="ltr">'+withCur(sc.r.net)+'</td><td>'+
-esc(okRow?T('متماسك','Holds'):T('مش متماسك','Breaks'))+'</td></tr>';});h+='</tbody></table></div></div>';if(s.warnings.length){h+='<div class="cb__warn"><h4>'+esc(T('تحذيرات','Warnings'))+'</h4><ul>'+s.warnings.map(function(w){return'<li>'+esc(en?w.en:w.ar)+'</li>';}).join('')+'</ul></div>';}
-h+='<div class="cb__diag"><h4>'+esc(T('التشخيص المكتوب','The written reading'))+'</h4><ul>'+
-C.diagnose(s,en?'en':'ar').map(function(x){return'<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';host.innerHTML=h;host.setAttribute('data-result','net='+Math.round(s.base.netMonthly)+' pb='+(s.base.payback===null?'x':C.round(s.base.payback,1))+' bcr='+(s.base.bcr===null?'x':C.round(s.base.bcr,2)));}
-function rowsBlock(key,titleAr,titleEn,note,withKind){var rows=state[key];var h='<fieldset class="cb__group cb__group--'+key+'"><legend>'+esc(T(titleAr,titleEn))+'</legend>';h+='<div class="cb__rows">';rows.forEach(function(r,i){h+='<div class="cb__row">'+
-'<input class="inp cb__row-l" type="text" data-cb="'+key+'.'+i+'.label" value="'+esc(isEn()?(r.labelEn||r.label):(r.labelAr||r.label))+'" aria-label="'+esc(T('اسم البند','Line name'))+'">'+
-'<input class="inp inp--num cb__row-v" type="number" step="any" min="0" inputmode="decimal" data-cb="'+key+'.'+i+'.value" value="'+esc(r.value)+'" placeholder="0" aria-label="'+esc(T('القيمة','Value'))+'">'+
-(withKind?'<select class="inp cb__row-k" data-cb="'+key+'.'+i+'.kind" aria-label="'+esc(T('نوع الوفر','Saving type'))+'">'+
-'<option value="hard"'+(r.kind==='hard'?' selected':'')+'>'+esc(T('صلب','Hard'))+'</option>'+
-'<option value="soft"'+(r.kind==='soft'?' selected':'')+'>'+esc(T('مرن','Soft'))+'</option></select>':'')+
-(rows.length>1?'<button type="button" class="cb__x" data-cb-del="'+key+'.'+i+'" aria-label="'+esc(T('احذف البند','Remove line'))+'">✕</button>':'<span class="cb__x-gap"></span>')+
-'</div>';});h+='</div>';if(rows.length<8)h+='<button type="button" class="btn btn--ghost btn--sm cb__add" data-cb-add="'+key+'">+ '+esc(T('بند','Line'))+'</button>';if(note)h+='<p class="small cb__note">'+esc(Array.isArray(note)?T(note[0],note[1]):T(note,note))+'</p>';return h+'</fieldset>';}
-function renderForm(){var host=q('[data-cb-form]');if(!host)return;var h='<div class="cb__top">';h+='<label class="cb__field cb__field--wide"><span>'+esc(T('عنوان الحل أو المشروع','Solution or project title'))+'</span>'+
-'<input class="inp" type="text" data-cb="title" value="'+esc(state.title)+'" placeholder="'+esc(T('مثال: خط إعادة تشغيل جديدة','e.g. a new rework line'))+'"></label>';h+='<label class="cb__field"><span>'+esc(T('العملة','Currency'))+'</span><select class="inp" data-cb="currency">'+
-C.CURRENCIES.map(function(c){return'<option value="'+c.code+'"'+(c.code===state.currency?' selected':'')+'>'+esc(isEn()?c.en:c.ar)+'</option>';}).join('')+'</select></label>';h+='<label class="cb__field"><span>'+esc(T('أفق التحليل (شهور)','Analysis horizon (months)'))+'</span>'+
-'<input class="inp inp--num" type="number" min="1" max="120" step="1" data-cb="horizon" value="'+esc(state.horizon)+'"></label>';h+='<label class="cb__field"><span>'+esc(T('شهور السنة الأولى','First-year months'))+'</span>'+
-'<input class="inp inp--num" type="number" min="1" max="12" step="1" data-cb="firstYearMonths" value="'+esc(state.firstYearMonths)+'"></label>';h+='<label class="cb__field"><span>'+esc(T('معدل الخصم السنوي %','Annual discount rate %'))+'</span>'+
-'<input class="inp inp--num" type="number" min="0" max="60" step="0.5" data-cb="discountRate" value="'+esc(state.discountRate)+'"></label>';h+='</div>';h+='<div class="cb__groups">';h+=rowsBlock('impl','تكاليف التطبيق (مرة واحدة)','Implementation costs (one time)','');h+=rowsBlock('ongoing','التكاليف المستمرة (شهريًا)','Ongoing costs (monthly)','');h+=rowsBlock('monthly','الوفورات الشهرية','Monthly savings',['الوفر الصلب بيبان في الحسابات، والمرن محتاج اتفاق على طريقة قياسه.','Hard savings show up in the accounts; soft savings need an agreed way to measure them.'],true);h+=rowsBlock('once','وفورات لمرة واحدة','One-time savings','');h+='</div>';host.innerHTML=h;}
-function render(){renderForm();renderOut();}
-function setPath(path,val){var parts=path.split('.');if(parts.length===1){state[parts[0]]=val;return;}
-var arr=state[parts[0]];if(!arr)return;var row=arr[Number(parts[1])];if(!row)return;if(parts[2]==='value')row.value=val;else if(parts[2]==='kind')row.kind=val;else{row.label=val;if(isEn())row.labelEn=val;else row.labelAr=val;}}
-function fill(src){state=JSON.parse(JSON.stringify(src));['impl','ongoing','monthly','once'].forEach(function(k){state[k].forEach(function(r){if(!r.labelAr)r.labelAr=r.label;if(!r.labelEn)r.labelEn=r.label;});});render();save();}
-function reportSpec(){var s=C.summarize(state);if(!s.implTotal&&!s.ongoingTotal&&!s.monthlyTotal&&!s.onceTotal)return null;var en=isEn();var sections=[];var base=[];base.push([T('عنوان الحل أو المشروع','Solution or project'),C.txt(state.title)||'—']);base.push([T('العملة','Currency'),curSym()]);base.push([T('أفق التحليل','Analysis horizon'),s.horizon+T(' شهر',' months')]);base.push([T('شهور السنة الأولى','First-year months'),s.firstYearMonths]);base.push([T('معدل الخصم السنوي','Annual discount rate'),s.discountRate+'%']);sections.push({title:T('المدخلات اللي كتبتها','Inputs you entered'),rows:base});[['impl',T('تكاليف التطبيق (مرة واحدة)','Implementation costs (one time)'),s.implTotal],['ongoing',T('التكاليف المستمرة (شهريًا)','Ongoing costs (monthly)'),s.ongoingTotal],['monthly',T('الوفورات الشهرية','Monthly savings'),s.monthlyTotal],['once',T('وفورات لمرة واحدة','One-time savings'),s.onceTotal]].forEach(function(g){var rows=state[g[0]].map(function(r){var lab=en?(r.labelEn||r.label):(r.labelAr||r.label);var v=C.num(r.value);return[lab||'—',v===0?'—':withCur(v)+(g[0]==='monthly'?(r.kind==='soft'?T(' · مرن',' · soft'):T(' · صلب',' · hard')):'')];});rows.push([T('إجمالي المجموعة','Group total'),withCur(g[2])]);sections.push({title:g[1]+': '+withCur(g[2]),rows:rows});});var results=[[T('صافي الوفر الشهري','Net monthly saving'),withCur(s.base.netMonthly)],[T('فترة الاسترداد','Payback'),s.base.payback===null?T('غير محققة','not reached'):C.round(s.base.payback,1)+T(' شهر',' months')],[T('أول شهر رصيد موجب','First positive month'),s.base.breakeven===null?'—':String(s.base.breakeven)],[T('إجمالي التكاليف على الأفق','Total costs over the horizon'),withCur(s.base.totalCosts)],[T('إجمالي المنافع على الأفق','Total benefits over the horizon'),withCur(s.base.totalBenefits)],[T('صافي الأفق','Net over the horizon'),withCur(s.base.net)],[T('نسبة المنفعة للتكلفة','Benefit-cost ratio'),s.base.bcr===null?'—':String(C.round(s.base.bcr,2))],[T('العائد على الأفق','Return over the horizon'),s.base.roiHorizon===null?'—':pc(s.base.roiHorizon)],[T('صافي السنة الأولى','First-year net'),withCur(s.base.firstNet)],[T('عائد السنة الأولى','First-year return'),s.base.firstRoi===null?'—':pc(s.base.firstRoi)],[T('الوفورات الصلبة','Hard savings'),withCur(s.hard)+(s.hardShare===null?'':' · '+pc(s.hardShare*100))],[T('الوفورات المرنة','Soft savings'),withCur(s.soft)]];results.push([T('صافي القيمة الحالية (بمعدل خصم '+s.discountRate+'%)','Present value (discount rate '+s.discountRate+'%)'),withCur(s.base.npv)]);if(s.base.npvDiscounted){results.push([T('الاسترداد بعد الخصم','Discounted payback'),s.base.dpayback===null?'—':s.base.dpayback+T(' شهر',' months')]);}
-var exec=[{label:T('صافي الوفر الشهري','Net monthly saving'),value:money(s.base.netMonthly),note:curSym()},{label:T('فترة الاسترداد','Payback'),value:s.base.payback===null?'—':C.round(s.base.payback,1),main:true,note:T('شهر','months')},{label:T('نسبة المنفعة للتكلفة','Benefit-cost ratio'),value:s.base.bcr===null?'—':String(C.round(s.base.bcr,2)),note:T('على ','over ')+s.horizon+T(' شهر',' months')},{label:T('صافي الأفق','Net over the horizon'),value:money(s.base.net),note:curSym()}];var verdict=en?'Implementation costs '+money(s.implTotal)+' once, a net of '+money(s.base.netMonthly)+' a month, a payback of '+
-(s.base.payback===null?'never at this monthly net':C.round(s.base.payback,1)+' months')+', and a benefit-cost ratio of '+
-(s.base.bcr===null?'—':C.round(s.base.bcr,2))+' over '+s.horizon+' months.':'تكاليف التطبيق '+money(s.implTotal)+' مرة واحدة، وصافي '+money(s.base.netMonthly)+' في الشهر، وفترة استرداد '+
-(s.base.payback===null?'غير محققة بالصافي ده':C.round(s.base.payback,1)+' شهر')+'، ونسبة منفعة لتكلفة '+
-(s.base.bcr===null?'—':C.round(s.base.bcr,2))+' على '+s.horizon+' شهر.';var charts=[];var gross=Math.max(s.base.totalCosts+s.base.totalBenefits,1);charts.push({type:'bars',title:T('التكاليف والوفورات على الأفق','Costs and benefits over the horizon'),note:T('النسبة من إجمالي الحركة المالية على الأفق: التكاليف '+money(s.base.totalCosts)+' + المنافع '+money(s.base.totalBenefits)+' = '+money(gross)+'. طول العمود هو النسبة دي نفسها.','Each percentage is of all the money moving over the horizon: costs '+money(s.base.totalCosts)+' + benefits '+money(s.base.totalBenefits)+' = '+money(gross)+'. Bar length is that same share.'),total:gross,items:[{key:'internal',label:T('تكاليف التطبيق','Implementation'),value:s.implTotal,valueText:money(s.implTotal),pctText:pc(s.implTotal/gross*100)},{key:'external',label:T('التكاليف المستمرة × '+s.horizon,'Ongoing × '+s.horizon),value:s.ongoingTotal*s.horizon,valueText:money(s.ongoingTotal*s.horizon),pctText:pc(s.ongoingTotal*s.horizon/gross*100)},{key:'appraisal',label:T('الوفورات الشهرية × '+s.horizon,'Savings × '+s.horizon),value:s.monthlyTotal*s.horizon,valueText:money(s.monthlyTotal*s.horizon),pctText:pc(s.monthlyTotal*s.horizon/gross*100)},{key:'prevention',label:T('وفورات لمرة واحدة','One-time savings'),value:s.onceTotal,valueText:money(s.onceTotal),pctText:pc(s.onceTotal/gross*100)}]});var months=Math.min(s.horizon,24);charts.push({type:'curve',title:T('التدفق النقدي التراكمي — أول '+months+' شهر','Cumulative cash flow — first '+months+' months'),points:s.base.cum.slice(0,months+1),breakeven:s.base.breakeven});if(s.monthlyTotal>0){charts.push({type:'split',title:T('الوفورات الشهرية: صلب مقابل مرن','Monthly savings: hard against soft'),investPct:s.hardShare===null?0:s.hardShare*100,investLabel:T('وفر صلب','Hard savings'),investValue:money(s.hard),failureLabel:T('وفر مرن','Soft savings'),failureValue:money(s.soft)});}
-var recs=[];s.warnings.forEach(function(w){recs.push(T('تحذير: ','Warning: ')+(en?w.en:w.ar));});if(s.base.payback!==null){recs.push(en?'At the current monthly net the implementation cost comes back in '+C.round(s.base.payback,1)+' months; anything that moves that monthly net by 10% moves the payback with it.':'بالصافي الشهري الحالي تكلفة التطبيق بترجع في '+C.round(s.base.payback,1)+' شهر؛ أي حاجة تحرّك الصافي الشهري 10% بتحرّك الاسترداد معاها.');}
-if(s.hardShare!==null&&s.monthlyTotal>0&&s.hardShare<0.5){recs.push(en?'Less than half the monthly saving is hard. Agree how the soft part will be measured before it enters the decision.':'أقل من نص الوفر الشهري صلب. اتفق على طريقة قياس الجزء المرن قبل ما يدخل القرار.');}
-recs.push(en?'Enter only figures you can point to a source for. A business case built on a guess is a guess with a spreadsheet around it.':'اكتب أرقام تقدر تشاور على مصدرها. الجدوى المبنية على تخمين تفضل تخمين حواليه شيت.');return{exec:exec,verdict:verdict,charts:charts,chartsTitle:T('الرسوم البيانية','The charts'),recommendations:recs.slice(0,8),method:en?['Model: implementation costs once, ongoing costs monthly, monthly savings split into hard and soft, and one-time savings.','Net monthly = monthly savings − ongoing monthly costs. Payback = implementation cost ÷ net monthly.','Over the horizon: total costs = implementation + ongoing × months; total benefits = monthly savings × months + one-time savings.','Benefit-cost ratio = total benefits ÷ total costs. Above 1 means the solution pays for itself inside the horizon.','Present value discounts the monthly flow at the annual rate entered, converted to a monthly rate; the plain total is shown next to it.','The stress test repeats the calculation with savings 20% lower and with costs 20% higher.','Amounts are in the single currency entered; no conversion and no external benchmark is applied.']:['النموذج: تكاليف تطبيق مرة واحدة، وتكاليف مستمرة شهرية، ووفورات شهرية مقسومة صلب ومرن، ووفورات لمرة واحدة.','صافي الوفر الشهري = الوفورات الشهرية − التكاليف الشهرية المستمرة. وفترة الاسترداد = تكاليف التطبيق ÷ الصافي الشهري.','على الأفق: إجمالي التكاليف = التطبيق + المستمرة × الشهور؛ وإجمالي المنافع = الوفورات الشهرية × الشهور + الوفورات لمرة واحدة.','نسبة المنفعة للتكلفة = إجمالي المنافع ÷ إجمالي التكاليف. أكبر من 1 يعني الحل بيرجّع تكلفته داخل الأفق.','صافي القيمة الحالية بيخصم التدفق الشهري بالمعدل السنوي المكتوب محوّل لشهري، والصافي العادي معروض جنبه.','اختبار الضغط بيعيد الحساب بوفورات أقل 20% وتكاليف أعلى 20%.','الأرقام بعملة واحدة زي ما اتكتبت، من غير تحويل ومن غير أي مرجع خارجي.'],lang:en?'en':'ar',title:en?'Business case report':'تقرير حاسبة الجدوى',subtitle:en?'Costs, savings, payback, benefit-cost ratio, present value and a stress test — with the cash flow month by month.':'التكاليف والوفورات وفترة الاسترداد ونسبة المنفعة وصافي القيمة الحالية واختبار ضغط — مع التدفق النقدي شهر بشهر.',toolAr:'حاسبة الجدوى',toolEn:'Business case',client:C.txt(state.title),sections:sections,resultsTitle:T('النتيجة: صافي '+withCur(s.base.net)+' على الأفق'+(s.base.payback===null?'':' واسترداد في '+C.round(s.base.payback,1)+' شهر'),'The result: '+withCur(s.base.net)+' net over the horizon'+(s.base.payback===null?'':', payback in '+C.round(s.base.payback,1)+' months')),results:results,diagnosisTitle:T('القراءة','The reading'),diagnosis:C.diagnose(s,en?'en':'ar'),warningsTitle:T('التحذيرات اللي ظهرت','Warnings that applied'),warnings:s.warnings.map(function(w){return en?w.en:w.ar;}),note:en?'A business case is only as good as the savings it can point to. Amounts are in one currency and nothing is benchmarked externally.':'الجدوى بأد ما تقدر تشاور على وفوراته. الأرقام بعملة واحدة ومفيش رقم متقاس على مرجع خارجي.',pdfTitle:(en?'Business case report':'تقرير حاسبة الجدوى')+(C.txt(state.title)?' — '+C.txt(state.title):''),pdfSubject:T('ملف جدوى: التكاليف والوفورات وفترة الاسترداد وصافي القيمة الحالية','Business case: costs, savings, payback and present value'),filename:'ExcellenceOS-BusinessCase-'+(function(){var d=new Date(),mm=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(mm<10?'0'+mm:mm)+'-'+(dd<10?'0'+dd:dd);})()+'.pdf'};}
-window.haReport=reportSpec;function init(){var form=q('[data-cb-form]');if(!form)return;if(!load())state=blank();render();document.addEventListener('input',function(ev){var el=ev.target,path=el.getAttribute&&el.getAttribute('data-cb');if(!path)return;setPath(path,el.value);save();renderOut();});document.addEventListener('change',function(ev){var el=ev.target,path=el.getAttribute&&el.getAttribute('data-cb');if(!path)return;setPath(path,el.value);save();render();});document.addEventListener('click',function(ev){var add=ev.target.closest&&ev.target.closest('[data-cb-add]');if(add){var k=add.getAttribute('data-cb-add');state[k].push({label:'',labelAr:'',labelEn:'',value:'',kind:'hard'});save();render();return;}
-var del=ev.target.closest&&ev.target.closest('[data-cb-del]');if(del){var parts=del.getAttribute('data-cb-del').split('.');state[parts[0]].splice(Number(parts[1]),1);save();render();return;}
-var ex=ev.target.closest&&ev.target.closest('[data-cb-example]');if(ex){var exs=JSON.parse(JSON.stringify(C.EXAMPLE));if(isEn()&&exs.titleEn){exs.title=exs.titleEn;delete exs.titleEn;}
-fill(exs);return;}
-var clr=ev.target.closest&&ev.target.closest('[data-cb-clear]');if(clr){if(confirm(T('هتمسح كل الأرقام من المتصفح. متأكد؟','This clears all the figures from the browser. Sure?')))fill(blank());return;}
-var cp=ev.target.closest&&ev.target.closest('[data-copy]');if(cp){var s=C.summarize(state);var txt=C.diagnose(s,isEn()?'en':'ar').join('\n');if(navigator.clipboard)navigator.clipboard.writeText(txt);return;}
-var pr=ev.target.closest&&ev.target.closest('[data-print]');if(pr)window.print();});document.addEventListener('ha:lang',function(){render();});var rz=null;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){renderOut();},180);});}
-window.CbaApp={render:render,init:init,getState:function(){return state;}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+/*!
+ * cba-ui.js — business case workspace
+ * One cash-flow model read five ways: cumulative cash, NPV/IRR/payback,
+ * one-way sensitivity (tornado), three scenarios, and NPV against the discount
+ * rate. The reading says whether the case holds and what would break it.
+ */
+(function () {
+  'use strict';
+  var C = window.CbaCore, M = window.LabMT;
+  if (!C || !M) return;
+  var T = function (ar, en) { return M.T(ar, en); };
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = 'ha_cba', KEY2 = 'ha_cba_mt';
+  var GROUPS = [
+    { key: 'impl', ar: 'تكاليف التطبيق (مرة واحدة)', en: 'Implementation (one time)', kind: 'cost' },
+    { key: 'ongoing', ar: 'التكاليف المستمرة (شهريًا)', en: 'Ongoing (monthly)', kind: 'cost' },
+    { key: 'monthly', ar: 'الوفر الشهري', en: 'Monthly savings', kind: 'save' },
+    { key: 'once', ar: 'وفر لمرة واحدة', en: 'One-time savings', kind: 'save' }
+  ];
+  var DEFAULTS = {
+    impl: [42000, 9000, 12000, 4000],
+    ongoing: [1200, 2500, 800, 0],
+    monthly: [18000, 9000, 6000, 3000],
+    once: [15000, 0, 0, 0]
+  };
+  var st = { rows: {}, months: 36, rate: 12, ramp: 3, soft: 1 };
+
+  function f(v, d) { return M.fmt(v, d); }
+  function money(v, d) { return M.fmt(v, d === undefined ? 0 : d); }
+
+  function buildForm() {
+    var host = q('[data-cb-form]');
+    if (!host) return;
+    var h = '';
+    GROUPS.forEach(function (g) {
+      var lines = C.LINES[g.key];
+      h += '<div class="mt-plot" style="margin-block-end:10px"><div class="mt-plot__head"><span class="mt-plot__t">' + T(g.ar, g.en) + '</span>' +
+        '<span class="mt-tools"><button type="button" class="mt-btn" data-cb-add="' + g.key + '">+ ' + T('بند', 'line') + '</button></span></div><div class="mt-cb-rows">';
+      lines.forEach(function (ln, i) {
+        var v = st.rows[g.key] && st.rows[g.key][i] !== undefined ? st.rows[g.key][i] : '';
+        h += '<div class="mt-cb-row"><input class="mt-inp" style="direction:rtl;font-family:Cairo" data-cb="' + g.key + '.' + i + '.label" value="' + M.esc(T(ln.ar, ln.en)) + '">' +
+          '<input class="mt-inp" inputmode="decimal" data-cb="' + g.key + '.' + i + '.value" value="' + v + '" placeholder="0"></div>';
+      });
+      h += '</div></div>';
+    });
+    host.innerHTML = h;
+  }
+  function readRows() {
+    var out = { impl: [], ongoing: [], monthly: [], once: [], monthlyKind: [] };
+    GROUPS.forEach(function (g) {
+      var i = 0;
+      while (q('[data-cb="' + g.key + '.' + i + '.value"]')) {
+        var el = q('[data-cb="' + g.key + '.' + i + '.value"]');
+        out[g.key].push(C.num(el.value));
+        if (g.key === 'monthly') out.monthlyKind.push(i === 3 ? 'soft' : 'hard');
+        i++;
+      }
+    });
+    return out;
+  }
+  function cfgFrom(rows) {
+    return {
+      impl: rows.impl, ongoing: rows.ongoing, monthly: rows.monthly, monthlyKind: rows.monthlyKind, once: rows.once,
+      months: st.months, rate: st.rate, rampMonths: st.ramp, softFactor: st.soft
+    };
+  }
+  function calc() {
+    var rows = readRows();
+    var a = C.analyze(cfgFrom(rows));
+    a.implArr = rows.impl; a.ongoingArr = rows.ongoing; a.monthlyArr = rows.monthly; a.onceArr = rows.once; a.monthlyKind = rows.monthlyKind;
+    return a;
+  }
+
+  /* ---------------- charts ---------------- */
+  function drawCash(a) {
+    var host = q('[data-cb-cash]');
+    if (!host) return;
+    var labels = a.flows.map(function (_, i) { return String(i); });
+    var pb = a.payback;
+    var cumColors = a.cum.map(function (v) { return v >= 0 ? '#0f9d76' : '#d92b2b'; });
+    M.plot(host, {
+      title: T('التدفق النقدي التراكمي', 'Cumulative cash flow'),
+      sub: pb !== null ? T('الاسترداد عند الشهر ' + f(pb, 1), 'payback at month ' + f(pb, 1)) : T('مفيش استرداد داخل الأفق', 'no payback inside the horizon'),
+      type: 'bar', labels: labels,
+      datasets: [
+        { label: T('الصافي الشهري', 'Monthly net'), type: 'bar', data: a.flows, color: '#9dc4ec', fillColor: '#dbe9f8', order: 3, y2: true },
+        { label: T('التراكمي', 'Cumulative'), type: 'line', data: a.cum, color: '#0f172a', width: 2.2, radius: 0, pointColors: cumColors, order: 1 }
+      ],
+      y2: { beginAtZero: true, tick: function (v) { return Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); } },
+      yTick: function (v) { return Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      xTitle: T('الشهر', 'Month'),
+      tipTitle: function (i) { return T('الشهر ', 'Month ') + i; },
+      tipLabel: function (i, name, c) { return money(c.parsed.y); },
+      foot: function () {
+        return '<span>' + T('صافي الشهر الأول', 'first month net') + ' <b>' + money(a.flows[0]) + '</b></span>' +
+          '<span>' + T('السنة الأولى', 'first year') + ' <b>' + money(a.firstYearNet) + '</b></span>' +
+          '<span>' + T('نهاية الأفق', 'end of horizon') + ' <b>' + money(a.totalUndiscounted) + '</b></span>';
+      }
+    });
+  }
+  function drawTornado(sens) {
+    var host = q('[data-cb-tornado]');
+    if (!host) return;
+    var rows = sens.rows.slice().sort(function (a, b) { return Math.abs(a.delta) - Math.abs(b.delta); });
+    var names = rows.map(function (r) { return r.name; });
+    M.plot(host, {
+      title: T('تحليل الحساسية: تغيّر صافي القيمة الحالية', 'Sensitivity: change in NPV'),
+      sub: T('كل بند بيتحرك ' + f(sens.delta * 100, 0) + '% في الاتجاه الأصعب', 'each driver moves ' + f(sens.delta * 100, 0) + '% the hard way'),
+      type: 'bar', indexAxis: 'y', labels: names,
+      datasets: [
+        { label: T('التغير', 'Change'), type: 'bar', data: rows.map(function (r) { return r.delta; }), color: '#1f7ae0',
+          fillColor: '#8fc0ee', order: 2 }
+      ],
+      linearX: true, yMin: 0, yMax: names.length,
+      xTick: function (v) { return Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      tipTitle: function (i) { return rows[i] ? rows[i].name : ''; },
+      tipLabel: function (i) { return rows[i] ? [T('NPV بعد التغيير: ', 'NPV after: ') + money(rows[i].npv), T('الفرق: ', 'Change: ') + money(rows[i].delta)] : null; },
+      foot: function () { return '<span>' + T('الأساس', 'base NPV') + ' <b>' + money(sens.base) + '</b></span>'; }
+    });
+  }
+  function drawScenarios(sc) {
+    var host = q('[data-cb-scen]');
+    if (!host) return;
+    var names = sc.map(function (s) { return T(s.name === 'pessimistic' ? 'متشائم' : s.name === 'base' ? 'الأساس' : 'متفائل', s.name); });
+    M.plot(host, {
+      title: T('السيناريوهات', 'Scenarios'),
+      type: 'bar', labels: names,
+      datasets: [{ label: 'NPV', data: sc.map(function (s) { return s.r.npv; }), color: '#1f7ae0',
+        fillColor: '#8fc0ee', pointColors: sc.map(function (s) { return s.r.npv >= 0 ? '#0f9d76' : '#d92b2b'; }) }],
+      yTick: function (v) { return Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      tipTitle: function (i) { return names[i]; },
+      tipLabel: function (i) { return [T('NPV: ', 'NPV: ') + money(sc[i].r.npv), T('الاسترداد: ', 'payback: ') + (sc[i].r.payback !== null ? f(sc[i].r.payback, 1) + T(' شهر', ' mo') : T('لا يوجد', 'none'))]; },
+      foot: function () { return '<span>' + T('المتشائم', 'pessimistic') + ' <b>' + money(sc[0].r.npv) + '</b></span><span>' + T('المتفائل', 'optimistic') + ' <b>' + money(sc[2].r.npv) + '</b></span>'; }
+    });
+  }
+  function drawCurve(a) {
+    var host = q('[data-cb-curve]');
+    if (!host) return;
+    var pts = C.npvCurve(a, Math.max(0.3, (a.irrY || 0.3) * 1.6));
+    M.plot(host, {
+      title: T('صافي القيمة الحالية أمام معدل الخصم', 'NPV against the discount rate'),
+      sub: a.irrY !== null ? T('معدل العائد الداخلي ' + f(a.irrY * 100, 2) + '%', 'IRR ' + f(a.irrY * 100, 2) + '%') : '',
+      type: 'line', labels: pts.map(function (p) { return f(p.rate * 100, 0) + '%'; }),
+      datasets: [{ label: 'NPV', data: pts.map(function (p) { return p.npv; }), color: '#1f7ae0', width: 2.2, radius: 0, fill: true }],
+      vLines: [{ value: a.annualRate, color: '#b45309', label: T('المعدل المستخدم', 'rate used'), dash: [4, 3] }],
+      vDomain: { lo: 0, hi: pts[pts.length - 1].rate },
+      yTick: function (v) { return Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v)); },
+      xTitle: T('معدل الخصم السنوي', 'Annual discount rate'),
+      tipTitle: function (i) { return f(pts[i] && pts[i].rate * 100, 1) + '%'; },
+      tipLabel: function (i) { return ['NPV ' + money(pts[i] && pts[i].npv)]; },
+      foot: function () { return '<span>NPV <b>' + money(a.npv) + '</b></span><span>IRR <b>' + (a.irrY !== null ? f(a.irrY * 100, 2) + '%' : '—') + '</b></span><span>' + T('المعدل', 'rate') + ' <b>' + f(a.annualRate * 100, 1) + '%</b></span>'; }
+    });
+  }
+
+  /* ---------------- reading ---------------- */
+  function reading(a, sens) {
+    var host = q('[data-cb-read]');
+    if (!host) return;
+    var v = a.verdict;
+    var what = T('صافي القيمة الحالية ' + money(a.npv) + ' على ' + a.months + ' شهر بمعدل خصم ' + f(a.annualRate * 100, 1) + '%' +
+      (a.irrY !== null ? '، ومعدل العائد الداخلي ' + f(a.irrY * 100, 1) + '%' : '') +
+      (a.payback !== null ? '، والاسترداد في الشهر ' + f(a.payback, 1) : '، ومفيش استرداد داخل الأفق') + '.',
+      'NPV is ' + money(a.npv) + ' over ' + a.months + ' months at a ' + f(a.annualRate * 100, 1) + '% discount rate' +
+      (a.irrY !== null ? ', with an IRR of ' + f(a.irrY * 100, 1) + '%' : '') +
+      (a.payback !== null ? ' and payback in month ' + f(a.payback, 1) : ' and no payback inside the horizon') + '.');
+    var cause, action;
+    if (a.npv <= 0) {
+      cause = T('المنافع المخصومة أقل من التكاليف: صافي الوفر الشهري ' + money(a.netMonthlyFull) + ' مش كافي لاسترداد ' + money(a.impl) + ' خلال ' + a.months + ' شهر. ' +
+        (a.breakEvenMonthly !== null ? 'لازم الوفر الشهري يوصل ' + money(a.breakEvenMonthly) + ' عشان NPV يبقى صفر.' : ''),
+        'Discounted benefits are below costs: a net monthly saving of ' + money(a.netMonthlyFull) + ' does not repay ' + money(a.impl) + ' inside ' + a.months + ' months. ' +
+        (a.breakEvenMonthly !== null ? 'The monthly saving has to reach ' + money(a.breakEvenMonthly) + ' for NPV to be zero.' : ''));
+      action = T('قبل ما ترفض الحل، جرّب ثلاث حركات بالترتيب: قلّل تكلفة التطبيق (تطبيق على مرحلة واحدة بدل الخط)، أو مدّ الأفق، أو ابدأ بالوفورات الصلبة فقط. ولو لسه NPV سالب، القرار سليم بالرفض.',
+        'Before rejecting it, try three moves in order: cut the implementation cost (one stage instead of the whole line), extend the horizon, or start with hard savings only. If NPV stays negative, rejecting is the right call.');
+    } else if (a.soft > 0 && a.hard === 0) {
+      cause = T('كل الوفورات مرنة (soft): مش ظاهرة في الميزانية كبند مباشر، ومحتاجة اتفاق على طريقة قياسها قبل ما تُحسب في القرار.',
+        'All savings are soft: they do not appear as a direct budget line, and they need an agreed measurement method before they count in the decision.');
+      action = T('اتفق مع المالية على بند قياس للوفر المرن (ساعات، شكاوى، مرتجعات)، وحوّل جزءًا منه إلى وفر صلب قابل للتحصيل قبل الاعتماد.',
+        'Agree a measurement line for the soft saving with finance (hours, complaints, returns) and convert part of it into collectible hard savings before approval.');
+    } else if (a.payback === null || a.payback > a.months * 0.6) {
+      cause = T('الحل مربح على الأفق كله، لكن الاسترداد بطيء (' + (a.payback !== null ? f(a.payback, 1) + ' شهر' : 'أطول من الأفق') + ') مقابل عمر الحل. ده يخلي القرار حساس لتغيير بسيط في الوفورات.',
+        'The case is profitable across the horizon, but payback is slow (' + (a.payback !== null ? f(a.payback, 1) + ' months' : 'beyond the horizon') + ') against the life of the solution, which makes it sensitive to a small change in savings.');
+      action = T('قصّر الاسترداد: قدّم جزءًا من التطبيق (خط واحد أو منتج واحد) عشان التكلفة الأولى تقل، أو اتفق على دفعة مقابل تحقيق نتيجة سريعة. راجع الحساسية تحت: أكبر بند بيحرّك القرار هو اللي يستاهل تفاوض.',
+        'Shorten the payback: stage part of the implementation (one line or one product) to cut the upfront cost, or agree a payment tied to an early result. Check the sensitivity below: the driver that moves the decision most is the one worth negotiating.');
+    } else {
+      cause = T('المنافع المخصومة أكبر من التكاليف، والاسترداد في ' + (a.payback !== null ? f(a.payback, 1) + ' شهر' : '—') + '، ومعدل العائد الداخلي ' + (a.irrY !== null ? f(a.irrY * 100, 1) + '%' : '—') + ' أعلى من معدل الخصم ' + f(a.annualRate * 100, 1) + '%.',
+        'Discounted benefits exceed costs, payback is ' + (a.payback !== null ? f(a.payback, 1) + ' months' : '—') + ', and the IRR of ' + (a.irrY !== null ? f(a.irrY * 100, 1) + '%' : '—') + ' is above the ' + f(a.annualRate * 100, 1) + '% discount rate.');
+      action = T('الملف جاهز للاعتماد. اكتب في الملف: الأفق، معدل الخصم، مصدر كل رقم وفر، والبند اللي الحساسية بتقوله أخطر. ده اللي بيمنع الجدل بعد الاعتماد.',
+        'The case is ready for approval. Put in the file: the horizon, the discount rate, the source of every saving figure, and the driver the sensitivity flags as riskiest. That is what prevents the argument after approval.');
+    }
+    var note = '';
+    if (sens && sens.rows.length) {
+      var worst = sens.rows[0];
+      note = T('أخطر بند: «' + worst.name + '» — تغييره ' + f(sens.delta * 100, 0) + '% بيحرّك NPV بمقدار ' + money(worst.delta) + '. ' +
+        (a.breakEvenMonthly !== null ? 'الوفر الشهري المطلوب للتعادل ' + money(a.breakEvenMonthly) + '.' : ''),
+        'Riskiest driver: "' + worst.name + '" - a ' + f(sens.delta * 100, 0) + '% move shifts NPV by ' + money(worst.delta) + '. ' +
+        (a.breakEvenMonthly !== null ? 'Break-even monthly saving is ' + money(a.breakEvenMonthly) + '.' : ''));
+    }
+    host.innerHTML = M.reading({
+      level: v.level, badge: v.level === 'ok' ? T('مجدي', 'Viable') : v.level === 'warn' ? T('مشروط', 'Conditional') : T('غير مجدي', 'Not viable'),
+      head: 'NPV ' + money(a.npv) + (a.irrY !== null ? ' · IRR ' + f(a.irrY * 100, 1) + '%' : ''),
+      what: what, cause: cause, action: action, note: note
+    });
+  }
+
+  function sessionText(a, sens, sc) {
+    function pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+    var s = 'Business Case - Monthly Model\n' + '='.repeat(40) + '\n\n';
+    s += '  ' + pad('Horizon (months)', 26) + a.months + '\n';
+    s += '  ' + pad('Discount rate (annual)', 26) + f(a.annualRate * 100, 2) + '%\n';
+    s += '  ' + pad('Ramp (months)', 26) + a.ramp + '\n';
+    s += '  ' + pad('Implementation cost', 26) + money(a.impl) + '\n';
+    s += '  ' + pad('One-time savings', 26) + money(a.once) + '\n';
+    s += '  ' + pad('Monthly savings (full)', 26) + money(a.fullMonthly) + '\n';
+    s += '  ' + pad('  hard / soft', 26) + money(a.hard) + ' / ' + money(a.soft) + '\n';
+    s += '  ' + pad('Ongoing monthly cost', 26) + money(a.ongoing) + '\n';
+    s += '  ' + pad('Net monthly (full)', 26) + money(a.netMonthlyFull) + '\n\n';
+    s += '  ' + pad('NPV', 26) + money(a.npv) + '\n';
+    s += '  ' + pad('IRR (annual)', 26) + (a.irrY !== null ? f(a.irrY * 100, 2) + '%' : '-') + '\n';
+    s += '  ' + pad('MIRR (annual)', 26) + (a.mirrY !== null ? f(a.mirrY * 100, 2) + '%' : '-') + '\n';
+    s += '  ' + pad('Profitability index', 26) + f(a.pi, 3) + '\n';
+    s += '  ' + pad('Payback (months)', 26) + (a.payback !== null ? f(a.payback, 1) : 'none') + '\n';
+    s += '  ' + pad('Discounted payback', 26) + (a.discPayback !== null ? f(a.discPayback, 1) : 'none') + '\n';
+    s += '  ' + pad('Break-even monthly saving', 26) + (a.breakEvenMonthly !== null ? money(a.breakEvenMonthly) : '-') + '\n';
+    s += '  ' + pad('First-year net', 26) + money(a.firstYearNet) + '\n';
+    if (sens && sens.rows.length) {
+      s += '\n  Sensitivity (+/-' + f(sens.delta * 100, 0) + '%)\n';
+      sens.rows.forEach(function (r) { s += '  ' + pad(r.name, 26) + pad(money(r.delta), 14) + money(r.npv) + '\n'; });
+    }
+    if (sc) {
+      s += '\n  Scenarios\n';
+      sc.forEach(function (x) { s += '  ' + pad(x.name, 14) + pad(money(x.r.npv), 14) + (x.r.payback !== null ? f(x.r.payback, 1) + ' mo' : 'no payback') + '\n'; });
+    }
+    return s;
+  }
+
+  function render() {
+    var a = calc();
+    var sens = C.sensitivity(a, 0.2);
+    var sc = C.scenarios(a);
+    var kp = q('[data-cb-kpis]');
+    if (kp) {
+      kp.innerHTML = M.kpis([
+        ['NPV', money(a.npv), T('على ' + a.months + ' شهر', 'over ' + a.months + ' months'), a.npv >= 0 ? 'is-ok' : 'is-bad'],
+        ['IRR', a.irrY !== null ? f(a.irrY * 100, 1) + '%' : '—', T('سنوي', 'annual'), a.irrY !== null && a.irrY > a.annualRate ? 'is-ok' : 'is-bad'],
+        [T('الاسترداد', 'Payback'), a.payback !== null ? f(a.payback, 1) : '—', T('شهر', 'months'), a.payback !== null && a.payback <= a.months * 0.6 ? 'is-ok' : 'is-warn'],
+        ['PI', a.pi !== null ? f(a.pi, 2) : '—', T('منافع ÷ تكاليف', 'benefits / costs'), a.pi !== null && a.pi > 1 ? 'is-ok' : 'is-bad'],
+        [T('صافي شهري', 'Net monthly'), money(a.netMonthlyFull), T('بعد التكاليف المستمرة', 'after ongoing')],
+        [T('السنة الأولى', 'First year'), money(a.firstYearNet), ''],
+        [T('تكلفة التطبيق', 'Implementation'), money(a.impl), ''],
+        [T('التعادل الشهري', 'Break-even'), a.breakEvenMonthly !== null ? money(a.breakEvenMonthly) : '—', T('وفر شهري مطلوب', 'saving needed')]
+      ]);
+    }
+    drawCash(a); drawTornado(sens); drawScenarios(sc); drawCurve(a);
+    reading(a, sens);
+    var st2 = q('[data-cb-scen-table]');
+    if (st2) {
+      st2.innerHTML = M.table([T('السيناريو', 'Scenario'), 'NPV', 'IRR', T('الاسترداد', 'Payback'), 'PI'],
+        sc.map(function (x) {
+          return [T(x.name === 'pessimistic' ? 'متشائم (تكلفة +20%، وفر −20%)' : x.name === 'base' ? 'الأساس' : 'متفائل (تكلفة −10%، وفر +10%)', x.name),
+            money(x.r.npv), x.r.irrY !== null ? f(x.r.irrY * 100, 1) + '%' : '—',
+            x.r.payback !== null ? f(x.r.payback, 1) + T(' شهر', ' mo') : T('لا يوجد', 'none'), x.r.pi !== null ? f(x.r.pi, 2) : '—'];
+        }));
+    }
+    var st3 = q('[data-cb-sens-table]');
+    if (st3) {
+      st3.innerHTML = M.table([T('البند', 'Driver'), T('NPV بعد التغيير', 'NPV after'), T('الفرق', 'Change')],
+        sens.rows.map(function (r) { return [r.name, money(r.npv), money(r.delta)]; }),
+        { caption: T('كل بند بيتحرك 20% في الاتجاه الأصعب: التكلفة أعلى، الوفر أقل، معدل الخصم أعلى. الترتيب من الأخطر للأقل.', 'Each driver moves 20% the hard way: cost up, savings down, discount rate up. Sorted from the riskiest down.') });
+    }
+    var sess = q('[data-cb-session]');
+    if (sess) sess.innerHTML = M.session(sessionText(a, sens, sc));
+    var card = q('#cba');
+    if (card) card.setAttribute('data-result', sessionText(a, sens, sc));
+    save();
+  }
+
+  function save() {
+    try {
+      var vals = {};
+      qa('[data-cb$=".value"]').forEach(function (el) { vals[el.getAttribute('data-cb')] = el.value; });
+      localStorage.setItem(KEY, JSON.stringify({ v: vals, months: st.months, rate: st.rate, ramp: st.ramp, soft: st.soft }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!o) return false;
+      if (o.months) st.months = o.months;
+      if (o.rate) st.rate = o.rate;
+      if (o.ramp !== undefined) st.ramp = o.ramp;
+      if (o.soft !== undefined) st.soft = o.soft;
+      if (o.v) {
+        Object.keys(o.v).forEach(function (k) { var el = q('[data-cb="' + k + '"]'); if (el) el.value = o.v[k]; });
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function fillDefaults() {
+    GROUPS.forEach(function (g) {
+      DEFAULTS[g.key].forEach(function (v, i) {
+        var el = q('[data-cb="' + g.key + '.' + i + '.value"]');
+        if (el) el.value = v ? String(v) : '';
+      });
+    });
+  }
+
+  function bind() {
+    var card = q('#cba');
+    if (!card || card.getAttribute('data-mt-bound')) return;
+    card.setAttribute('data-mt-bound', '1');
+    buildForm();
+    var had = load();
+    if (!had) fillDefaults();
+    var monthsEl = q('[data-cb="months"]'), rateEl = q('[data-cb="rate"]'), rampEl = q('[data-cb="ramp"]'), softEl = q('[data-cb="soft"]');
+    if (monthsEl) monthsEl.value = String(st.months);
+    if (rateEl) rateEl.value = String(st.rate);
+    if (rampEl) rampEl.value = String(st.ramp);
+    if (softEl) softEl.value = String(st.soft);
+    M.mountTabs(q('[data-cb-tabs]'), [
+      { key: 'sum', label: T('الملخص', 'Summary') },
+      { key: 'sens', label: T('الحساسية', 'Sensitivity') },
+      { key: 'scen', label: T('السيناريوهات', 'Scenarios') },
+      { key: 'rate', label: T('معدل الخصم', 'Discount rate') },
+      { key: 'session', label: T('الجلسة', 'Session') }
+    ]);
+    card.addEventListener('input', function (e) {
+      if (e.target.matches && (e.target.matches('[data-cb]') || e.target.matches('[data-cbmonths],[data-cbrate],[data-cbramp],[data-cbsoft]'))) {
+        if (monthsEl && e.target === monthsEl) st.months = Math.max(1, parseInt(monthsEl.value, 10) || 36);
+        if (rateEl && e.target === rateEl) st.rate = parseFloat(rateEl.value) || 0;
+        if (rampEl && e.target === rampEl) st.ramp = Math.max(0, parseInt(rampEl.value, 10) || 0);
+        if (softEl && e.target === softEl) st.soft = parseFloat(softEl.value);
+        render();
+      }
+    });
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-cb-add]') : null;
+      if (!b) return;
+      var key = b.getAttribute('data-cb-add');
+      var n = 0;
+      while (q('[data-cb="' + key + '.' + n + '.value"]')) n++;
+      var host = b.closest('.mt-plot').querySelector('.mt-cb-rows');
+      var div = document.createElement('div');
+      div.className = 'mt-cb-row';
+      div.innerHTML = '<input class="mt-inp" style="direction:rtl;font-family:Cairo" data-cb="' + key + '.' + n + '.label" value="' + T('بند إضافي', 'extra line') + '">' +
+        '<input class="mt-inp" inputmode="decimal" data-cb="' + key + '.' + n + '.value" value="" placeholder="0">';
+      host.appendChild(div);
+      render();
+    });
+    M.on(q('[data-cb-example]'), 'click', function () { fillDefaults(); render(); });
+    M.on(q('[data-cb-clear]'), 'click', function () { qa('[data-cb$=".value"]').forEach(function (el) { el.value = ''; }); render(); });
+    M.on(q('[data-copy]'), 'click', function () {
+      var txt = card.getAttribute('data-result') || '';
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      var self = this, old = self.innerHTML;
+      self.textContent = T('اتنسخ', 'Copied');
+      setTimeout(function () { self.innerHTML = old; }, 1600);
+    });
+    M.on(q('[data-print]'), 'click', function () { window.print(); });
+    document.addEventListener('langchange', function () { buildForm(); render(); });
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
