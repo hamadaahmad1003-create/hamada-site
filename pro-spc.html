@@ -1483,7 +1483,7 @@ function violHTML(series, label) {
       var r = SPC.RULES[x.id - 1];
       var pts = x.from === x.to ? ('النقطة <bdi class="num" dir="ltr">' + (x.from + 1) + '</bdi>')
         : ('النقاط <bdi class="num" dir="ltr">' + (x.from + 1) + '–' + (x.to + 1) + '</bdi>');
-      return '<div class="viol-item"><span class="tag">قاعدة ' + x.id + '</span><div><b>' + r.name + '</b><span class="pts">' + pts + ' · ' + r.en + '</span></div></div>';
+      return '<div class="viol-item"><span class="tag">قاعدة ' + x.id + '</span><div><b>' + r.name + '</b><span class="pts">' + pts + ' · <bdi dir="ltr">' + r.en + '</bdi></span></div></div>';
     }).join('') + '</div><div style="margin-block-start:8px">' + rulesStrip(series) + '</div></div>';
 }
 function chartCard(id, title, en, series, note) {
