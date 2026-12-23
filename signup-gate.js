@@ -145,8 +145,11 @@ var GATE_TARGETS = /\/lab(-pro)?(-[a-z0-9]+)?\.html$/i;
   window.HALab = window.HALab || {};
   window.HALab.sendReport = function (opts) {
     opts = opts || {};
+    /* التوكن بيطلع من سجل التحقق، ومربوط بنفس الإيميل — السيرفر بيرفض غيره */
+    var rec = readRecord();
+    var tok = (rec && rec.token) ? rec.token : "";
     return postJson({
-      action: "report", key: SIGNUP_SHARED_KEY,
+      action: "report", key: SIGNUP_SHARED_KEY, token: tok,
       to: opts.email || "", name: opts.name || "",
       tool: opts.tool || "", filename: opts.filename || "report.pdf",
       pdfBase64: opts.pdfBase64 || ""
