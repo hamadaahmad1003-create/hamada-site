@@ -329,7 +329,36 @@
           }
         },
         indexAxis: cfg.indexAxis || 'x',
-        scales: {
+        /* a horizontal chart swaps the roles of the two axes: y carries the
+           categories and x carries the value, so the scales are built the other
+           way round. cfg.xTitle always means the category axis and cfg.yTitle the
+           value axis, whichever way the bars lie. */
+        scales: (cfg.indexAxis === 'y') ? {
+          /* horizontal: x is the value axis and y carries the categories. A caller
+             that already describes a linear x (linearX, xMin/xMax, xTick) keeps
+             that description; a caller that passed yMin/yMax/yTick for the value
+             gets them here instead. */
+          x: {
+            type: 'linear',
+            position: 'bottom',
+            grid: { color: '#eef2f7', drawTicks: false }, border: { color: '#dbe4ee' },
+            min: cfg.linearX ? cfg.xMin : cfg.yMin,
+            max: cfg.linearX ? cfg.xMax : cfg.yMax,
+            beginAtZero: !!cfg.beginAtZero,
+            ticks: {
+              color: '#475569', maxTicksLimit: 7, font: { family: "'JetBrains Mono',monospace", size: 9.5 },
+              callback: (cfg.xTick || cfg.yTick) ? function (v) { return (cfg.xTick || cfg.yTick)(+v); } : undefined
+            },
+            title: cfg.yTitle ? { display: true, text: cfg.yTitle, color: '#64748b', font: { family: "'Cairo',sans-serif", size: 10 } } : undefined
+          },
+          y: {
+            type: 'category',
+            position: isEn() ? 'left' : 'right',
+            grid: { display: false }, border: { color: '#dbe4ee' },
+            ticks: { color: '#475569', padding: 4, autoSkip: false, font: { family: "'JetBrains Mono',monospace", size: 9.5 } },
+            title: cfg.xTitle ? { display: true, text: cfg.xTitle, color: '#64748b', font: { family: "'Cairo',sans-serif", size: 10 } } : undefined
+          }
+        } : {
           x: {
             type: cfg.linearX ? 'linear' : 'category',
             min: cfg.linearX ? cfg.xMin : undefined,
