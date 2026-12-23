@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختيار العينات بالصفات — MIL-STD-105E / ISO 2859-1 | معمل الأدوات المتقدم</title>
+  <meta name="description" content="أداة اختيار العينات بالصفات: حرف الكود، حجم العينة، Ac/Re لكل تصنيف عيوب، منحنى OC، وقواعد التبديل — أرقام مطابقة لبرنامج MIL-STD-105E." />
+  <script src="assets/vendor/tailwind.js"></script>
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
+  <link href="assets/fonts/lab/lab-fonts.css" rel="stylesheet" />
+  <style>
+    :root {
+      --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --accent: #0284c7;
+      --accent-bright: #11abfc;
+      --ink: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-ar);
+      background: #f1f5f9;
+      color: var(--ink);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+    td.font-mono-num, th.font-mono-num { display: table-cell !important; unicode-bidi: isolate; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.85rem; border-radius: 9px;
+      font-size: 0.82rem; font-weight: 700; transition: all .15s ease;
+      cursor: pointer; border: 1px solid transparent; font-family: inherit;
+    }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-ghost { background: #fff; color: #334155; border-color: #e2e8f0; }
+    .btn-ghost:hover { background: #f8fafc; border-color: #7dd3fc; }
+    .btn-soft { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .btn-soft:hover { background: #bae6fd; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .data-table th {
+      background: #f8fafc; color: #334155; font-weight: 700;
+      padding: 0.55rem 0.6rem; text-align: right;
+      border-bottom: 2px solid #e2e8f0; white-space: nowrap;
+    }
+    .data-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .data-table tr:hover td { background: #f8fafc; }
+    .data-table tfoot td { background: #f8fafc; font-weight: 700; }
+    .badge {
+      display: inline-flex; align-items: center; gap: .25rem;
+      padding: .18rem .55rem; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-blue { background: #e0f2fe; color: #0369a1; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+    .badge-slate { background: #f1f5f9; color: #334155; }
+    .badge-purple { background: #f3e8ff; color: #7e22ce; }
+    .cell-input {
+      width: 100%; padding: .42rem .6rem; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-family: inherit; font-size: .84rem;
+      background: #fff; color: #0f172a; outline: none;
+    }
+    .cell-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2,132,199,.13); }
+    .tab-btn {
+      padding: .42rem .8rem; border-radius: 9px; font-size: .8rem; font-weight: 700;
+      background: #fff; color: #475569; border: 1px solid #e2e8f0; cursor: pointer;
+      font-family: inherit; white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chart-box { position: relative; width: 100%; height: 330px; direction: ltr; }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; z-index: 999;
+      background: #0a0f1c; color: #fff; padding: .65rem 1.1rem;
+      border-radius: 10px; font-size: .84rem; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25); border-right: 4px solid var(--accent-bright);
+      transform: translateY(80px); opacity: 0; transition: all .25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .cls-card { border: 2px solid; border-radius: 12px; padding: .75rem .8rem; }
+    .cls-critical { border-color: #ff3333; background: #fff5f5; }
+    .cls-major { border-color: #ff9900; background: #fffaf0; }
+    .cls-minor { border-color: #ffdd00; background: #fffdf0; }
+    .stat {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: .6rem .7rem; text-align: center;
+    }
+    .stat b { display: block; font-size: 1.5rem; line-height: 1.2; font-family: var(--font-mono); direction: ltr; }
+    .stat span { font-size: .72rem; color: #64748b; font-weight: 700; }
+    .verdict {
+      border-radius: 12px; padding: .8rem 1rem; font-weight: 800; font-size: 1rem; text-align: center;
+      background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    }
+    .verdict.accept { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .verdict.reject { background: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }
+    .verdict.middle { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .grid-cell { width: 100%; border: 1px solid transparent; background: transparent; padding: .3rem .35rem;
+      font-family: inherit; font-size: .8rem; border-radius: 6px; text-align: center; color: #0f172a; }
+    .grid-cell:focus { border-color: var(--accent); background: #f0f9ff; outline: none; }
+    .rules-tbl { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    .rules-tbl th, .rules-tbl td { border: 1px solid #e2e8f0; padding: .55rem .7rem; text-align: right; }
+    .rules-tbl th { background: #f1f5f9; }
+    .note { border-right: 4px solid #f59e0b; background: #fffbeb; padding: .6rem .8rem; border-radius: 8px; font-size: .78rem; color: #78350f; }
+    .note-info { border-right-color: #0ea5e9; background: #f0f9ff; color: #0c4a6e; }
+    .note-bad { border-right-color: #ef4444; background: #fef2f2; color: #7f1d1d; }
+    .hero {
+      background: linear-gradient(135deg, #0a0f1c 0%, #0d2a45 60%, #0a3f63 100%);
+      color: #e2e8f0; border-radius: 16px; padding: 1.1rem 1.2rem;
+    }
+    .hero h1 { margin: 0; font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .hero p { margin: .35rem 0 0; font-size: .8rem; color: #a5c4dd; line-height: 1.7; }
+    .legend-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 999px; margin-inline-end: .3rem; }
+    .dot { display: inline-block; width: .62rem; height: .62rem; border-radius: 999px; vertical-align: middle; margin-inline-end: .38rem; }
+    .bar-track { display: flex; width: 100%; height: 34px; border-radius: 9px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .bar-seg { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
+    .bar-wrap { position: relative; padding-top: 6px; }
+    .bar-mark { position: absolute; top: 0; bottom: 0; width: 3px; background: #0f172a; border-radius: 2px; }
+    .bar-mark span { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 800; background: #0f172a; color: #fff; padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+    body.dark .bar-track { border-color: #334155; }
+    body.dark { background: #0b1120; color: #e2e8f0; }
+    body.dark .card { background: #111827; border-color: #1f2937; color: #e2e8f0; }
+    body.dark .data-table th { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    body.dark .data-table td { border-color: #1f2937; color: #e2e8f0; }
+    body.dark .data-table tr:hover td { background: #1e293b; }
+    body.dark .data-table tfoot td { background: #1e293b; }
+    body.dark .btn-ghost { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    body.dark .tab-btn { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+    body.dark .tab-btn.active { background: var(--accent); color: #fff; }
+    body.dark .cell-input { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    body.dark .stat { background: #1e293b; border-color: #334155; }
+    body.dark .stat span { color: #94a3b8; }
+    body.dark .grid-cell { color: #f8fafc; }
+    body.dark .grid-cell:focus { background: #0f2a44; }
+    body.dark .verdict { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    body.dark .rules-tbl th, body.dark .rules-tbl td { border-color: #334155; }
+    body.dark .rules-tbl th { background: #1e293b; }
+    body.dark .cls-critical { background: #2a0f12; }
+    body.dark .cls-major { background: #2a1f0a; }
+    body.dark .cls-minor { background: #26250a; }
+    body.dark header.topbar { background: #111827; border-color: #1f2937; }
+    body.dark .note { background: #231a05; color: #fcd34d; }
+    body.dark .note-info { background: #062537; color: #7dd3fc; }
+    body.dark .note-bad { background: #2a0d0d; color: #fca5a5; }
+    .hint-scroll { display: none; font-size: 10px; color: #64748b; margin-top: .35rem; }
+    @media (max-width: 640px) {
+      .data-table { font-size: .74rem; }
+      .data-table th, .data-table td { padding: .34rem .38rem; }
+      .c-state { display: none; }
+      .cls-aql { width: 68px !important; font-size: .72rem !important; padding: .2rem .15rem !important; }
+      #planRows td, #planRows th { padding: .26rem .16rem !important; font-size: .7rem !important; }
+      #planRows td:first-child { white-space: nowrap; }
+      #planRows .badge { font-size: .62rem; }
+      #batchBody .grid-cell { font-size: .72rem; padding: .22rem .12rem; }
+      #batchBody td:nth-child(2) .grid-cell, #batchBody td:nth-child(3) .grid-cell { min-width: 56px; }
+      #batchTable th, #batchTable td { padding: .28rem .2rem; font-size: .7rem; }
+      .cell-input { font-size: .8rem; padding: .34rem .45rem; }
+      .hint-scroll { display: block; }
+      .hero h1 { font-size: 1rem; }
+      .stat b { font-size: 1.2rem; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+  <script src="assets/js/pro-key.js"></script>
+  <script src="assets/js/pro-lock.js"></script>
+  <script>
+    /* نص شاشة القفل خاص بالأداة دي (نفس مكوّن القفل بتاع المعمل، من غير تعديل عليه) */
+    (function () {
+      function tune() {
+        var lock = document.getElementById('pro-lock');
+        if (!lock) return;
+        var h = lock.querySelector('h1'), sub = lock.querySelector('.pl-sub');
+        if (h) h.textContent = 'اختيار العينات بالصفات';
+        if (sub) sub.textContent = 'أداة MIL-STD-105E / ISO 2859-1. اكتب مفتاح الوصول اللي وصلك، والأداة هتفتح على طول.';
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(tune, 0); });
+      else setTimeout(tune, 0);
+    })();
+  </script>
+</head>
+<body class="antialiased">
+  <header class="topbar bg-white border-b border-slate-200 sticky top-0 z-40 px-4 lg:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-600 shrink-0">
+        <i data-lucide="scan-search" class="w-5 h-5"></i>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-base lg:text-lg font-extrabold truncate">اختيار العينات بالصفات — MIL-STD-105E / ISO 2859-1</h1>
+        <p class="text-xs text-slate-500 truncate">حرف الكود · حجم العينة · Ac/Re لكل تصنيف · منحنى OC · قواعد التبديل</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0 no-print">
+      <button class="btn btn-ghost text-xs" id="btnMail" title="إرسال ملخص النتيجة بالإيميل">
+        <i data-lucide="mail" class="w-4 h-4 text-indigo-600"></i><span class="hidden sm:inline">إيميل</span>
+      </button>
+      <button class="btn btn-ghost text-xs" id="btnPdf" title="تصدير النتيجة PDF">
+        <i data-lucide="file-down" class="w-4 h-4 text-rose-600"></i><span class="hidden sm:inline">PDF</span>
+      </button>
+      <button class="btn btn-ghost text-xs" id="btnDark" title="تبديل المظهر">
+        <i data-lucide="moon" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="p-4 lg:p-6 max-w-[1440px] w-full mx-auto space-y-5">
+    <section class="hero">
+      <h1>من حجم الدفعة إلى قرار مكتوب</h1>
+      <p>
+        الأداة دي مبنية على برنامج <span class="font-mono-num">MIL STD 105E</span> بتاعك: نفس جداول حرف الكود،
+        نفس أحجام العينات من A لـ S، نفس قيم Ac/Re لكل AQL في الفحص الطبيعي والمشدد والمخفف،
+        ونفس قاعدة العيوب الحرجة. كل رقم هنا اتقارن بمخرجات البايثون حالة بحالة.
+      </p>
+      <p class="mt-2 text-[11px] text-sky-200/90">
+        <span class="legend-dot" style="background:#ff3333"></span>حرجة
+        <span class="legend-dot ms-3" style="background:#ff9900"></span>رئيسية
+        <span class="legend-dot ms-3" style="background:#ffdd00"></span>ثانوية
+      </p>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-2 no-print" id="tabBar">
+      <button class="tab-btn active" data-tab="plan">خطة العينة والتصنيفات</button>
+      <button class="tab-btn" data-tab="eval">تقييم الدفعة</button>
+      <button class="tab-btn" data-tab="batch">دفعات متعددة (إدخال البيانات)</button>
+      <button class="tab-btn" data-tab="switch">قواعد التبديل</button>
+      <button class="tab-btn" data-tab="ref">المرجع</button>
+    </div>
+
+    <!-- ============ TAB 1: PLAN ============ -->
+    <section data-panel="plan" class="space-y-4">
+      <div class="card p-4 space-y-4">
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+          <i data-lucide="clipboard-list" class="w-4 h-4 text-sky-600"></i>
+          <h2 class="text-sm font-extrabold">مدخلات الخطة</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <label class="text-xs font-bold">حجم الدفعة (N)
+            <input id="lotInput" class="cell-input mt-1 font-mono-num" type="number" min="2" step="1" value="1000" inputmode="numeric" />
+          </label>
+          <label class="text-xs font-bold">مستوى الفحص
+            <select id="levelSelect" class="cell-input mt-1"></select>
+          </label>
+          <label class="text-xs font-bold">نوع العينة
+            <select id="samplingType" class="cell-input mt-1">
+              <option value="single" selected>عينة واحدة (Single)</option>
+              <option value="double">عينة مزدوجة (Double)</option>
+              <option value="multiple">عينة متعددة (Multiple)</option>
+            </select>
+          </label>
+          <label class="text-xs font-bold">نوع الفحص
+            <select id="inspSelect" class="cell-input mt-1">
+              <option value="normal" selected>طبيعي (Normal)</option>
+              <option value="tightened">مشدد (Tightened)</option>
+              <option value="reduced">مخفف (Reduced)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="samplingTypeNote" class="note note-bad" hidden>
+          <b>فجوة في الملف المصدر:</b> برنامج البايثون فيه جداول العينة الواحدة بس (Single).
+          مافيهوش أي جداول للعينة المزدوجة أو المتعددة، فمفيش أرقام بتطلع هنا ومش هخترع أرقام.
+          اختَر «عينة واحدة» عشان تحسب الخطة، ولو عندك جداول العينة المزدوجة ضيفها وأنا أوصلها.
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>التصنيف</th><th>مفعّل</th><th>AQL</th><th>الكود</th><th title="حجم العينة">n</th>
+                <th title="عدد القبول">Ac</th><th title="عدد الرفض">Re</th><th class="c-state">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="planRows"></tbody>
+          </table>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn btn-primary" id="btnCalcPlan"><i data-lucide="calculator" class="w-4 h-4"></i>احسب خطة العينة</button>
+          <span class="text-[11px] text-slate-500">الحساب بيتحدث تلقائيًا مع أي تغيير، والزرار للتأكيد اليدوي زي البرنامج الأصلي.</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-4">
+        <div class="card p-4 space-y-3">
+          <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="hash" class="w-4 h-4 text-sky-600"></i>ملخص الخطة</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="stat"><b id="sumCode">—</b><span>حرف الكود</span></div>
+            <div class="stat"><b id="sumN">—</b><span>حجم العينة n</span></div>
+            <div class="stat"><b id="sumPct">—</b><span>نسبة الفحص من الدفعة</span></div>
+            <div class="stat"><b id="sumAql">—</b><span>AQL المستخدم</span></div>
+          </div>
+          <div id="sumLine" class="text-xs text-slate-600 leading-relaxed"></div>
+        </div>
+
+        <div class="card p-4 lg:col-span-2 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="line-chart" class="w-4 h-4 text-sky-600"></i>منحنى OC — احتمال القبول مقابل نسبة العيب</h2>
+            <label class="text-[11px] font-bold">منحنى أي تصنيف؟
+              <select id="ocClass" class="cell-input mt-1 py-1 text-xs">
+                <option value="critical">حرجة</option>
+                <option value="major" selected>رئيسية</option>
+                <option value="minor">ثانوية</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-box"><canvas id="ocChart"></canvas></div>
+          <div id="ocFacts" class="text-[11px] text-slate-600 leading-relaxed"></div>
+          <p class="text-[10px] text-slate-400">
+            المنحنى محسوب بتقريب ذي الحدين: احتمال القبول = احتمال أن عدد العيوب في العينة ≤ Ac.
+            ملف البايثون ما فيهوش منحنى OC، فده حساب رياضي قياسي مش رقم منقول منه.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2: EVAL ============ -->
+    <section data-panel="eval" class="space-y-4" hidden>
+      <div class="card p-4 space-y-4">
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+          <h2 class="text-sm font-extrabold">تقييم الدفعة</h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-xs font-bold">حجم العينة (n)
+            <input id="evalN" class="cell-input mt-1 font-mono-num" type="number" min="1" value="80" />
+          </label>
+          <label class="text-xs font-bold">Ac (قبول)
+            <input id="evalAc" class="cell-input mt-1 font-mono-num" type="number" min="0" value="5" />
+          </label>
+          <label class="text-xs font-bold">Re (رفض)
+            <input id="evalRe" class="cell-input mt-1 font-mono-num" type="number" min="1" value="6" />
+          </label>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-xs font-bold" style="color:#b91c1c"><span class="dot" style="background:#ff3333"></span>عيوب حرجة
+            <input id="defCritical" class="cell-input mt-1 font-mono-num" type="number" min="0" value="0" />
+          </label>
+          <label class="text-xs font-bold" style="color:#b45309"><span class="dot" style="background:#ff9900"></span>عيوب رئيسية
+            <input id="defMajor" class="cell-input mt-1 font-mono-num" type="number" min="0" value="0" />
+          </label>
+          <label class="text-xs font-bold" style="color:#a16207"><span class="dot" style="background:#ffdd00"></span>عيوب ثانوية
+            <input id="defMinor" class="cell-input mt-1 font-mono-num" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn btn-primary" id="btnEval"><i data-lucide="gavel" class="w-4 h-4"></i>قيّم الدفعة</button>
+          <button class="btn btn-ghost" id="btnEvalFromPlan"><i data-lucide="arrow-left-right" class="w-4 h-4"></i>اسحب n و Ac و Re من الخطة</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3" id="evalCards">
+        <div class="cls-card cls-critical">
+          <div class="text-xs font-extrabold mb-1" style="color:#ff3333"><span class="dot" style="background:#ff3333"></span>حرجة (Critical)</div>
+          <div class="text-sm font-extrabold" id="ev-critical">—</div>
+          <div class="text-[11px] text-slate-600 mt-1" id="evd-critical"></div>
+        </div>
+        <div class="cls-card cls-major">
+          <div class="text-xs font-extrabold mb-1" style="color:#ff9900"><span class="dot" style="background:#ff9900"></span>رئيسية (Major)</div>
+          <div class="text-sm font-extrabold" id="ev-major">—</div>
+          <div class="text-[11px] text-slate-600 mt-1" id="evd-major"></div>
+        </div>
+        <div class="cls-card cls-minor">
+          <div class="text-xs font-extrabold mb-1" style="color:#a16207"><span class="dot" style="background:#ffdd00"></span>ثانوية (Minor)</div>
+          <div class="text-sm font-extrabold" id="ev-minor">—</div>
+          <div class="text-[11px] text-slate-600 mt-1" id="evd-minor"></div>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <div class="verdict" id="verdict">—</div>
+        <div class="bar-wrap" id="barWrap"></div>
+        <p class="text-[10px] text-slate-400">الشريط بيوضح منطقة القبول (أخضر) والمنطقة الوسطى (أصفر) ومنطقة الرفض (أحمر) للعيوب الرئيسية، والعلامة على عدد العيوب المسجّل.</p>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3: BATCH ============ -->
+    <section data-panel="batch" class="space-y-4" hidden>
+      <div class="card p-4 space-y-4">
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+          <i data-lucide="table-2" class="w-4 h-4 text-sky-600"></i>
+          <h2 class="text-sm font-extrabold">دفعات متعددة — ثلاث طرق إدخال</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-3">
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold">1) رفع ملف Excel أو CSV</div>
+            <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx" class="cell-input py-1.5 text-xs" />
+            <div class="text-[11px] text-slate-500 leading-relaxed">
+              الأعمدة: <span class="font-mono-num">الدفعة, N, حرجة, رئيسية, ثانوية</span> — أو من غير أسماء أعمدة.
+              CSV/TSV بيشتغل على طول، وxlsx بيتقرأ محليًا من غير أي مكتبة خارجية.
+            </div>
+            <button class="btn btn-ghost text-xs" id="btnTemplate"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>تنزيل قالب CSV</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold">2) شبكة خلايا (Enter ينقلك للخلية اللي بعدها)</div>
+            <div class="text-[11px] text-slate-500 leading-relaxed">
+              عدّل أي خلية والـ Enter بيثبّت وينقل، والأسهم بتتنقل. الصفوف الجديدة بتيجي بزر «أضف صف».
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-soft text-xs" id="btnAddRow"><i data-lucide="plus" class="w-3.5 h-3.5"></i>أضف صف</button>
+              <button class="btn btn-danger text-xs" id="btnClearRows"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>مسح</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold">3) مربع النص (لصق من Excel)</div>
+            <textarea id="pasteArea" rows="5" class="cell-input font-mono-num text-xs" dir="ltr" placeholder="L-01, 1000, 0, 3, 5&#10;L-02, 1500, 1, 2, 4"></textarea>
+            <button class="btn btn-soft text-xs" id="btnParseText"><i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>حوّل النص لجدول</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="data-table" id="batchTable">
+            <thead>
+              <tr><th>#</th><th>الدفعة</th><th title="حجم الدفعة">N</th><th title="عيوب حرجة">حرجة</th><th title="عيوب رئيسية">رئيسية</th><th title="عيوب ثانوية">ثانوية</th><th></th></tr>
+            </thead>
+            <tbody id="batchBody"></tbody>
+          </table>
+        </div>
+        <div class="hint-scroll">اسحب الجدول أفقيًا لرؤية بقية الأعمدة.</div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn btn-primary" id="btnBatchRun"><i data-lucide="play" class="w-4 h-4"></i>احسب كل الدفعات</button>
+          <button class="btn btn-ghost" id="btnBatchCsv"><i data-lucide="download" class="w-4 h-4 text-sky-600"></i>تصدير النتائج CSV</button>
+          <span class="text-[11px] text-slate-500">بيستخدم نفس مستوى الفحص ونوعه وقيم AQL من تبويب «خطة العينة».</span>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i>نتيجة الدفعات</h2>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الدفعة</th><th>N</th><th>الكود</th><th>n</th><th>%</th>
+                <th title="Ac / Re للعيوب الحرجة">حرجة</th><th title="Ac / Re للعيوب الرئيسية">رئيسية</th><th title="Ac / Re للعيوب الثانوية">ثانوية</th><th>الحكم</th>
+              </tr>
+            </thead>
+            <tbody id="batchResultBody"><tr><td colspan="9" class="text-center text-slate-400 text-xs py-4">لسه ما اتحسبتش — اضغط «احسب كل الدفعات».</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500">أعمدة حرجة / رئيسية / ثانوية بتعرض <span class="font-mono-num">Ac / Re</span> لكل تصنيف بقيمة AQL بتاعته من تبويب «خطة العينة».</p>
+      </div>
+    </section>
+
+    <!-- ============ TAB 4: SWITCH ============ -->
+    <section data-panel="switch" class="space-y-4" hidden>
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-sky-600"></i>
+          <h2 class="text-sm font-extrabold">حالة الفحص الحالية</h2>
+        </div>
+        <div class="verdict" id="switchState">الفحص الحالي: طبيعي (Normal)</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-ghost" data-switch="normal" style="border-color:#86efac">🔵 فحص طبيعي</button>
+          <button class="btn btn-ghost" data-switch="tightened" style="border-color:#fcd34d">🔴 فحص مشدد</button>
+          <button class="btn btn-ghost" data-switch="reduced" style="border-color:#7dd3fc">🟢 فحص مخفف</button>
+        </div>
+        <p class="text-[11px] text-slate-500">الزرار بيغيّر نوع الفحص في تبويب «خطة العينة» زي ما بيحصل في البرنامج الأصلي.</p>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="scroll-text" class="w-4 h-4 text-sky-600"></i>قواعد التبديل — MIL STD 105E</h2>
+        <div class="overflow-x-auto">
+          <table class="rules-tbl">
+            <thead><tr><th style="width:20%">من حالة</th><th style="width:20%">إلى حالة</th><th>الشرط</th></tr></thead>
+            <tbody>
+              <tr><td>طبيعي</td><td>مشدد</td><td>رفض 2 دفعة من أي 5 دفعات متتالية (طبيعي)</td></tr>
+              <tr><td>مشدد</td><td>طبيعي</td><td>قبول 5 دفعات متتالية (مشدد)</td></tr>
+              <tr><td>طبيعي</td><td>مخفف</td><td>قبول 10 دفعات متتالية + إنتاج مستقر (طبيعي)</td></tr>
+              <tr><td>مخفف</td><td>طبيعي</td><td>رفض دفعة واحدة أو عيوب في المنطقة الوسطى</td></tr>
+              <tr><td>مشدد</td><td>وقف</td><td>رفض متتالٍ في 10 دفعات أو أكثر (مشدد)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="space-y-2 text-xs leading-relaxed">
+          <div class="text-xs font-extrabold text-slate-700">ملاحظات خاصة بالتصنيفات:</div>
+          <ul class="list-disc pe-5 space-y-1 text-slate-700">
+            <li><span class="dot" style="background:#ff3333"></span><b>Critical:</b> أي عيب حرج واحد يستوجب رفض الدفعة فورًا وفحص 100%.</li>
+            <li><span class="dot" style="background:#ff9900"></span><b>Major:</b> تطبيق مشدد فوري عند أول انحراف عن AQL.</li>
+            <li><span class="dot" style="background:#ffdd00"></span><b>Minor:</b> يمكن تطبيق مخفف بعد ثبات الجودة لفترة كافية.</li>
+          </ul>
+        </div>
+        <p class="text-[10px] text-slate-400">
+          القواعد دي منقولة حرفيًا من تبويب «قواعد التبديل» في ملف البايثون. الملف بيعرضها كنص وبيغيّر نوع الفحص يدويًا،
+          ومفيهوش عدّاد تلقائي للدفعات المتتالية، فالأداة بتعمل نفس الشيء بالظبط.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ TAB 5: REF ============ -->
+    <section data-panel="ref" class="space-y-4" hidden>
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="table" class="w-4 h-4 text-sky-600"></i>جدول حرف الكود (Table 1)</h2>
+        <div class="overflow-x-auto">
+          <table class="data-table" id="refTable">
+            <thead>
+              <tr><th>حجم الدفعة</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>I</th><th>II</th><th>III</th><th>n عند II</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500">نفس صفوف جدول البايثون بالحرف، بما فيها آخر صف مفتوح (500001 وأكثر).</p>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-sky-600"></i>AQL الافتراضية حسب تصنيف العيوب</h2>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="cls-card cls-critical">
+            <div class="text-xs font-extrabold" style="color:#b91c1c"><span class="dot" style="background:#ff3333"></span>حرجة (Critical)</div>
+            <div class="text-[11px] text-slate-600 mt-1">تجعل المنتج خطيرًا أو غير صالح للاستخدام</div>
+            <div class="text-xs font-extrabold mt-2" style="color:#b91c1c">AQL المعتاد: <span dir="ltr" class="font-mono-num">0 – 0.065</span> (فحص 100%)</div>
+          </div>
+          <div class="cls-card cls-major">
+            <div class="text-xs font-extrabold" style="color:#b45309"><span class="dot" style="background:#ff9900"></span>رئيسية (Major)</div>
+            <div class="text-[11px] text-slate-600 mt-1">تقلل من وظيفة المنتج أو تخالف متطلبات العميل</div>
+            <div class="text-xs font-extrabold mt-2" style="color:#b45309">AQL المعتاد: <span dir="ltr" class="font-mono-num">0.65 – 1.5</span></div>
+          </div>
+          <div class="cls-card cls-minor">
+            <div class="text-xs font-extrabold" style="color:#a16207"><span class="dot" style="background:#ffdd00"></span>ثانوية (Minor)</div>
+            <div class="text-[11px] text-slate-600 mt-1">انحراف بسيط لا يؤثر على الأداء الوظيفي</div>
+            <div class="text-xs font-extrabold mt-2" style="color:#a16207">AQL المعتاد: <span dir="ltr" class="font-mono-num">4.0 – 6.5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-amber-600"></i>حدود الأداة (شفافية)</h2>
+        <ul class="list-disc pe-5 space-y-1 text-xs text-slate-700 leading-relaxed">
+          <li>الجداول مأخوذة حرفيًا من ملف البايثون، ومنها الخانات الفاضية اللي بتطلع رسالة «استخدم السهم ↕».</li>
+          <li>جداول Ac/Re في الملف بتغطي الأكواد A حتى R. الكود S موجود في جدول الأحجام (3150) لكن مفيش له صف Ac/Re، فمش بيتولد رقم من عندنا.</li>
+          <li>مافيش جداول للعينة المزدوجة أو المتعددة في الملف، فاختيارهم بيعرض تنبيه فجوة بدل أرقام مخترعة.</li>
+          <li>منحنى OC حساب ذي الحدين (مش موجود في الملف)، ومكتوب تحته صراحة.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">تم</div>
+
+  <script src="assets/js/sampling-core.js"></script>
+  <script src="assets/js/sampling-ui.js"></script>
+</body>
+</html>
