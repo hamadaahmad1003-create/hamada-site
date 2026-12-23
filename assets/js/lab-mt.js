@@ -20,11 +20,84 @@
     });
   };
   M.fin = function (v) { return typeof v === 'number' && isFinite(v); };
-  M.fmt = function (v, d) {
-    if (!M.fin(v)) return '—';
-    var s = (+v).toFixed(d === undefined ? 3 : d), p = s.split('.');
-    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return p.join('.');
+  /* decimal and thousands separators follow the page language; the session
+     window and the printed report stay ASCII so the numbers can be pasted into
+     Excel or Minitab. */
+  M.seps = function () { return isEn() ? { d: '.', g: ',' } : { d: '\u066B', g: ',' }; };
+  function group(intPart, g) { return intPart.replace(/\B(?=(\d{3})+(?!\d))/g, g); }
+  M.fmt = function (v, d, ascii) {
+    if (!M.fin(v)) return '\u2014';
+    var sp = ascii ? { d: '.', g: ',' } : M.seps();
+    var s = (+v).toFixed(d === undefined ? 3 : d), neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var p = s.split('.');
+    return (neg ? '-' : '') + group(p[0], sp.g) + (p.length > 1 ? sp.d + p[1] : '');
+  };
+  M.fmtA = function (v, d) { return M.fmt(v, d, true); };
+  /* the in-tool AR/EN switch: same contract as the site's [data-lang] buttons */
+  M.syncLang = function (scope) {
+    var on = isEn() ? 'en' : 'ar';
+    M.qa('[data-lang]', scope || document).forEach(function (b) {
+      var is = b.getAttribute('data-lang') === on;
+      b.classList.toggle('is-on', is);
+      b.setAttribute('aria-pressed', is ? 'true' : 'false');
+    });
+  };
+  M.langSwitch = function (host) {
+    if (!host) return;
+    host.innerHTML = '<button type="button" class="mt-lang" data-lang="ar" aria-pressed="false">AR</button>' +
+      '<button type="button" class="mt-lang" data-lang="en" aria-pressed="false">EN</button>';
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-lang]') : null;
+      if (!b) return;
+      var lang = b.getAttribute('data-lang');
+      if (window.haLang && window.haLang.set) window.haLang.set(lang);
+      else { document.documentElement.lang = lang; document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl'; }
+    });
+    M.syncLang(host);
+  };
+  /* a language change re-labels the form, and some tools rebuild their rows to do
+     it. Keep what the user has typed: snapshot the fields, run the redraw, put
+     back anything the rebuild left empty. */
+  M.keepInputs = function (scope, fn) {
+    var root = scope || document;
+    var ATTRS = ['data-cb', 'data-var', 'data-grr', 'data-cq', 'data-cq-i', 'data-cq-p', 'data-cq-t', 'data-cqopt', 'id'];
+    function keyOf(el, i) {
+      for (var a = 0; a < ATTRS.length; a++) {
+        var v = el.getAttribute(ATTRS[a]);
+        if (v !== null && v !== '') return ATTRS[a] + ':' + v;
+      }
+      return 'i:' + i;
+    }
+    var fields = M.qa('input,select,textarea', root);
+    var snap = {};
+    fields.forEach(function (el, i) { snap[keyOf(el, i)] = el.value; });
+    fn();
+    M.qa('input,select,textarea', root).forEach(function (el, i) {
+      var k = keyOf(el, i);
+      if (snap[k] !== undefined && String(el.value).trim() === '' && String(snap[k]).trim() !== '') el.value = snap[k];
+    });
+  };
+  /* swap the static labels, placeholders and aria labels that sit in the page
+     markup (options, table heads, formula captions) to the current language */
+  M.localize = function (scope) {
+    var root = scope || document;
+    M.qa('[data-ar][data-en]', root).forEach(function (el) {
+      var v = el.getAttribute(isEn() ? 'data-en' : 'data-ar');
+      if (v === null) return;
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = v;
+      else el.textContent = v;
+    });
+    M.qa('[data-ph-ar][data-ph-en]', root).forEach(function (el) {
+      el.setAttribute('placeholder', el.getAttribute(isEn() ? 'data-ph-en' : 'data-ph-ar'));
+    });
+    M.qa('[data-aria-ar][data-aria-en]', root).forEach(function (el) {
+      el.setAttribute('aria-label', el.getAttribute(isEn() ? 'data-aria-en' : 'data-aria-ar'));
+    });
+  };
+  /* re-render the tool when the page language changes (the site dispatches this) */
+  M.onLang = function (fn) {
+    document.addEventListener('langchange', function () { M.syncLang(); fn(); });
   };
   M.pct = function (v, d) { return M.fin(v) ? M.fmt(v * 100, d === undefined ? 2 : d) + '%' : '—'; };
   M.num = function (v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; };
@@ -48,7 +121,12 @@
       (o.badge || M.T('قراءة النتيجة', 'Reading the result')) + '</span>' +
       (o.head ? '<span class="mt-src">' + o.head + '</span>' : '') + '</div>' + rows + '</div>';
   };
-  M.session = function (text) { return '<div class="mt-session">' + M.esc(text) + '</div>'; };
+  /* the session window and the printed report keep ASCII numbers: the text is
+     localized, the digits are not, so a copied block still pastes into Excel. */
+  M.session = function (text) {
+    var t = String(text === null || text === undefined ? '' : text).replace(/\u066B/g, '.').replace(/\u2212/g, '-');
+    return '<div class="mt-session">' + M.esc(t) + '</div>';
+  };
   M.table = function (head, rows, opts) {
     opts = opts || {};
     var h = '<div class="mt-scroll"><table class="mt-table"><thead><tr>' +

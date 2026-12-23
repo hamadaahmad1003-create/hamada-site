@@ -389,6 +389,7 @@
 
   /* ---------------- render ---------------- */
   function render() {
+    M.localize(q('#variation'));
     var cap = calc();
     var kp = q('[data-var-kpis]');
     if (kp) {
@@ -538,6 +539,8 @@
     var card = q('#variation');
     if (!card || card.getAttribute('data-mt-bound')) return;
     card.setAttribute('data-mt-bound', '1');
+    M.langSwitch(q('[data-mt-lang]'));
+    M.onLang(function () { M.keepInputs(q('#variation'), render); render(); });
     load();
     if (field('data') && !String(field('data').value).trim()) {
       field('data').value = WEIGHTS.join('\n');

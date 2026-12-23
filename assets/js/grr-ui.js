@@ -332,6 +332,7 @@
   }
 
   function render() {
+    M.localize(q('#grr'));
     var data = readGrid();
     var complete = data.every(function (a) { return a.every(function (tr) { return tr.every(function (v) { return isFinite(v); }); }); });
     var an = complete ? G.anova(data, { interaction: st.method === 'anova', tolerance: st.tol }) : null;
@@ -448,6 +449,8 @@
     var card = q('#grr');
     if (!card || card.getAttribute('data-mt-bound')) return;
     card.setAttribute('data-mt-bound', '1');
+    M.langSwitch(q('[data-mt-lang]'));
+    M.onLang(function () { M.keepInputs(q('#grr'), render); render(); });
     load();
     M.mountTabs(q('[data-grr-tabs]'), [
       { key: 'rep', label: T('تقرير النظام', 'Study report') },

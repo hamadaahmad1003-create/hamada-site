@@ -135,3 +135,9 @@ textarea.mt-inp{font-size:12px;line-height:1.5;min-height:96px;resize:vertical}
 /* business-case rows */
 .mt .mt-cb-row{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;margin-block-end:6px}
 @media (max-width:560px){.mt .mt-cb-row{grid-template-columns:1fr}}
+
+/* in-tool language switch */
+.mt .mt-langbox{display:inline-flex;gap:0;border:1px solid #c9d6e4;border-radius:8px;overflow:hidden;background:#fff;margin-inline-start:10px;vertical-align:middle}
+.mt .mt-langbox .mt-lang{border:0;background:#fff;color:#40536b;font:600 11.5px/1 inherit;padding:6px 9px;cursor:pointer}
+.mt .mt-langbox .mt-lang.is-on{background:#0f2b46;color:#fff}
+.lab__head .mt-langbox{margin-inline-start:auto}

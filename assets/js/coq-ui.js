@@ -18,9 +18,9 @@
     lines: { 0: 2931.6, 8: 6253.1, 16: 4519.4, 24: 327.8 }
   };
   var PRODUCTS = [
-    { name: 'خط 1 — شirt', sales: 26000, prevention: 1100, appraisal: 2400, internal: 1800, external: 140 },
-    { name: 'خط 2 — بنطلون', sales: 21000, prevention: 1200, appraisal: 2300, internal: 1600, external: 120 },
-    { name: 'خط 3 — جاكيت', sales: 14075, prevention: 631, appraisal: 1553, internal: 1119, external: 68 }
+    { name: 'خط 1 — شيرت', nameEn: 'Line 1 — shirt', sales: 26000, prevention: 1100, appraisal: 2400, internal: 1800, external: 140 },
+    { name: 'خط 2 — بنطلون', nameEn: 'Line 2 — trousers', sales: 21000, prevention: 1200, appraisal: 2300, internal: 1600, external: 120 },
+    { name: 'خط 3 — جاكيت', nameEn: 'Line 3 — jacket', sales: 14075, prevention: 631, appraisal: 1553, internal: 1119, external: 68 }
   ];
   var PERIODS = [
     { name: 'Q1', sales: 56000, prevention: 2200, appraisal: 5600, internal: 5200, external: 700 },
@@ -285,7 +285,29 @@
     return s;
   }
 
+  /* the 32 cost lines come from the core so every label has an Arabic and an
+     English form; the values already typed are carried across a language change */
+  function buildGrid() {
+    var host = q('[data-cq-grid]');
+    if (!host) return;
+    var cur = {};
+    M.qa('[data-cq-i]', host).forEach(function (el) { cur[el.getAttribute('data-cq-i')] = el.value; });
+    var idx = 0;
+    host.innerHTML = (C.GROUPS || []).map(function (g) {
+      var fields = g.items.map(function (it) {
+        var i = idx++;
+        var name = T(it.ar, it.en);
+        return '<div class="mt-field" style="margin-block-end:4px"><span style="font-size:11px;font-weight:500">' + M.esc(name) +
+          '</span><input class="mt-inp" inputmode="decimal" data-cq-i="' + i + '" placeholder="0" aria-label="' + M.esc(name) + '"' +
+          (cur[i] !== undefined && cur[i] !== '' ? ' value="' + M.esc(cur[i]) + '"' : '') + '></div>';
+      }).join('');
+      return '<fieldset class="cq__group cq__group--' + g.key + '" style="border:1px solid var(--mt-line);border-radius:12px;padding:10px 12px;background:#fff;margin:0">' +
+        '<legend style="font-size:12px;font-weight:800;color:#0f172a;padding:0 6px">' + M.esc(T(g.ar, g.en)) + '</legend>' + fields + '</fieldset>';
+    }).join('');
+  }
+
   function render() {
+    M.localize(q('#coq'));
     var pa = params();
     var r = C.summarize(items(), pa);
     var p = C.pareto(items());
@@ -358,6 +380,9 @@
     var card = q('#coq');
     if (!card || card.getAttribute('data-mt-bound')) return;
     card.setAttribute('data-mt-bound', '1');
+    M.langSwitch(q('[data-mt-lang]'));
+    buildGrid();
+    M.onLang(function () { M.keepInputs(q('#coq'), function () { buildGrid(); render(); }); render(); });
     var had = load();
     M.mountTabs(q('[data-cq-tabs]'), [
       { key: 'sum', label: T('ملخص PAF', 'PAF summary') },
@@ -411,7 +436,7 @@
     rows.forEach(function (row, i) {
       ['name', 'sales', 'prevention', 'appraisal', 'internal', 'external'].forEach(function (k) {
         var el = q('[data-cq-p="' + i + '-' + k + '"]');
-        if (el) el.value = row[k] === undefined ? '' : String(row[k]);
+        if (el) el.value = k === 'name' ? T(row.name, row.nameEn || row.name) : (row[k] === undefined ? '' : String(row[k]));
       });
     });
   }
@@ -419,7 +444,7 @@
     rows.forEach(function (row, i) {
       ['name', 'sales', 'prevention', 'appraisal', 'internal', 'external'].forEach(function (k) {
         var el = q('[data-cq-t="' + i + '-' + k + '"]');
-        if (el) el.value = row[k] === undefined ? '' : String(row[k]);
+        if (el) el.value = k === 'name' ? T(row.name, row.nameEn || row.name) : (row[k] === undefined ? '' : String(row[k]));
       });
     });
   }

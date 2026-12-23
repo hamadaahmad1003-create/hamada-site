@@ -39,7 +39,7 @@
         '<span class="mt-tools"><button type="button" class="mt-btn" data-cb-add="' + g.key + '">+ ' + T('بند', 'line') + '</button></span></div><div class="mt-cb-rows">';
       lines.forEach(function (ln, i) {
         var v = st.rows[g.key] && st.rows[g.key][i] !== undefined ? st.rows[g.key][i] : '';
-        h += '<div class="mt-cb-row"><input class="mt-inp" style="direction:rtl;font-family:Cairo" data-cb="' + g.key + '.' + i + '.label" value="' + M.esc(T(ln.ar, ln.en)) + '">' +
+        h += '<div class="mt-cb-row"><input class="mt-inp" style="direction:' + (M.isEn() ? 'ltr' : 'rtl') + ';font-family:Cairo" data-cb="' + g.key + '.' + i + '.label" value="' + M.esc(T(ln.ar, ln.en)) + '">' +
           '<input class="mt-inp" inputmode="decimal" data-cb="' + g.key + '.' + i + '.value" value="' + v + '" placeholder="0"></div>';
       });
       h += '</div></div>';
@@ -235,6 +235,8 @@
   }
 
   function render() {
+    M.localize(q('#cba'));
+    st.rows = readRows();
     var a = calc();
     var sens = C.sensitivity(a, 0.2);
     var sc = C.scenarios(a);
@@ -298,7 +300,9 @@
   }
   function fillDefaults() {
     GROUPS.forEach(function (g) {
+      if (!st.rows[g.key]) st.rows[g.key] = [];
       DEFAULTS[g.key].forEach(function (v, i) {
+        st.rows[g.key][i] = v ? String(v) : '';
         var el = q('[data-cb="' + g.key + '.' + i + '.value"]');
         if (el) el.value = v ? String(v) : '';
       });
@@ -309,9 +313,14 @@
     var card = q('#cba');
     if (!card || card.getAttribute('data-mt-bound')) return;
     card.setAttribute('data-mt-bound', '1');
+    M.langSwitch(q('[data-mt-lang]'));
+    M.onLang(function () { M.keepInputs(q('#cba'), render); render(); });
     buildForm();
     var had = load();
     if (!had) fillDefaults();
+    /* a first visit with no saved state still has to open on a working example */
+    var amounts = M.qa('[data-cb$=".value"]', card);
+    if (amounts.length && amounts.every(function (el) { return String(el.value).trim() === ''; })) fillDefaults();
     var monthsEl = q('[data-cb="months"]'), rateEl = q('[data-cb="rate"]'), rampEl = q('[data-cb="ramp"]'), softEl = q('[data-cb="soft"]');
     if (monthsEl) monthsEl.value = String(st.months);
     if (rateEl) rateEl.value = String(st.rate);
@@ -342,7 +351,7 @@
       var host = b.closest('.mt-plot').querySelector('.mt-cb-rows');
       var div = document.createElement('div');
       div.className = 'mt-cb-row';
-      div.innerHTML = '<input class="mt-inp" style="direction:rtl;font-family:Cairo" data-cb="' + key + '.' + n + '.label" value="' + T('بند إضافي', 'extra line') + '">' +
+      div.innerHTML = '<input class="mt-inp" style="direction:' + (M.isEn() ? 'ltr' : 'rtl') + ';font-family:Cairo" data-cb="' + key + '.' + n + '.label" value="' + T('بند إضافي', 'extra line') + '">' +
         '<input class="mt-inp" inputmode="decimal" data-cb="' + key + '.' + n + '.value" value="" placeholder="0">';
       host.appendChild(div);
       render();
