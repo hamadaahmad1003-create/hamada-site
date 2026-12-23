@@ -7,6 +7,8 @@
  * a fixed reference. The tool must reproduce the reference inside the tolerance.
  */
 import { createRequire } from 'module';
+import fs from 'node:fs';
+import path from 'node:path';
 const require = createRequire(import.meta.url);
 const V = require('../assets/js/variation-core.js');
 const G = require('../assets/js/grr-core.js');
@@ -172,6 +174,36 @@ check('cba', 'monthly engine NPV (10%/yr, 60 months)', m.npv, 18846.25, 0.05);
 check('cba', 'monthly engine payback (months)', m.payback, 40, 0.01);
 
 /* ------------------------------------------------------------------ */
+/* 6. one distributions layer: with mt-core.js on the page, lab-dist routes the
+   t, F and chi-square CDFs to it, so both paths have to agree before the switch
+   is safe. The normal CDF deliberately stays in lab-dist (it is the more
+   accurate of the two). */
+const mtPath = path.resolve(new URL('..', import.meta.url).pathname, 'assets/js/mt-core.js');
+if (fs.existsSync(mtPath)) {
+  const g = { document: { documentElement: { lang: 'ar' } } };
+  g.window = g;
+  new Function('window', 'document', fs.readFileSync(mtPath, 'utf8'))(g, g.document);
+  const MT = g.MT;
+  /* the local results are taken first, while MT is still absent from the global,
+     so the comparison is against the fallback and not against itself */
+  const local = {
+    t: [[2.228, 10], [-1.5, 5], [0, 20], [3.2, 100]].map(([t, df]) => L.tcdf(t, df)),
+    tq: [[0.975, 10], [0.05, 3], [0.5, 40]].map(([q, df]) => L.tinv(q, df)),
+    f: [[3, 5, 20], [1, 2, 3], [10, 9, 78]].map(([F, a, b]) => L.fcdf(F, a, b)),
+    chi: [[10, 5], [18.307, 10], [50, 40]].map(([x, df]) => L.chi2cdf(x, df))
+  };
+  globalThis.MT = MT;
+  const pairs = [];
+  [[2.228, 10], [-1.5, 5], [0, 20], [3.2, 100]].forEach(([t, df], i) => pairs.push(['tCdf ' + t + ',' + df, MT.tCdf(t, df), local.t[i]]));
+  [[0.975, 10], [0.05, 3], [0.5, 40]].forEach(([q, df], i) => pairs.push(['tInv ' + q + ',' + df, MT.tInv(q, df), local.tq[i]]));
+  [[3, 5, 20], [1, 2, 3], [10, 9, 78]].forEach(([F, a, b], i) => pairs.push(['fCdf ' + F + ',' + a + ',' + b, MT.fCdf(F, a, b), local.f[i]]));
+  [[10, 5], [18.307, 10], [50, 40]].forEach(([x, df], i) => pairs.push(['chiCdf ' + x + ',' + df, MT.chiCdf(x, df), local.chi[i]]));
+  /* the CDFs have to agree to 1e-12; MT's t-inverse is a bisection, so its own
+     precision is 1e-7 and that is the tolerance used for the inverses */
+  pairs.forEach(([name, a, b]) => check('shared', 'mt-core vs lab-dist fallback: ' + name, a, b, /Inv/.test(name) ? 1e-7 : 1e-12));
+  delete globalThis.MT;
+}
+
 const pad = (s, n) => String(s).padEnd(n).slice(0, n);
 console.log('\n' + pad('GROUP', 10) + pad('CHECK', 44) + pad('TOOL', 14) + pad('REFERENCE', 14) + 'RESULT');
 console.log('-'.repeat(94));

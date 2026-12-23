@@ -5,6 +5,27 @@
  */
 (function (root, factory) {
   var api = factory();
+  /* One distributions layer for the lab, not two. mt-core.js (MT) already carries
+     the Student t, F and chi-square CDFs, and they agree with the ones below to
+     better than 1e-14 (tests/lab-verify.mjs checks that on a grid of values), so
+     when MT is on the page these route to it. What stays here is what MT does not
+     have: the normal CDF and its inverse (MT's erf is accurate to 7e-8, this one
+     to 1e-15, and capability work leans on the normal tail), the F and chi-square
+     inverses, Anderson-Darling, the estimators and the control-chart constants.
+     Resolution is at call time, so the module behaves the same whether mt-core.js
+     loaded before it or after it. */
+  function shared(name, fallback) {
+    return function () {
+      var MT = root && root.MT;
+      if (MT && typeof MT[name] === 'function') return MT[name].apply(MT, arguments);
+      return fallback.apply(null, arguments);
+    };
+  }
+  api.tcdf = shared('tCdf', api.tcdf);
+  api.tinv = shared('tInv', api.tinv);
+  api.fcdf = shared('fCdf', api.fcdf);
+  api.chi2cdf = shared('chiCdf', api.chi2cdf);
+  api.fP = function (F, d1, d2) { return 1 - api.fcdf(F, d1, d2); };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.LabDist = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
