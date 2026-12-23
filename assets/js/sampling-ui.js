@@ -6,6 +6,7 @@
   'use strict';
 
   var S = window.HaSampling;
+  var ISO = window.HaSamplingISO;
   var CLASSES = ['critical', 'major', 'minor'];
   var CLS_AR = { critical: 'حرجة', major: 'رئيسية', minor: 'ثانوية' };
   var CLS_COLOR = { critical: '#ff3333', major: '#ff9900', minor: '#ffdd00' };
@@ -19,6 +20,8 @@
       minor: { on: true, aql: '4.0' }
     },
     ocClass: 'major',
+    source: 'iso',
+    sw: (window.HaSamplingISO ? window.HaSamplingISO.switchNew() : null),
     rows: [],
     lastPlan: {},
     batch: []
@@ -98,32 +101,56 @@
     ST.insp = $('inspSelect').value;
     ST.samplingType = $('samplingType').value;
 
-    var doubleBlocked = ST.samplingType !== 'single';
-    $('samplingTypeNote').hidden = !doubleBlocked;
+    var doubleBlocked = ST.samplingType !== 'single' && ST.source === 'python';
 
     var plans = {};
     CLASSES.forEach(function (c) {
       var tr = document.querySelector('#planRows tr[data-cls="' + c + '"]');
-      var cell = {
-        code: '—', n: '—', ac: '—', re: '—', state: '—', stateCls: 'badge-slate', p: null
-      };
+      var cell = { code: '—', n: '—', ac: '—', re: '—', state: '—', stateCls: 'badge-slate', p: null, stages: null };
       if (!ST.cls[c].on) {
         cell.state = 'غير مفعّل'; cell.stateCls = 'badge-slate';
-      } else if (doubleBlocked) {
-        cell.state = 'غير متاح — فجوة في الملف'; cell.stateCls = 'badge-red';
+      } else if (ST.source === 'python' && ST.samplingType !== 'single') {
+        cell.state = 'ملف البايثون فيه العينة الواحدة بس'; cell.stateCls = 'badge-amber';
       } else {
-        var p = S.planFor(ST.lot, ST.level, ST.cls[c].aql, ST.insp);
-        cell.p = p;
-        cell.code = num(p.code); cell.n = num(p.n);
-        if (p.err) {
-          cell.ac = '—'; cell.re = '—';
-          cell.state = p.err; cell.stateCls = 'badge-amber';
-        } else if (c === 'critical' && S.criticalFullInspect(ST.cls[c].aql)) {
-          cell.ac = '—'; cell.re = '—';
-          cell.state = 'فحص 100% — أي عيب حرج = رفض'; cell.stateCls = 'badge-red';
+        var code = S.codeLetter(ST.lot, ST.level);
+        if (!code) {
+          cell.state = 'لا يوجد كود لحجم الدفعة ده'; cell.stateCls = 'badge-red';
+        } else if (ST.source === 'iso') {
+          var ip = ISO.plan(ST.samplingType, code, ISO.nearestAql(ST.cls[c].aql), ST.insp);
+          if (!ip.ok) {
+            cell.code = code; cell.n = S.sampleSize(code) || '—';
+            cell.state = ip.err || 'مفيش خطة'; cell.stateCls = 'badge-amber';
+          } else {
+            var st0 = ip.stages[0];
+            cell.code = code; cell.n = st0.n;
+            cell.stages = ip.stages;
+            cell.ac = st0.ac === null ? '—' : st0.ac;
+            cell.re = st0.re;
+            cell.p = { code: code, n: st0.n, ac: st0.ac, re: st0.re, err: null, aqlUsed: ip.aql, pct: ST.lot ? (st0.n / ST.lot * 100) : null };
+            cell.state = ST.samplingType === 'single'
+              ? 'Ac=' + cell.ac + ' / Re=' + cell.re
+              : (ip.stages.length + ' مراحل — العينة الأولى ' + cell.ac + '/' + cell.re);
+            cell.stateCls = 'badge-green';
+            if (ip.arrow) cell.state = 'سهم ↕ كود ' + ip.usedCode + ' · ' + cell.state;
+            if (c === 'critical' && S.criticalFullInspect(ST.cls[c].aql)) {
+              cell.ac = '—'; cell.re = '—';
+              cell.state = 'فحص 100% — أي عيب حرج = رفض'; cell.stateCls = 'badge-red';
+            }
+          }
         } else {
-          cell.ac = p.ac; cell.re = p.re;
-          cell.state = 'Ac=' + p.ac + ' / Re=' + p.re; cell.stateCls = 'badge-green';
+          var p = S.planFor(ST.lot, ST.level, ST.cls[c].aql, ST.insp);
+          cell.p = p; cell.code = num(p.code); cell.n = num(p.n);
+          cell.stages = p.err ? null : [{ n: p.n, ac: p.ac, re: p.re, cumulative: p.n }];
+          if (p.err) {
+            cell.ac = '—'; cell.re = '—';
+            cell.state = p.err; cell.stateCls = 'badge-amber';
+          } else if (c === 'critical' && S.criticalFullInspect(ST.cls[c].aql)) {
+            cell.ac = '—'; cell.re = '—';
+            cell.state = 'فحص 100% — أي عيب حرج = رفض'; cell.stateCls = 'badge-red';
+          } else {
+            cell.ac = p.ac; cell.re = p.re;
+            cell.state = 'Ac=' + p.ac + ' / Re=' + p.re; cell.stateCls = 'badge-green';
+          }
         }
       }
       plans[c] = cell;
@@ -133,8 +160,7 @@
       tr.querySelector('.c-re').textContent = cell.re;
       var st = tr.querySelector('.c-state');
       st.innerHTML = '';
-      var b = el('span', 'badge ' + cell.stateCls, cell.state);
-      st.appendChild(b);
+      st.appendChild(el('span', 'badge ' + cell.stateCls, cell.state));
       st.className = 'c-state';
     });
     ST.lastPlan = plans;
@@ -149,11 +175,47 @@
       ' · حجم الدفعة ' + (ST.lot ? ST.lot.toLocaleString('en-US') : '—') +
       ' · مستوى ' + ST.level + ' · فحص ' + INSP_AR[ST.insp];
     if (pc && pc.p && pc.p.err) line += ' · ' + pc.p.err;
-    if (doubleBlocked) line = 'العينة المزدوجة/المتعددة مش موجودة في الملف المصدر — الأرقام متوقفة.';
+    if (ST.source === 'python' && ST.samplingType !== 'single') line = 'العينة المزدوجة/المتعددة مش في ملف البايثون — اختَر «ISO 2859-1:2026» من مصدر الأرقام.';
     $('sumLine').textContent = line;
 
+    // ملاحظة نوع العينة
+    var note = $('samplingTypeNote');
+    if (ST.samplingType !== 'single') {
+      note.hidden = false;
+      note.className = 'note ' + (ST.source === 'python' ? 'note-bad' : 'note-info');
+      note.innerHTML = ST.source === 'python'
+        ? '<b>ملف البايثون فيه جداول العينة الواحدة بس.</b> للعينة المزدوجة أو المتعددة اختَر «ISO 2859-1:2026» من مصدر الأرقام.'
+        : 'العينة المزدوجة من جدول 5/6/7 والعينة المتعددة من جدول 8/9/10 في المعيار. لو الخانة فيها «*» المعيار بيقول استخدم خطة العينة الواحدة، ولو فيها سهم بيتم اختيار أول خطة متاحة زي ما المعيار بيقول.';
+    } else {
+      note.hidden = true;
+    }
+    renderStages(plans);
     drawOC();
     return plans;
+  }
+
+  /* ---------------- مراحل الخطة ---------------- */
+  function renderStages(plans) {
+    var card = $('stagesCard'), body = $('stagesBody');
+    if (!card || !body) return;
+    var cell = plans && plans[ST.ocClass];
+    var stages = cell && cell.stages;
+    var multi = ST.samplingType !== 'single';
+    if (!multi || !stages || !stages.length) { card.hidden = true; body.innerHTML = ''; return; }
+    card.hidden = false;
+    body.innerHTML = '';
+    var prev = 0;
+    stages.forEach(function (st, i) {
+      var tr = document.createElement('tr');
+      var nm = st.label || ('العينة ' + (i + 1));
+      tr.appendChild(el('td', 'text-xs font-bold', nm));
+      tr.appendChild(el('td', 'font-mono-num', st.cumulative !== undefined && st.cumulative !== null ? st.cumulative : st.n));
+      tr.appendChild(el('td', 'font-mono-num', (st.n && st.cumulative) ? (st.cumulative - prev) : (st.add !== undefined && st.add !== null ? st.add : st.n)));
+      tr.appendChild(el('td', 'font-mono-num', st.ac === null || st.ac === undefined ? 'لا قبول' : st.ac));
+      tr.appendChild(el('td', 'font-mono-num', st.re));
+      body.appendChild(tr);
+      prev = st.cumulative || st.n;
+    });
   }
 
   /* ---------------- منحنى OC ---------------- */
@@ -489,6 +551,16 @@
 
   function loadFile(file) {
     if (!file) return;
+    var DI = window.DataInput;
+    if (DI && DI.readFile) {
+      DI.readFile(file).then(function (sheets) {
+        var rows = (sheets && sheets[0] && sheets[0].rows) || [];
+        applyMatrix(rows, (file.name.split('.').pop() || 'file').toLowerCase());
+      }).catch(function (err) {
+        toast('مقدرتش أقرأ الملف (' + (err && err.message ? err.message : 'خطأ') + '). جرّب CSV.');
+      });
+      return;
+    }
     var name = (file.name || '').toLowerCase();
     if (/\.xlsx$/.test(name)) {
       var fr = new FileReader();
@@ -771,6 +843,67 @@
       try { localStorage.setItem('ha_dark', document.body.classList.contains('dark') ? '1' : '0'); } catch (e) {}
     });
   }
+  function swRender(extra) {
+    if (!ISO || !ST.sw) return;
+    var st = ST.sw;
+    var names = { normal: 'طبيعي (Normal)', tightened: 'مشدد (Tightened)', reduced: 'مخفف (Reduced)', stopped: 'موقوف (بند 9.4)' };
+    $('switchState').textContent = 'الفحص الحالي: ' + names[st.mode];
+    $('swScore').textContent = st.score;
+    $('swMode').textContent = names[st.mode].split(' ')[0];
+    $('swRun').textContent = st.mode === 'tightened' ? (st.tightAcc + '✓ / ' + st.tightRej + '✗')
+      : (st.hist.filter(function (x) { return !x; }).length + '✗ من ' + st.hist.length);
+    if (extra && extra.text) {
+      var box = $('swExplain');
+      box.className = 'note ' + (extra.changed ? 'note-info' : 'note');
+      box.textContent = extra.rule ? ('[' + extra.rule + '] ' + extra.text) : extra.text;
+    }
+    var ready = st.mode === 'normal' && st.score >= 30 && $('swSteady').checked && $('swAuth').checked;
+    $('swReduced').disabled = !ready;
+    var log = $('swLog');
+    log.innerHTML = '';
+    st.log.slice(-6).reverse().forEach(function (r) {
+      log.appendChild(el('div', 'text-[11px]', '• ' + (r.rule ? '[' + r.rule + '] ' : '') + r.text));
+    });
+  }
+  function initSwitchEngine() {
+    if (!ISO || !ST.sw) return;
+    $('swAccept').addEventListener('click', function () { swRecord(true); });
+    $('swReject').addEventListener('click', function () { swRecord(false); });
+    $('swReset').addEventListener('click', function () {
+      ST.sw = ISO.switchNew(); $('inspSelect').value = 'normal'; computePlan();
+      swRender({ text: 'ابتديت من جديد على الفحص الطبيعي (بند 9.1).' });
+    });
+    ['swSteady', 'swAuth'].forEach(function (id) { $(id).addEventListener('change', function () { swRender(null); }); });
+    $('swReduced').addEventListener('click', function () {
+      ISO.switchSetMode(ST.sw, 'reduced', 'الفحص المخفف اتفعّل بعد نقاط ≥ 30 + إنتاج مستقر + موافقة الجهة (بند 9.3.3)');
+      $('inspSelect').value = 'reduced'; computePlan();
+      swRender({ changed: true, rule: '9.3.3', text: 'الفحص المخفف اتفعّل: النقاط ' + ST.sw.score + ' ≥ 30 والإنتاج مستقر والجهة موافقة.' });
+    });
+    swRender(null);
+  }
+  function swRecord(accepted) {
+    var defects = parseInt($('swDefects').value, 10) || 0;
+    var cell = ST.lastPlan[ST.ocClass] || {};
+    var acNum = (cell.p && cell.p.ac !== null && cell.p.ac !== undefined) ? cell.p.ac : null;
+    var passTighter = false;
+    if (ST.samplingType === 'single' && ST.source === 'iso') {
+      var code = S.codeLetter(ST.lot, ST.level);
+      var a = ISO.nearestAql(ST.cls[ST.ocClass].aql);
+      var idx = ISO.AQLS.indexOf(a);
+      var tighter = idx > 0 ? ISO.AQLS[idx - 1] : a;
+      var tp = ISO.single(code, tighter, ST.insp);
+      if (tp.ok) passTighter = defects <= tp.ac;
+    }
+    var r = ISO.switchRecord(ST.sw, {
+      accepted: accepted, acNum: acNum, passTighter: passTighter,
+      samplingType: ST.samplingType, stage: 1
+    });
+    if (r.changed && (ST.sw.mode === 'normal' || ST.sw.mode === 'tightened' || ST.sw.mode === 'reduced')) {
+      $('inspSelect').value = ST.sw.mode; computePlan();
+    }
+    swRender(r);
+  }
+
   function initSwitch() {
     var names = { normal: 'طبيعي (Normal)', tightened: 'مشدد (Tightened)', reduced: 'مخفف (Reduced)' };
     document.querySelectorAll('[data-switch]').forEach(function (b) {
@@ -785,20 +918,35 @@
     });
   }
 
+  function initGridNav() {
+    var DI = window.DataInput;
+    if (!DI || !DI.cellsTool) return false;
+    try {
+      DI.cellsTool({
+        root: '#batchTable', selector: '.grid-cell', perRow: 5,
+        addRow: function () { ST.rows.push(blankRow(ST.rows.length)); renderBatch(); }
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
   function init() {
     fillSelects();
     buildPlanRows();
     fillSelects();
     renderBatch();
+    initGridNav();
     buildRefTable();
     initTabs();
     initDark();
     initSwitch();
 
-    ['lotInput', 'levelSelect', 'inspSelect', 'samplingType'].forEach(function (id) {
-      $(id).addEventListener('change', computePlan);
+    ['lotInput', 'levelSelect', 'inspSelect', 'samplingType', 'sourceSelect'].forEach(function (id) {
+      $(id).addEventListener('change', function () { if (id === 'sourceSelect') ST.source = $('sourceSelect').value; computePlan(); });
       $(id).addEventListener('input', computePlan);
     });
+    if ($('sourceSelect')) ST.source = $('sourceSelect').value;
+    initSwitchEngine();
     $('ocClass').addEventListener('change', function () { ST.ocClass = this.value; computePlan(); });
     $('btnCalcPlan').addEventListener('click', function () { computePlan(); toast('اتحسبت الخطة.'); });
     $('btnEval').addEventListener('click', doEval);

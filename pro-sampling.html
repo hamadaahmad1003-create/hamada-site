@@ -249,7 +249,7 @@
           <i data-lucide="clipboard-list" class="w-4 h-4 text-sky-600"></i>
           <h2 class="text-sm font-extrabold">مدخلات الخطة</h2>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <label class="text-xs font-bold">حجم الدفعة (N)
             <input id="lotInput" class="cell-input mt-1 font-mono-num" type="number" min="2" step="1" value="1000" inputmode="numeric" />
           </label>
@@ -270,14 +270,15 @@
               <option value="reduced">مخفف (Reduced)</option>
             </select>
           </label>
+          <label class="text-xs font-bold">مصدر الأرقام
+            <select id="sourceSelect" class="cell-input mt-1">
+              <option value="iso" selected>ISO 2859-1:2026 (المعيار)</option>
+              <option value="python">ملف البايثون (حمادة)</option>
+            </select>
+          </label>
         </div>
 
-        <div id="samplingTypeNote" class="note note-bad" hidden>
-          <b>فجوة في الملف المصدر:</b> برنامج البايثون فيه جداول العينة الواحدة بس (Single).
-          مافيهوش أي جداول للعينة المزدوجة أو المتعددة، فمفيش أرقام بتطلع هنا ومش هخترع أرقام.
-          اختَر «عينة واحدة» عشان تحسب الخطة، ولو عندك جداول العينة المزدوجة ضيفها وأنا أوصلها.
-        </div>
-
+        <div id="samplingTypeNote" class="note note-info" hidden></div>
         <div class="overflow-x-auto">
           <table class="data-table">
             <thead>
@@ -288,6 +289,16 @@
             </thead>
             <tbody id="planRows"></tbody>
           </table>
+        </div>
+        <div id="stagesCard" class="space-y-2" hidden>
+          <div class="text-xs font-extrabold flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-sky-600"></i>مراحل الخطة (Ac / Re لكل عينة)</div>
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead><tr><th>العينة</th><th>حجم العينة التراكمي</th><th>حجم الإضافة</th><th>Ac (تراكمي)</th><th>Re (تراكمي)</th></tr></thead>
+              <tbody id="stagesBody"></tbody>
+            </table>
+          </div>
+          <div class="hint-scroll">اسحب الجدول أفقيًا لو محتاج.</div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button class="btn btn-primary" id="btnCalcPlan"><i data-lucide="calculator" class="w-4 h-4"></i>احسب خطة العينة</button>
@@ -434,7 +445,6 @@
           </table>
         </div>
         <div class="hint-scroll">اسحب الجدول أفقيًا لرؤية بقية الأعمدة.</div>
-
         <div class="flex flex-wrap items-center gap-2">
           <button class="btn btn-primary" id="btnBatchRun"><i data-lucide="play" class="w-4 h-4"></i>احسب كل الدفعات</button>
           <button class="btn btn-ghost" id="btnBatchCsv"><i data-lucide="download" class="w-4 h-4 text-sky-600"></i>تصدير النتائج CSV</button>
@@ -467,25 +477,39 @@
           <h2 class="text-sm font-extrabold">حالة الفحص الحالية</h2>
         </div>
         <div class="verdict" id="switchState">الفحص الحالي: طبيعي (Normal)</div>
-        <div class="flex flex-wrap gap-2">
-          <button class="btn btn-ghost" data-switch="normal" style="border-color:#86efac">🔵 فحص طبيعي</button>
-          <button class="btn btn-ghost" data-switch="tightened" style="border-color:#fcd34d">🔴 فحص مشدد</button>
-          <button class="btn btn-ghost" data-switch="reduced" style="border-color:#7dd3fc">🟢 فحص مخفف</button>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="stat"><b id="swScore">0</b><span>نقاط التبديل (من 30)</span></div>
+          <div class="stat"><b id="swRun">0</b><span>قبول/رفض متتالي</span></div>
+          <div class="stat"><b id="swMode">عادي</b><span>الوضع</span></div>
         </div>
-        <p class="text-[11px] text-slate-500">الزرار بيغيّر نوع الفحص في تبويب «خطة العينة» زي ما بيحصل في البرنامج الأصلي.</p>
+        <div class="flex flex-wrap gap-2 items-center">
+          <button class="btn btn-ghost" id="swAccept" style="border-color:#86efac">سجّل دفعة مقبولة</button>
+          <button class="btn btn-ghost" id="swReject" style="border-color:#fca5a5">سجّل دفعة مرفوضة</button>
+          <button class="btn btn-ghost" id="swReset">ابدأ من جديد (طبيعي)</button>
+          <label class="text-[11px] font-bold flex items-center gap-1">عيوب الدفعة:
+            <input id="swDefects" class="cell-input font-mono-num py-1" type="number" min="0" value="0" style="width:74px" />
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold">
+          <label class="flex items-center gap-1"><input type="checkbox" id="swSteady" /> الإنتاج بمعدل مستقر</label>
+          <label class="flex items-center gap-1"><input type="checkbox" id="swAuth" /> الجهة المسؤولة موافقة على المخفف</label>
+          <button class="btn btn-soft text-xs" id="swReduced" disabled>طبّق الفحص المخفف (بند 9.3.3)</button>
+        </div>
+        <div id="swExplain" class="note note-info">سجّل نتيجة أول دفعة، والأداة هتقول لك القاعدة اللي اشتغلت ورقم البند.</div>
+        <div id="swLog" class="text-[11px] text-slate-600 space-y-1"></div>
       </div>
 
-      <div class="card p-4 space-y-3">
-        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="scroll-text" class="w-4 h-4 text-sky-600"></i>قواعد التبديل — MIL STD 105E</h2>
+        <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="scroll-text" class="w-4 h-4 text-sky-600"></i>قواعد التبديل الرسمية — ISO 2859-1:2026 البند 9.3</h2>
         <div class="overflow-x-auto">
           <table class="rules-tbl">
-            <thead><tr><th style="width:20%">من حالة</th><th style="width:20%">إلى حالة</th><th>الشرط</th></tr></thead>
+            <thead><tr><th style="width:22%">القاعدة (البند)</th><th>الشرط</th></tr></thead>
             <tbody>
-              <tr><td>طبيعي</td><td>مشدد</td><td>رفض 2 دفعة من أي 5 دفعات متتالية (طبيعي)</td></tr>
-              <tr><td>مشدد</td><td>طبيعي</td><td>قبول 5 دفعات متتالية (مشدد)</td></tr>
-              <tr><td>طبيعي</td><td>مخفف</td><td>قبول 10 دفعات متتالية + إنتاج مستقر (طبيعي)</td></tr>
-              <tr><td>مخفف</td><td>طبيعي</td><td>رفض دفعة واحدة أو عيوب في المنطقة الوسطى</td></tr>
-              <tr><td>مشدد</td><td>وقف</td><td>رفض متتالٍ في 10 دفعات أو أكثر (مشدد)</td></tr>
+              <tr><td>9.3.1 طبيعي ← مشدد</td><td>اتنين من خمس دفعات متتالية (أو أقل) غير مقبولة في الفحص الأصلي.</td></tr>
+              <tr><td>9.3.2 مشدد ← طبيعي</td><td>خمس دفعات متتالية مقبولة في الفحص الأصلي.</td></tr>
+              <tr><td>9.3.3 طبيعي ← مخفف</td><td>نقاط التبديل ≥ 30 <b>و</b> الإنتاج بمعدل مستقر <b>و</b> موافقة الجهة المسؤولة.</td></tr>
+              <tr><td>9.3.3.2 حساب النقاط</td><td>عينة واحدة: لو Ac ≥ 2 أضف 3 إذا كانت الدفعة هتتقبل بـ AQL أضيق خطوة، وإلا صفّر. لو Ac = 0 أو 1 أضف 2 عند القبول وإلا صفّر. مزدوجة: +3 لو اتقبلت من العينة الأولى. متعددة: +3 لو اتقبلت في أول 3 عينات.</td></tr>
+              <tr><td>9.3.4 مخفف ← طبيعي</td><td>أي دفعة غير مقبولة، أو إنتاج غير منتظم/متأخر، أو قرار الجهة المسؤولة.</td></tr>
+              <tr><td>9.4 وقف التفتيش</td><td>خمس دفعات غير مقبولة متتالية في الفحص المشدد ← وقف لحد الإجراء التصحيحي وموافقة الجهة.</td></tr>
             </tbody>
           </table>
         </div>
@@ -498,8 +522,8 @@
           </ul>
         </div>
         <p class="text-[10px] text-slate-400">
-          القواعد دي منقولة حرفيًا من تبويب «قواعد التبديل» في ملف البايثون. الملف بيعرضها كنص وبيغيّر نوع الفحص يدويًا،
-          ومفيهوش عدّاد تلقائي للدفعات المتتالية، فالأداة بتعمل نفس الشيء بالظبط.
+          القواعد منقولة من نص المعيار (9.3 و9.4) وبتتنفذ آليًا: كل ما تسجّل نتيجة دفعة، الأداة بتحسب نقاط التبديل
+          والدفعات المتتالية وبتقول لك القاعدة اللي اشتغلت ورقم البند.
         </p>
       </div>
     </section>
@@ -554,7 +578,9 @@
 
   <div id="toast" class="toast">تم</div>
 
+  <script src="assets/js/data-input.js"></script>
   <script src="assets/js/sampling-core.js"></script>
+  <script src="assets/js/sampling-iso.js"></script>
   <script src="assets/js/sampling-ui.js"></script>
 </body>
 </html>
