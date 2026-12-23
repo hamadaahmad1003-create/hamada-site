@@ -68,6 +68,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
   display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1080px){.layout{grid-template-columns:376px minmax(0,1fr);align-items:start}
   .side{position:sticky;top:18px}}
+@media(max-width:1079px){.stack{order:-1}}
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
 
@@ -250,7 +251,87 @@ table.tbl tr.sum td{background:#fbfdff;font-weight:700}
 .foot ul{margin:0;padding-inline-start:16px}
 .foot li{margin-block-end:3px}
 .foot .src{font-family:var(--mono);font-size:10.5px;color:var(--muted-2)}
+/* ── Minitab-style chart cards ── */
+.mt-card{border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh);padding:14px 14px 11px;overflow:hidden}
+.mt-title{font:600 14px/1.3 Arial,Helvetica,sans-serif;color:#111;text-align:center;direction:ltr}
+.mt-sub{font:11px/1.4 Arial,Helvetica,sans-serif;color:#666;text-align:center;direction:ltr;margin-block-start:2px}
+.mt-plot{position:relative;height:252px;margin-block-start:8px}
+.mt-plot2{height:204px;margin-block-start:2px}
+.mt-plot canvas{display:block}
+.mt-tests{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid #ececec;
+  font:11.5px/1.55 Arial,Helvetica,sans-serif;color:#222;direction:ltr;text-align:left}
+.mt-panel{font:700 10px/1.5 Arial,Helvetica,sans-serif;color:#777;letter-spacing:.05em;text-transform:uppercase;margin-block-end:2px}
+.mt-t{color:#222}
+.mt-f{color:#b00000;margin-block-end:5px}
+.mt-no{color:#1a7a1a;font-weight:600}
+.mt-strip{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-block-start:8px;
+  padding-block-start:8px;border-block-start:1px solid #f1f1f1;font:11px/1.4 var(--mono);color:#444;direction:ltr}
+.mt-note{font-size:11.5px;color:var(--muted);margin-block-start:9px;text-align:center}
+.mt-plot-only{margin-block-start:10px;padding:0;border:0;box-shadow:none}
+
+/* ── reading of the result ── */
+.read{border:1px solid #d7e9f8;background:linear-gradient(180deg,#f7fbff,#fff);border-radius:var(--r);overflow:hidden}
+.read-h{display:flex;align-items:center;gap:8px;padding:12px 15px 0;font-weight:800;font-size:14px}
+.read-h .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.read-h .hint{margin-inline-start:auto;font:10.5px var(--mono);color:var(--muted-2);letter-spacing:.06em}
+.read-b{padding:10px 15px 13px;display:flex;flex-direction:column;gap:7px}
+.read-row{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:12.8px;line-height:1.75;color:var(--ink-2)}
+.read-row .rk{font:600 10.5px/1.95 var(--mono);color:var(--accent);letter-spacing:.02em}
+.read-row b{color:var(--ink)}
+.read-foot{font-size:11px;color:var(--muted-2);border-block-start:1px dashed #d7e9f8;padding-block-start:7px;margin-block-start:3px}
+
+/* ── per-number tooltip ── */
+.tipbox{position:fixed;left:0;top:0;max-width:290px;background:#0a0f1c;color:#e8eef7;font-size:11.5px;line-height:1.65;
+  padding:8px 11px;border-radius:9px;box-shadow:0 14px 34px -14px rgba(0,0,0,.65);pointer-events:none;
+  opacity:0;transition:opacity .15s;z-index:99}
+[data-tip]{cursor:help}
+
+/* ── report bar ── */
+.rep-bar{display:flex;gap:8px;margin-block-start:10px}
+.rep-bar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;font-size:12.5px}
+.rep-bar button{flex:none}
+
+/* ── print: A4 report ── */
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff}
+  .top,.layout,.foot,.tipbox{display:none !important}
+  #printRoot{display:block;color:#111}
+  .pr-page{font-size:11.5px;line-height:1.65}
+  .pr-head{display:flex;justify-content:space-between;align-items:flex-start;
+    border-block-end:2px solid #0a0f1c;padding-block-end:8px;margin-block-end:12px}
+  .pr-brand{font-weight:800;font-size:13px;display:flex;align-items:center;gap:7px}
+  .pr-sig{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;background:#0a0f1c;color:#fff;font-size:12px}
+  .pr-meta{text-align:left;font-size:10.5px;color:#333;direction:ltr}
+  .pr-title{font-size:17px;margin-block-end:3px}
+  .pr-sub{font-size:10.5px;color:#555;direction:ltr;text-align:left;font-family:var(--mono);margin-block-end:10px}
+  .pr-verdict{border:1px solid #ccc;border-inline-start:4px solid #0a0f1c;padding:7px 10px;margin-block-end:10px;font-size:11.5px}
+  .pr-verdict.ok{border-inline-start-color:#0f9d76}
+  .pr-verdict.warn{border-inline-start-color:#b45309}
+  .pr-verdict.bad{border-inline-start-color:#dc2626}
+  table.pr-stats{width:100%;border-collapse:collapse;margin-block-end:12px}
+  table.pr-stats td{border:1px solid #ddd;padding:5px 8px;width:33.3%}
+  table.pr-stats .k{display:block;font-size:9.5px;color:#666}
+  table.pr-stats .v{display:block;font-family:var(--mono);font-size:12px;direction:ltr}
+  .pr-read .read{border:1px solid #ddd;background:#fff;break-inside:avoid}
+  .pr-read .read-h{padding:8px 10px 0;font-size:12px}
+  .pr-read .read-b{padding:6px 10px 9px}
+  .pr-read .read-row{grid-template-columns:96px 1fr;font-size:10.8px;line-height:1.6;align-items:start}
+  .pr-read .read-row .rk{line-height:1.5}
+  .pr-fig figcaption{font:600 10.5px/1.4 Arial,Helvetica,sans-serif;color:#333;text-align:center;margin-block-end:2px;direction:ltr}
+  .pr-tests-wrap{break-inside:avoid;margin-block-end:10px}
+  .pr-tests-wrap .mt-tests{border:1px solid #ddd;border-radius:4px;padding:6px 9px;margin-block-end:6px}
+  .pr-read .read-foot{display:none}
+  .pr-fig{margin:0 0 10px;break-inside:avoid;page-break-inside:avoid;text-align:center}
+  .pr-fig img{max-width:100%;border:1px solid #ddd}
+  .pr-foot{font-size:9px;color:#666;border-block-start:1px solid #ddd;padding-block-start:6px;margin-block-start:8px}
+}
+
 @media(max-width:640px){
+  .mt-plot{height:216px}
+  .mt-plot2{height:180px}
+  .read-row{grid-template-columns:1fr;gap:1px}
   .chart-wrap{height:268px}
   .chart-wrap.sm{height:214px}
   .cap .v{font-size:21px}
@@ -295,6 +376,8 @@ table.tbl tr.sum td{background:#fbfdff;font-weight:700}
         </div>
 
         <div id="varBox" style="display:flex;flex-direction:column;gap:12px">
+          <div class="field"><span class="lbl">اسم المنتج / الخاصية <span class="en">chart title</span></span>
+            <input type="text" id="inName" value="Bolt Diameter" placeholder="Bolt Diameter" autocomplete="off"></div>
           <div class="row2">
             <div class="field">
               <span class="lbl">حجم المجموعة <span class="en">n</span></span>
@@ -352,7 +435,7 @@ table.tbl tr.sum td{background:#fbfdff;font-weight:700}
                 </select>
               </div>
             </div>
-            <label class="check"><input type="checkbox" id="ckZones" checked> إظهار زونات ±1σ و ±2σ</label>
+            <label class="check"><input type="checkbox" id="ckZones"> إظهار زونات ±1σ و ±2σ</label>
             <div class="field">
               <span class="lbl">قواعد نيلسون المفعّلة</span>
               <div class="rules" id="ruleToggles"></div>
@@ -401,6 +484,8 @@ table.tbl tr.sum td{background:#fbfdff;font-weight:700}
     </section>
 
     <button type="button" class="btn-run" id="btnRun">تحليل البيانات</button>
+    <div class="rep-bar"><input type="text" id="inWho" value="حمادة أحمد" aria-label="اسم صاحب التقرير">
+      <button type="button" class="btn" id="btnReport">تقرير A4</button></div>
   </aside>
 
   <!-- ══════════ RESULTS ══════════ -->
@@ -949,7 +1034,7 @@ var SPC = (function () {
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var state = { type: 'variable', attr: 'p', n: 5, rules: [1,2,3,4,5,6,7,8], rows: [], npN: null, notes: [], visible: 60, hasResults: false };
+var state = { type: 'variable', attr: 'p', n: 5, name: 'Bolt Diameter', rules: [1,2,3,4,5,6,7,8], rows: [], npN: null, notes: [], visible: 60, hasResults: false };
 
 /* ---------- helpers ---------- */
 function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
@@ -1334,7 +1419,7 @@ async function handleFile(file) {
 }
 
 /* ---------- sample ---------- */
-var SAMPLE = [[9.971,9.948,10.074,10.034,10.020],[10.015,10.072,9.988,9.922,9.993],[9.961,10.061,9.980,9.999,9.885],[10.006,10.040,9.953,9.969,9.966],[10.073,10.037,9.999,10.052,10.060],[9.994,10.059,10.041,10.014,9.986],[9.988,10.002,10.064,9.988,9.945],[9.929,9.999,9.962,9.999,9.990],[9.932,9.956,10.052,10.032,9.892],[9.947,9.940,9.953,9.929,10.054],[10.008,10.086,9.966,10.023,9.956],[9.963,10.027,10.046,9.993,9.998],[9.998,10.100,10.027,10.009,10.012],[10.005,9.947,9.975,10.038,9.996],[9.922,9.995,10.028,9.966,10.060],[10.002,10.109,9.958,10.010,10.015],[9.970,10.000,10.077,9.941,9.992],[10.059,10.003,10.001,10.059,10.034],[10.042,10.026,10.040,10.119,10.052],[10.050,10.079,9.953,9.964,10.089],[10.024,10.131,10.050,10.021,10.155],[10.115,10.072,10.062,10.062,10.094],[10.146,10.057,10.016,10.072,10.111],[10.053,9.978,9.953,10.011,10.100],[9.999,10.006,10.064,10.091,10.092]];
+var SAMPLE = [[9.954,9.987,9.933,9.973,9.927],[9.941,10.021,10.068,9.990,9.966],[10.055,9.961,9.979,9.970,10.000],[10.007,10.059,9.947,10.049,9.995],[10.012,9.946,10.018,10.022,10.028],[10.059,10.002,10.024,10.053,10.040],[9.978,9.940,10.025,10.118,10.001],[9.961,10.035,9.969,10.032,10.000],[9.966,10.042,9.952,9.993,9.996],[10.016,9.953,10.057,10.000,9.949],[9.995,9.915,10.032,10.014,10.010],[9.965,10.042,9.986,9.999,9.963],[10.030,10.006,10.042,10.043,9.958],[9.953,9.952,9.999,10.017,9.962],[10.092,10.071,10.122,9.995,10.116],[10.098,9.969,9.942,9.985,10.054],[9.984,9.955,10.055,10.029,9.987],[9.961,10.002,9.979,9.959,10.009],[10.002,10.035,9.949,10.092,9.998],[9.969,9.980,9.980,10.036,9.983],[10.035,10.109,9.986,9.960,9.938],[10.011,10.014,9.953,10.021,9.975],[9.942,10.080,9.982,10.054,9.952],[10.001,10.005,9.963,10.014,9.945],[9.951,9.980,9.990,9.972,10.005]];
 $('btnSample').addEventListener('click', function () {
   state.type = 'variable';
   [].forEach.call($('segType').children, function (x) { x.classList.toggle('is-on', x.dataset.type === 'variable'); });
@@ -1455,7 +1540,8 @@ function verdictHTML(cls, txt, sub) {
 }
 function statsHTML(items) {
   return '<div class="stats">' + items.map(function (it) {
-    return '<div class="stat"><span class="k">' + it.k + '</span><span class="v">' + it.v + '</span>' +
+    return '<div class="stat"' + (it.tip ? ' data-tip="' + esc(it.tip) + '"' : '') + '><span class="k">' + it.k +
+      '</span><span class="v">' + it.v + '</span>' +
       (it.u ? '<span class="u">' + it.u + '</span>' : '') + '</div>';
   }).join('') + '</div>';
 }
@@ -1486,117 +1572,10 @@ function violHTML(series, label) {
       return '<div class="viol-item"><span class="tag">قاعدة ' + x.id + '</span><div><b>' + r.name + '</b><span class="pts">' + pts + ' · <bdi dir="ltr">' + r.en + '</bdi></span></div></div>';
     }).join('') + '</div><div style="margin-block-start:8px">' + rulesStrip(series) + '</div></div>';
 }
-function chartCard(id, title, en, series, note) {
-  return '<div class="chart-card"><div class="chart-h"><h3>' + title + '</h3><span class="en">' + en + '</span>' +
-    '<div class="right">' +
-    '<span class="lim ucl">UCL ' + f(series.ucl, 4) + '</span>' +
-    '<span class="lim cl">CL ' + f(series.cl, 4) + '</span>' +
-    '<span class="lim lcl">LCL ' + f(series.lcl, 4) + '</span>' +
-    (series.sigmaArr ? '<span class="lim sig">حدود لكل نقطة</span>' : (series.sigma ? '<span class="lim sig">σ ' + f(series.sigma, 4) + '</span>' : '')) +
-    '</div></div><div class="chart-wrap"><canvas id="' + id + '"></canvas></div>' +
-    (note ? '<div class="chart-note">' + note + '</div>' : '') + violHTML(series, title) + '</div>';
-}
-
 /* ---------- charts ---------- */
 var charts = {};
 function fill(v, k) { var a = []; for (var i = 0; i < k; i++) a.push(v); return a; }
 function destroyChart(id) { if (charts[id]) { try { charts[id].destroy(); } catch (e) {} delete charts[id]; } }
-function pointFlags(series) {
-  var k = series.points.length, out = [], i;
-  var ucl = series.uclArr || fill(series.ucl, k), lcl = series.lclArr || fill(series.lcl, k);
-  var inViol = {};
-  (series.violations || []).forEach(function (v) { for (var i = v.from; i <= v.to; i++) inViol[i] = true; });
-  for (i = 0; i < k; i++) {
-    if (series.points[i] > ucl[i] || series.points[i] < lcl[i]) out.push('#dc2626');
-    else if (inViol[i]) out.push('#e39b2e');
-    else out.push('#0284c7');
-  }
-  return out;
-}
-function drawControl(id, series, labels) {
-  var el = document.getElementById(id); if (!el || !window.Chart) return;
-  destroyChart(id);
-  var k = series.points.length;
-  var ucl = series.uclArr || fill(series.ucl, k), lcl = series.lclArr || fill(series.lcl, k), cl = fill(series.cl, k);
-  var ds = [];
-  var zones = $('ckZones').checked && ((series.sigmaArr && series.sigmaArr.length) || series.sigma > 0);
-  if (zones) {
-    var z1u = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl + s; }) : fill(series.cl + series.sigma, k);
-    var z1l = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl - s; }) : fill(series.cl - series.sigma, k);
-    var z2u = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl + 2 * s; }) : fill(series.cl + 2 * series.sigma, k);
-    var z2l = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl - 2 * s; }) : fill(series.cl - 2 * series.sigma, k);
-    [['+1σ', z1u], ['−1σ', z1l], ['+2σ', z2u], ['−2σ', z2l]].forEach(function (p) {
-      ds.push({ label: p[0], data: p[1], borderColor: 'rgba(100,116,139,.28)', borderWidth: 1, borderDash: [2, 4], pointRadius: 0, fill: false, tension: 0 });
-    });
-  }
-  ds.push({ label: 'UCL', data: ucl, borderColor: '#dc2626', borderWidth: 1.4, borderDash: [6, 4], pointRadius: 0, fill: false, tension: 0 });
-  ds.push({ label: 'LCL', data: lcl, borderColor: '#dc2626', borderWidth: 1.4, borderDash: [6, 4], pointRadius: 0, fill: false, tension: 0 });
-  ds.push({ label: 'CL', data: cl, borderColor: '#94a3b8', borderWidth: 1.2, pointRadius: 0, fill: false, tension: 0 });
-  var flags = pointFlags(series);
-  ds.push({ label: 'القيمة', data: series.points, borderColor: 'rgba(2,132,199,.85)', borderWidth: 2,
-    pointBackgroundColor: flags, pointBorderColor: '#fff', pointBorderWidth: 1.2,
-    pointRadius: flags.map(function (c) { return c === '#0284c7' ? 3.2 : 4.6; }),
-    pointHoverRadius: 6, fill: false, tension: .22 });
-  charts[id] = new Chart(el.getContext('2d'), {
-    type: 'line',
-    data: { labels: labels, datasets: ds },
-    options: {
-      responsive: true, maintainAspectRatio: false, animation: { duration: 320 },
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: 'rgba(10,15,28,.94)', padding: 10, titleFont: { family: 'JBMono', size: 11 },
-          bodyFont: { family: 'JBMono', size: 11 }, displayColors: true, boxWidth: 8, boxHeight: 8,
-          callbacks: {
-            title: function (it) { return '#' + it[0].label; },
-            label: function (c) {
-              if (c.datasetIndex < 3 && !zones) return null;
-              if (zones && c.datasetIndex < 4) return null;
-              return c.dataset.label + ': ' + (c.parsed.y == null ? '—' : c.parsed.y.toFixed(4));
-            }
-          }
-        }
-      },
-      scales: {
-        x: { grid: { color: 'rgba(15,23,42,.04)' }, ticks: { color: '#94a3b8', font: { family: 'JBMono', size: 9.5 }, maxTicksLimit: 18, maxRotation: 0 } },
-        y: { position: 'right', grid: { color: 'rgba(15,23,42,.055)' }, ticks: { color: '#94a3b8', font: { family: 'JBMono', size: 9.5 }, padding: 6 }, border: { color: 'rgba(15,23,42,.1)' } }
-      }
-    }
-  });
-}
-function drawDist(id, vals, mu, sd, LSL, USL) {
-  var el = document.getElementById(id); if (!el || !window.Chart || !(sd > 0)) return;
-  destroyChart(id);
-  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-  if (LSL !== null) lo = Math.min(lo, LSL); if (USL !== null) hi = Math.max(hi, USL);
-  var pad = Math.max((hi - lo) * 0.12, sd * 0.6);
-  var x0 = lo - pad, x1 = hi + pad, N = 140, pts = [], i, x, y, ymax = 0;
-  for (i = 0; i <= N; i++) {
-    x = x0 + (x1 - x0) * i / N;
-    y = SPC.npdf((x - mu) / sd) / sd;
-    if (y > ymax) ymax = y;
-    pts.push({ x: x, y: y });
-  }
-  var ds = [{ label: 'التوزيع الطبيعي', data: pts, borderColor: '#0284c7', borderWidth: 2, pointRadius: 0, fill: { target: 'origin', above: 'rgba(2,132,199,.13)' }, tension: .1 }];
-  if (LSL !== null) ds.push({ label: 'LSL', data: [{ x: LSL, y: 0 }, { x: LSL, y: ymax * 1.05 }], borderColor: '#dc2626', borderWidth: 1.6, borderDash: [5, 4], pointRadius: 0 });
-  if (USL !== null) ds.push({ label: 'USL', data: [{ x: USL, y: 0 }, { x: USL, y: ymax * 1.05 }], borderColor: '#dc2626', borderWidth: 1.6, borderDash: [5, 4], pointRadius: 0 });
-  ds.push({ label: 'μ', data: [{ x: mu, y: 0 }, { x: mu, y: ymax * 1.05 }], borderColor: '#64748b', borderWidth: 1.3, borderDash: [3, 3], pointRadius: 0 });
-  charts[id] = new Chart(el.getContext('2d'), {
-    type: 'line',
-    data: { datasets: ds },
-    options: {
-      responsive: true, maintainAspectRatio: false, parsing: false, animation: { duration: 300 },
-      plugins: { legend: { display: false }, tooltip: { enabled: false } },
-      scales: {
-        x: { type: 'linear', min: x0, max: x1, grid: { color: 'rgba(15,23,42,.04)' },
-             ticks: { color: '#94a3b8', font: { family: 'JBMono', size: 9.5 }, maxTicksLimit: 8, callback: function (v) { return (+v).toFixed(2); } } },
-        y: { position: 'right', grid: { color: 'rgba(15,23,42,.04)' }, ticks: { display: false }, border: { display: false } }
-      }
-    }
-  });
-}
-
 /* ---------- capability block ---------- */
 function capClass(v) { if (v === null || !isFinite(v)) return ''; if (v >= 1.33) return 'ok'; if (v >= 1) return 'warn'; return 'bad'; }
 function capWord(v) { if (v === null || !isFinite(v)) return '—'; if (v >= 1.67) return 'ممتازة'; if (v >= 1.33) return 'قادرة'; if (v >= 1) return 'حدّية'; return 'غير قادرة'; }
@@ -1628,8 +1607,17 @@ function capHTML(cap, meta) {
     'قصير المدى <bdi class="num" dir="ltr">' + (cap.zBenchSt === null ? '—' : (cap.zBenchSt + shift).toFixed(2) + 'σ') + '</bdi>' +
     ' · طويل المدى <bdi class="num" dir="ltr">' + (cap.zBenchLt === null ? '—' : (cap.zBenchLt + shift).toFixed(2) + 'σ') + '</bdi>' +
     '<br>الفرق بين الرقمين هو مقدار الانزياح بين التغيّر داخل المجموعة والتغيّر الكلي — كلما كبر، كان خلط العمليات أو الانزياح الزمني أكبر.</div></div>';
-  h += '<div class="chart-card"><div class="chart-h"><h3>التوزيع مقابل حدود المواصفة</h3><span class="en">Distribution vs spec</span></div>' +
-       '<div class="chart-wrap sm"><canvas id="chartDist"></canvas></div></div>';
+  h += '<div class="mt-card"><div class="mt-plot" style="height:300px"><canvas id="chartCap"></canvas></div>' +
+    '<div class="mt-strip">' +
+      '<span>N ' + (meta && meta.pooled ? meta.pooled.length : '—') + '</span>' +
+      '<span>Mean ' + f(cap.mu, 4) + '</span>' +
+      '<span>StDev (Within) ' + f(cap.sigmaW, 5) + '</span>' +
+      '<span>StDev (Overall) ' + f(cap.sdOverall, 5) + '</span>' +
+      '<span>Cp ' + f(cap.Cp, 3) + '</span><span>Cpk ' + f(cap.Cpk, 3) + '</span>' +
+      '<span>Pp ' + f(cap.Pp, 3) + '</span><span>Ppk ' + f(cap.Ppk, 3) + '</span>' +
+      (cap.Cpm !== null ? '<span>Cpm ' + f(cap.Cpm, 3) + '</span>' : '') +
+      (cap.ppmLt ? '<span>PPM ' + f(cap.ppmLt.total, 1) + '</span>' : '') +
+    '</div></div>';
   h += '</div></div>';
   return h;
 }
@@ -1644,52 +1632,49 @@ function calcHTML(lines) {
 /* ---------- variable render ---------- */
 function renderVariable(ch, cap, ad, meta) {
   var isI = ch.kind === 'imr';
-  var name = isI ? 'I-MR' : (ch.kind === 'xbarS' ? 'X̄-S' : (ch.kind === 'xbarUneq' ? 'X̄ — أحجام متغيرة' : 'X̄-R'));
-  var vc = (ch.primary.violations || []).length + (ch.secondary && ch.secondary.violations ? ch.secondary.violations.length : 0);
-  var pk = cap ? (cap.Cpk !== null ? cap.Cpk : cap.Ppk) : null;
-  var vcls, vtxt, vsub;
-  if (cap && (pk === null || !isFinite(pk)) && (!(ch.sigmaW > 0) || !(ch.sdOverall > 0))) {
-    vcls = 'na'; vtxt = 'القدرة غير معرّفة'; vsub = 'تغيّر العملية = صفر: كل القراءات متساوية';
-  } else if (cap && pk !== null && isFinite(pk)) {
-    vsub = 'Cpk = ' + f(cap.Cpk, 3) + ' · Ppk = ' + f(cap.Ppk, 3);
-    if (pk >= 1.33 && vc === 0) { vcls = 'ok'; vtxt = 'قادرة وتحت السيطرة'; }
-    else if (pk >= 1.33) { vcls = 'warn'; vtxt = 'قادرة رقميًا — لكن فيها أسباب خاصة'; }
-    else if (pk >= 1) { vcls = 'warn'; vtxt = 'قدرة حدّية'; }
-    else { vcls = 'bad'; vtxt = 'غير قادرة'; }
-  } else {
-    vcls = vc ? 'warn' : 'ok';
-    vtxt = vc ? 'خارج السيطرة الإحصائية' : 'تحت السيطرة الإحصائية';
-    vsub = 'بدون حدود مواصفة — الحكم على الضبط فقط';
-  }
+  var prod = state.name || 'Measurement';
+  var chartEn = isI ? 'I-MR' : (ch.kind === 'xbarS' ? 'Xbar-S' : (ch.kind === 'xbarUneq' ? 'Xbar' : 'Xbar-R'));
+  var v = mtReadVerdict(ch, cap);
   var stats = [
-    { k: 'المجموعات k', v: ch.k },
-    { k: 'القيم N', v: ch.totalObs },
-    { k: 'المتوسط', v: f(ch.grand, 4) },
-    { k: 'σ داخل', v: f(ch.sigmaW, 5) },
-    { k: 'σ كلي', v: f(ch.sdOverall, 5) },
-    { k: isI ? 'MR̄' : (ch.kind === 'xbarS' ? 'S̄' : 'R̄'), v: f(ch.secondary ? ch.secondary.cl : NaN, 4) }
+    { k: 'المجموعات k', v: ch.k, tip: 'k = عدد المجموعات (العينات) الداخلة في التحليل. كل صف في الشبكة = مجموعة.' },
+    { k: 'القيم N', v: ch.totalObs, tip: 'N = مجموع أحجام المجموعات = ' + ch.k + ' × ' + (isI ? 1 : (ch.equal ? ch.n : 'متوسط ' + (ch.totalObs / ch.k).toFixed(2))) },
+    { k: 'المتوسط', v: f(ch.grand, 4), tip: 'X̄̄ = Σx̄ᵢ / k = مجموع متوسطات المجموعات ÷ عددها. وهو الخط المركزي في لوحة المتوسطات.' },
+    { k: 'σ داخل', v: f(ch.sigmaW, 5), tip: 'σ̂ = التغيّر داخل المجموعة: R̄/d2 أو S̄/c4 حسب نوع اللوحة — مش انحراف كل القيم.' },
+    { k: 'σ كلي', v: f(ch.sdOverall, 5), tip: 's = الانحراف المعياري لكل القيم (مقامه N−1). بيدخل في Pp و Ppk بس.' },
+    { k: isI ? 'MR̄' : (ch.kind === 'xbarS' ? 'S̄' : 'R̄'), v: f(ch.secondary ? ch.secondary.cl : NaN, 4),
+      tip: 'متوسط المدى (أو الانحراف) بين المجموعات — منه بيتحسب σ̂.' }
   ];
   if (meta.LSL !== null || meta.USL !== null) {
-    stats.push({ k: 'نطاق المواصفة', v: (meta.LSL !== null && meta.USL !== null) ? f(meta.USL - meta.LSL, 4) : '—' });
+    stats.push({ k: 'نطاق المواصفة', v: (meta.LSL !== null && meta.USL !== null) ? f(meta.USL - meta.LSL, 4) : '—',
+      tip: 'USL − LSL = ' + (meta.LSL !== null ? f(meta.LSL, 4) : '—') + ' إلى ' + (meta.USL !== null ? f(meta.USL, 4) : '—') });
   }
   var alerts = meta.alerts.slice();
   (meta.chWarn || []).forEach(function (w) { alerts.push({ t: 'info', h: 'ملاحظة على اللوحة:', m: w }); });
   if (meta.dropped) alerts.push({ t: 'warn', h: 'نافذة زمنية:', m: 'اتحلل آخر ' + ch.k + ' مجموعة فقط، واتجاهل ' + meta.dropped + ' مجموعة أقدم (خيار «آخر N مجموعة»).' });
-  if (ad && ad.ok && !ad.normal) alerts.push({ t: 'warn', h: 'البيانات مش طبيعية (A² = ' + f(ad.A2s, 3) + '، p = ' + f(ad.p, 4) + '):', m: 'قيم Cp/Cpk/PPM مبنية على افتراض التوزيع الطبيعي — خُدها كمؤشر مش كحكم. الحل الصحيح: تحويل البيانات (Box-Cox) أو حساب القدرة من التوزيع المناسب.' });
   if (ad && !ad.ok) alerts.push({ t: 'info', h: 'اختبار الطبيعية:', m: ad.reason });
 
-  var h = '<div class="rhead"><div class="t"><span class="eyebrow">نتيجة التحليل</span><h2>' + name + ' · ' + ch.k + ' مجموعة' +
-    (isI ? '' : ' × ' + (ch.equal ? ch.n : ch.nMin + '–' + ch.nMax)) + '</h2>' +
-    '<span class="sub">' + (meta.LSL !== null ? 'LSL ' + f(meta.LSL, 4) : 'بدون LSL') + ' · ' + (meta.USL !== null ? 'USL ' + f(meta.USL, 4) : 'بدون USL') + '</span></div>' +
-    verdictHTML(vcls, vtxt, vsub) + '</div>';
+  var sub = (isI ? ch.k + ' قراءة' : ch.k + ' مجموعة × ' + (ch.equal ? ch.n : ch.nMin + '–' + ch.nMax)) +
+    ' · ' + (meta.LSL !== null ? 'LSL ' + f(meta.LSL, 4) : 'بدون LSL') + ' · ' + (meta.USL !== null ? 'USL ' + f(meta.USL, 4) : 'بدون USL');
+
+  var h = '<div class="rhead"><div class="t"><span class="eyebrow">نتيجة التحليل</span><h2>' + chartEn + ' · ' + prod + '</h2>' +
+    '<span class="sub">' + sub + '</span></div>' + verdictHTML(v.cls, v.t, v.s) + '</div>';
   h += statsHTML(stats);
+  var readHtml = readingHTML(ch, cap, ad, meta);
+  h += readHtml;
   if (alerts.length) h += '<div style="display:flex;flex-direction:column;gap:9px">' + alertsHTML(alerts) + '</div>';
-  h += chartCard('chartMain', isI ? 'لوحة القراءات الفردية' : 'لوحة متوسطات المجموعات',
-    isI ? 'Individuals (I)' : 'X̄ chart', ch.primary,
-    isI ? 'الخط المركزي = متوسط القراءات، والحدود = المتوسط ± 3×(MR̄/d2).' : 'الحدود من R̄ أو S̄ حسب نوع اللوحة؛ σ للقواعد = الانحراف المعياري للمتوسط.');
-  if (ch.secondary) h += chartCard('chartSec', isI ? 'لوحة المدى المتحرك' : (ch.kind === 'xbarS' ? 'لوحة الانحراف المعياري' : 'لوحة المدى'),
-    isI ? 'Moving range (MR)' : (ch.kind === 'xbarS' ? 'S chart' : 'R chart'), ch.secondary,
-    isI ? 'MR = |xᵢ − xᵢ₋₁|؛ LCL = 0 عند n=2.' : 'σ للقواعد = d3 × σ̂ (مش تقدير تقريبي).');
+
+  h += mtCard({
+    title: chartEn + ' Chart of ' + prod,
+    id: 'chartMain',
+    second: ch.secondary ? { id: 'chartSec' } : null,
+    testsMain: mtTests(ch.primary, isI ? 'Individuals Chart' : 'Xbar Chart'),
+    testsSecond: ch.secondary ? mtTests(ch.secondary, isI ? 'Moving Range Chart' : (ch.kind === 'xbarS' ? 'S Chart' : 'R Chart')) : '',
+    stripMain: mtStrip(ch.primary, { n: isI ? 1 : (ch.equal ? ch.n : ch.nMin + '–' + ch.nMax), k: ch.k }),
+    stripSecond: ch.secondary ? mtStrip(ch.secondary, { k: ch.secondary.points.length }) : '',
+    note: isI ? 'الخط المركزي = متوسط القراءات، والحدود = المتوسط ± 3×(MR̄/d2).' :
+      'الحدود من R̄ أو S̄ حسب نوع اللوحة؛ σ المستخدم في القواعد = الانحراف المعياري للمتوسط.'
+  });
+
   if (cap) h += capHTML(cap, meta);
   if (ad && ad.ok) {
     h += '<div class="card"><div class="card-h"><span class="dot" style="background:#7c3aed"></span>اختبار الطبيعية — Anderson-Darling' +
@@ -1697,6 +1682,7 @@ function renderVariable(ch, cap, ad, meta) {
       '<div class="alert ' + (ad.normal ? 'ok' : 'warn') + '"><span class="ic">' + (ad.normal ? '✓' : '⚠️') + '</span><div><b>' +
       (ad.normal ? 'التوزيع الطبيعي مقبول' : 'رفض فرض التوزيع الطبيعي') + '</b> — A² = ' + f(ad.A2, 4) +
       ' · A²* (مصحّح) = ' + f(ad.A2s, 4) + ' · p ≈ ' + f(ad.p, 4) + ' (عند α = 0.05).</div></div>' +
+      '<div class="mt-card mt-plot-only"><div class="mt-plot" style="height:320px"><canvas id="chartProb"></canvas></div></div>' +
       '<div class="note">قيمة p تقريبية بصيغة D\'Agostino &amp; Stephens (1986) — دقتها جيدة عند n ≥ 30، وتقل عند العينات الصغيرة. الاختبار بيستخدم المتوسط والانحراف المقدّرين من نفس البيانات.</div>' +
       '</div></div>';
   }
@@ -1704,16 +1690,35 @@ function renderVariable(ch, cap, ad, meta) {
   $('results').innerHTML = h;
   $('results').style.opacity = '';
   state.hasResults = true;
+
   var labels = []; for (var i = 0; i < ch.primary.points.length; i++) labels.push(String(i + 1));
-  drawControl('chartMain', ch.primary, labels);
+  drawControl('chartMain', ch.primary, labels, {
+    xTitle: isI ? 'Observation' : 'Sample Number', zones: $('ckZones').checked,
+    tipName: isI ? 'Observation' : 'Sample', seriesName: isI ? 'Individual value' : 'Sample mean'
+  });
   if (ch.secondary) {
     var l2 = []; for (var j = 0; j < ch.secondary.points.length; j++) l2.push(String(j + 1 + (isI ? 1 : 0)));
-    drawControl('chartSec', ch.secondary, l2);
+    drawControl('chartSec', ch.secondary, l2, {
+      xTitle: isI ? 'Observation' : 'Sample Number', zones: $('ckZones').checked,
+      tipName: isI ? 'Observation' : 'Sample', seriesName: isI ? 'Moving range' : (ch.kind === 'xbarS' ? 'Sample StDev' : 'Sample range')
+    });
   }
-  if (cap && document.getElementById('chartDist') && meta.pooled) {
-    drawDist('chartDist', meta.pooled, cap.mu, cap.sdOverall, meta.LSL, meta.USL);
+  if (cap && document.getElementById('chartCap') && meta.pooled) {
+    drawHist('chartCap', meta.pooled, cap.mu, cap.sdOverall, meta.LSL, meta.USL,
+      (num($('inTarget').value) || null), prod);
   }
+  if (ad && ad.ok && document.getElementById('chartProb') && meta.pooled) {
+    drawProb('chartProb', meta.pooled, prod, ad);
+  }
+
+  LAST = { name: prod, title: chartEn + ' Chart of ' + prod, sub: sub, verdict: v,
+           caps: [(isI ? 'Individuals' : 'Xbar') + ' Chart of ' + prod,
+                  (isI ? 'Moving Range' : (ch.kind === 'xbarS' ? 'S' : 'R')) + ' Chart of ' + prod],
+           stats: stats.filter(function (s) { return true; }), reading: readHtml };
+  animNums($('results'));
+  saveSoon();
 }
+
 function calcLinesVariable(ch, cap, meta) {
   var L = [];
   var n = ch.n || ch.nMin;
@@ -1795,8 +1800,13 @@ function renderAttribute(ch, sum, meta) {
   }
   if (alerts.length) h += '<div style="display:flex;flex-direction:column;gap:9px">' + alertsHTML(alerts) + '</div>';
 
-  h += chartCard('chartAttr', names[meta.attr].split(' — ')[0], ens[meta.attr], ch.primary,
-    ch.equalN ? 'حدود ثابتة لأن حجم العينة ثابت.' : 'حدود ضبط لكل نقطة حسب حجم عينتها (variable limits).');
+  h += mtCard({
+    title: (meta.attr === 'p' ? 'P' : meta.attr === 'np' ? 'NP' : meta.attr === 'c' ? 'C' : 'U') + ' Chart of ' + (state.name || 'Defects'),
+    id: 'chartAttr',
+    testsMain: mtTests(ch.primary, 'Chart'),
+    stripMain: mtStrip(ch.primary, { k: ch.k }),
+    note: ch.equalN ? 'حدود ثابتة لأن حجم العينة ثابت.' : 'حدود ضبط لكل نقطة حسب حجم عينتها (variable limits).'
+  });
 
   var L = [];
   if (ch.kind === 'p') {
@@ -1823,10 +1833,712 @@ function renderAttribute(ch, sum, meta) {
   $('results').style.opacity = '';
   state.hasResults = true;
   var labels = []; for (var i = 0; i < ch.primary.points.length; i++) labels.push(String(i + 1));
-  drawControl('chartAttr', ch.primary, labels);
+  drawControl('chartAttr', ch.primary, labels, { xTitle: 'Sample Number', zones: false, tipName: 'Sample' });
+  LAST = { name: state.name || '', title: 'Attribute chart', sub: names[meta.attr], verdict: { cls: vc ? 'bad' : 'ok', t: vc ? 'خارج السيطرة' : 'تحت السيطرة', s: vc ? vc + ' إشارة' : 'لا إشارات' }, stats: [], reading: '' };
+  animNums($('results'));
+  saveSoon();
 }
 
+/* ══════════════════════════════════════════════════════════════
+   MINITAB-STYLE CHART LAYER
+   Visual only — every number comes from the untouched SPC engine.
+   ══════════════════════════════════════════════════════════════ */
+var MT = { blue:'#1c6fb8', red:'#c00000', green:'#1a7a1a', grid:'#ececec',
+           frame:'#8a8a8a', ink:'#222222', mute:'#5f5f5f', grey:'#d9d9d9' };
+var MTF = 'Arial, Helvetica, "Segoe UI", sans-serif';
+
+/* Minitab's English test wording (Tests 1-8), used verbatim in the test block */
+var MT_TEST = {
+  1: 'One point more than 3.00 standard deviations from center line.',
+  2: '9 points in a row on same side of center line.',
+  3: '6 points in a row, all increasing or all decreasing.',
+  4: '14 points in a row, alternating up and down.',
+  5: '2 out of 3 points more than 2 standard deviations from center line (on one side).',
+  6: '4 out of 5 points more than 1 standard deviation from center line (on one side).',
+  7: '15 points in a row within 1 standard deviation from center line (either side).',
+  8: '8 points in a row more than 1 standard deviation from center line (either side).'
+};
+
+function mtNum(v) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(4) : '—'; }
+
+/* ---------- Chart.js plugin: frame, title, axis title, right-end limit values ---------- */
+var mtPlugin = {
+  id: 'mt',
+  afterDraw: function (chart) {
+    var o = (chart.options.plugins && chart.options.plugins.mt) || {};
+    var ctx = chart.ctx, ca = chart.chartArea;
+    if (!ca) return;
+    ctx.save();
+    ctx.strokeStyle = MT.frame; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ca.left, ca.top); ctx.lineTo(ca.right, ca.top);
+    ctx.moveTo(ca.right, ca.top); ctx.lineTo(ca.right, ca.bottom);
+    ctx.stroke();
+    if (o.title) {
+      ctx.fillStyle = MT.ink; ctx.font = '600 12.5px ' + MTF;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(o.title, (ca.left + ca.right) / 2, ca.top - 10);
+    }
+    if (o.xTitle) {
+      ctx.fillStyle = '#333'; ctx.font = '10.5px ' + MTF;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.xTitle, (ca.left + ca.right) / 2, chart.height - 7);
+    }
+    if (o.limits && o.limits.length) {
+      var ys = [];
+      o.limits.forEach(function (l) {
+        if (typeof l.v !== 'number' || !isFinite(l.v)) return;
+        ys.push({ y: chart.scales.y.getPixelForValue(l.v), t: mtNum(l.v), c: l.c });
+      });
+      ys.sort(function (a, b) { return a.y - b.y; });
+      for (var i = 1; i < ys.length; i++) if (ys[i].y - ys[i - 1].y < 11.5) ys[i].y = ys[i - 1].y + 11.5;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '10px ' + MTF;
+      ys.forEach(function (l) { ctx.fillStyle = l.c; ctx.fillText(l.t, ca.right + 5, l.y); });
+    }
+    ctx.restore();
+  }
+};
+
+/* ---------- control chart ---------- */
+function drawControl(id, series, labels, opt) {
+  opt = opt || {};
+  var el = document.getElementById(id); if (!el || !window.Chart) return;
+  destroyChart(id);
+  var k = series.points.length, i;
+  var ucl = series.uclArr || fill(series.ucl, k);
+  var lcl = series.lclArr || fill(series.lcl, k);
+  var cl = fill(series.cl, k);
+  var sig = series.sigmaArr || fill(series.sigma, k);
+  var inViol = {}, flag = [], circ = [], hit = [];
+  (series.violations || []).forEach(function (v) { for (var j = v.from; j <= v.to; j++) inViol[j] = true; });
+  for (i = 0; i < k; i++) {
+    var beyond = (series.points[i] > ucl[i] || series.points[i] < lcl[i]);
+    flag.push(beyond ? MT.red : MT.blue);
+    circ.push(inViol[i] ? series.points[i] : null);
+    hit.push((series.points[i] > ucl[i] || series.points[i] < lcl[i]) ? 2 : (inViol[i] ? 1 : 0));
+  }
+  var ds = [];
+  if (opt.zones && series.sigma > 0) {
+    var mk = function (m) {
+      var arr = [];
+      for (var j = 0; j < k; j++) arr.push(series.cl + m * (series.sigmaArr ? series.sigmaArr[j] : series.sigma));
+      return arr;
+    };
+    [1, -1, 2, -2].forEach(function (m) {
+      ds.push({ label: '_z' + m, data: mk(m), borderColor: 'rgba(120,120,120,.35)', borderWidth: 1,
+                borderDash: [2, 4], pointRadius: 0, fill: false, tension: 0, order: 5 });
+    });
+  }
+  ds.push({ label: 'LCL', data: lcl, borderColor: MT.red, borderWidth: 1.1, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0, order: 4 });
+  ds.push({ label: 'UCL', data: ucl, borderColor: MT.red, borderWidth: 1.1, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0, order: 4 });
+  ds.push({ label: 'CL', data: cl, borderColor: MT.green, borderWidth: 1.3, pointRadius: 0, fill: false, tension: 0, order: 4 });
+  ds.push({ label: opt.seriesName || 'value', data: series.points, borderColor: MT.blue, borderWidth: 1,
+            pointBackgroundColor: flag, pointBorderColor: flag, pointBorderWidth: 0,
+            pointRadius: flag.map(function (c) { return c === MT.red ? 3.4 : 2.6; }),
+            pointHoverRadius: 5, fill: false, tension: 0, order: 2, _hit: hit });
+  ds.push({ label: '_circle', data: circ, borderColor: MT.red, borderWidth: 1.2,
+            pointBackgroundColor: 'rgba(0,0,0,0)', pointBorderColor: MT.red, pointBorderWidth: 1.2,
+            pointRadius: circ.map(function (v) { return v === null ? 0 : 6.5; }), pointHoverRadius: 0,
+            showLine: false, fill: false, order: 1 });
+
+  var lim = [{ v: series.ucl, c: MT.red }, { v: series.cl, c: MT.green }, { v: series.lcl, c: MT.red }];
+  if (series.uclArr) lim[0].v = series.uclArr[k - 1];
+  if (series.lclArr) lim[2].v = series.lclArr[k - 1];
+
+  charts[id] = new Chart(el.getContext('2d'), {
+    type: 'line',
+    data: { labels: labels, datasets: ds },
+    plugins: [mtPlugin],
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: { duration: 420 },
+      layout: { padding: { top: 26, right: 62, bottom: 24, left: 2 } },
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        mt: { title: opt.title, xTitle: opt.xTitle || 'Sample Number', limits: lim },
+        tooltip: {
+          backgroundColor: 'rgba(255,255,255,.98)', titleColor: '#111', bodyColor: '#333',
+          borderColor: '#c9c9c9', borderWidth: 1, padding: 9, displayColors: false,
+          titleFont: { family: MTF, size: 11.5, weight: 'bold' }, bodyFont: { family: MTF, size: 11 },
+          callbacks: {
+            title: function (it) { return (opt.tipName || 'Sample') + ' ' + it[0].label; },
+            label: function (c) {
+              var dsIdx = c.datasetIndex, base = ds.length - 2;
+              if (dsIdx !== base) return null;
+              var j = c.dataIndex, v = series.points[j];
+              var s = sig[j] || 0;
+              var z = s > 0 ? (v - series.cl) / s : 0;
+              var out = [mtNum(v) + (opt.unit ? ' ' + opt.unit : '')];
+              if (s > 0) out.push('z = ' + (z >= 0 ? '+' : '') + z.toFixed(2));
+              out.push('UCL ' + mtNum(ucl[j]) + ' · CL ' + mtNum(series.cl) + ' · LCL ' + mtNum(lcl[j]));
+              if (hit[j] === 2) out.push('● beyond control limit');
+              else if (hit[j] === 1) out.push('● test failed');
+              return out;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, border: { color: MT.frame },
+             ticks: { color: '#333', font: { family: MTF, size: 10 }, maxTicksLimit: 14, maxRotation: 0, autoSkip: true } },
+        y: { position: 'left', grid: { color: MT.grid, drawTicks: false }, border: { color: MT.frame },
+             ticks: { color: '#333', font: { family: MTF, size: 10 }, padding: 5,
+                      callback: function (v) {
+                        var d = decFor(this.max - this.min);
+                        return (+v).toFixed(d);
+                      } } }
+      }
+    }
+  });
+}
+
+/* ---------- Minitab test block ---------- */
+function mtTests(series, panelLabel) {
+  var v = series.violations || [];
+  var head = panelLabel ? '<div class="mt-panel">' + panelLabel + '</div>' : '';
+  if (series.noSigma) return '<div class="mt-tests">' + head + '<div class="mt-no">Sigma is zero — tests are undefined.</div></div>';
+  if (!v.length) return '<div class="mt-tests">' + head + '<div class="mt-no">No tests failed.</div></div>';
+  var by = {};
+  v.forEach(function (x) { (by[x.id] = by[x.id] || []).push(x); });
+  var h = '<div class="mt-tests">' + head;
+  SPC.RULES.forEach(function (r) {
+    if (!by[r.id]) return;
+    var pts = [];
+    by[r.id].forEach(function (x) { for (var i = x.from; i <= x.to; i++) if (pts.indexOf(i + 1) < 0) pts.push(i + 1); });
+    pts.sort(function (a, b) { return a - b; });
+    h += '<div class="mt-t">TEST ' + r.id + '. ' + MT_TEST[r.id] + '</div>' +
+         '<div class="mt-f">Test Failed at points: ' + pts.join(' ') + '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- Minitab stats strip under the axis ---------- */
+function mtStrip(series, opt) {
+  opt = opt || {};
+  var bits = [];
+  if (series.uclArr) {
+    bits.push('UCL/LCL vary by sample');
+  } else {
+    bits.push('UCL ' + mtNum(series.ucl));
+    bits.push('CL ' + mtNum(series.cl));
+    bits.push('LCL ' + mtNum(series.lcl));
+  }
+  if (series.sigma > 0 && !series.sigmaArr) bits.push('σ ' + mtNum(series.sigma));
+  if (opt.n != null) bits.push('n ' + opt.n);
+  if (opt.k != null) bits.push('k ' + opt.k);
+  return '<div class="mt-strip">' + bits.map(function (b) { return '<span>' + b + '</span>'; }).join('') + '</div>';
+}
+
+/* ---------- the chart card (title + panels + tests + strip) ---------- */
+function mtCard(opt) {
+  var h = '<div class="mt-card">';
+  h += '<div class="mt-title">' + opt.title + '</div>';
+  if (opt.sub) h += '<div class="mt-sub">' + opt.sub + '</div>';
+  h += '<div class="mt-plot"><canvas id="' + opt.id + '"></canvas></div>';
+  if (opt.second) h += '<div class="mt-plot mt-plot2"><canvas id="' + opt.second.id + '"></canvas></div>';
+  if (opt.testsMain) h += opt.testsMain;
+  if (opt.testsSecond) h += opt.testsSecond;
+  if (opt.stripMain) h += opt.stripMain;
+  if (opt.stripSecond) h += opt.stripSecond;
+  if (opt.note) h += '<div class="mt-note">' + opt.note + '</div>';
+  return h + '</div>';
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CUSTOM CANVAS PANELS: capability histogram + normal probability plot
+   (hand-drawn so the probability axis and Minitab framing are exact)
+   ══════════════════════════════════════════════════════════════ */
+var mtRedraw = {};
+window.addEventListener('resize', function () {
+  clearTimeout(window.__mtT);
+  window.__mtT = setTimeout(function () {
+    Object.keys(mtRedraw).forEach(function (id) { if (document.getElementById(id)) mtRedraw[id](); });
+  }, 180);
+});
+
+function cvSize(cv) {
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var host = cv.parentNode;
+  var w = Math.max(260, host.clientWidth || 300);
+  var h = Math.max(200, host.clientHeight || 280);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx: ctx, w: w, h: h };
+}
+function mtFrame(ctx, L, T, R, B, w, h) {
+  ctx.strokeStyle = MT.frame; ctx.lineWidth = 1;
+  ctx.strokeRect(L + .5, T + .5, (R - L), (B - T));
+}
+function mtLabel(ctx, txt, x, y, align, col, size, bold) {
+  ctx.fillStyle = col || '#333';
+  ctx.font = (bold ? '600 ' : '') + (size || 10) + 'px ' + MTF;
+  ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y);
+}
+function niceWidth(raw) {
+  var p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var m = raw / p;
+  var n = m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10;
+  return n * p;
+}
+function decFor(span) {
+  if (span < 0.05) return 4; if (span < 0.5) return 3; if (span < 5) return 2; if (span < 50) return 1; return 0;
+}
+
+/* ---------- capability histogram ---------- */
+function drawHist(id, vals, mu, sd, LSL, USL, T, name) {
+  var cv = document.getElementById(id); if (!cv || !(sd > 0) || !vals.length) return;
+  var render = function () {
+    var s = cvSize(cv), ctx = s.ctx, w = s.w, h = s.h;
+    var L = 60, R = w - 16, TOP = 58, B = h - 40;
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (LSL !== null) lo = Math.min(lo, LSL);
+    if (USL !== null) hi = Math.max(hi, USL);
+    if (T !== null) { lo = Math.min(lo, T); hi = Math.max(hi, T); }
+    var pad = (hi - lo) * 0.04 || 0.01;
+    var bw = niceWidth((hi - lo + 2 * pad) / Math.max(6, Math.min(14, Math.round(Math.sqrt(vals.length)))));
+    var start = Math.floor((lo - pad) / bw) * bw;
+    var nb = Math.max(1, Math.ceil((hi + pad - start) / bw));
+    if (nb > 40) nb = 40;
+    var counts = [], i;
+    for (i = 0; i < nb; i++) counts.push(0);
+    vals.forEach(function (v) {
+      var b = Math.floor((v - start) / bw); if (b < 0) b = 0; if (b >= nb) b = nb - 1; counts[b]++;
+    });
+    var maxC = Math.max.apply(null, counts);
+    var peak = SPC.npdf(0) / sd * vals.length * bw;
+    var ymax = Math.max(maxC, peak) * 1.14;
+    var x0 = start, x1 = start + nb * bw;
+    var X = function (v) { return L + (v - x0) / (x1 - x0) * (R - L); };
+    var Y = function (c) { return B - c / ymax * (B - TOP); };
+
+    /* title */
+    mtLabel(ctx, 'Process Capability Report for ' + name, (L + R) / 2, 12, 'center', MT.ink, 12.5, true);
+    mtLabel(ctx, 'Calculations Based on Normal Distribution Model', (L + R) / 2, 27, 'center', MT.mute, 10);
+    /* grid + y ticks */
+    var yt = 4, step = Math.ceil(ymax / 4 / yt) * yt;
+    for (var v = 0; v <= ymax; v += step) {
+      var yy = Y(v);
+      ctx.strokeStyle = MT.grid; ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(R, yy); ctx.stroke();
+      mtLabel(ctx, String(v), L - 6, yy, 'right', '#333', 10);
+    }
+    mtFrame(ctx, L, TOP, R, B, w, h);
+    /* bars */
+    for (i = 0; i < nb; i++) {
+      if (!counts[i]) continue;
+      var bx = X(start + i * bw), bx2 = X(start + (i + 1) * bw);
+      var by = Y(counts[i]);
+      ctx.fillStyle = '#dcdcdc';
+      ctx.fillRect(bx + .6, by, Math.max(1, bx2 - bx - 1.2), B - by);
+      ctx.strokeStyle = '#9a9a9a'; ctx.lineWidth = .7;
+      ctx.strokeRect(bx + .6, by, Math.max(1, bx2 - bx - 1.2), B - by);
+    }
+    /* normal curve */
+    ctx.beginPath(); ctx.strokeStyle = MT.blue; ctx.lineWidth = 1.7;
+    for (i = 0; i <= 200; i++) {
+      var xv = x0 + (x1 - x0) * i / 200;
+      var yv = SPC.npdf((xv - mu) / sd) / sd * vals.length * bw;
+      var px = X(xv), py = Y(yv);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    /* spec + target lines with values at the top */
+    var lines = [];
+    if (LSL !== null) lines.push({ v: LSL, t: 'LSL ' + f(LSL, decFor(x1 - x0)), c: MT.red, dash: [5, 3] });
+    if (USL !== null) lines.push({ v: USL, t: 'USL ' + f(USL, decFor(x1 - x0)), c: MT.red, dash: [5, 3] });
+    if (T !== null) lines.push({ v: T, t: 'Target ' + f(T, decFor(x1 - x0)), c: MT.green, dash: [6, 3, 2, 3] });
+    lines.forEach(function (ln) {
+      var px = X(ln.v);
+      if (px < L || px > R) return;
+      ctx.beginPath(); ctx.strokeStyle = ln.c; ctx.lineWidth = 1.2;
+      ctx.setLineDash(ln.dash); ctx.moveTo(px, TOP); ctx.lineTo(px, B); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = ln.c; ctx.font = '600 10px ' + MTF; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(ln.t, Math.min(R - 26, Math.max(L + 26, px)), TOP - 3);
+    });
+    /* x ticks */
+    var nd = decFor(x1 - x0);
+    for (i = 0; i <= nb; i++) {
+      var vx = start + i * bw, px2 = X(vx);
+      if (px2 > R + 1) break;
+      ctx.strokeStyle = MT.frame; ctx.beginPath(); ctx.moveTo(px2, B); ctx.lineTo(px2, B + 4); ctx.stroke();
+      if (nb <= 14 || i % 2 === 0) mtLabel(ctx, f(vx, nd), px2, B + 13, 'center', '#333', 10);
+    }
+    mtLabel(ctx, 'Measurement', (L + R) / 2, h - 8, 'center', '#333', 10.5);
+    ctx.save();
+    ctx.translate(16, (TOP + B) / 2);
+    ctx.rotate(-Math.PI / 2);
+    mtLabel(ctx, 'Frequency', 0, 0, 'center', '#333', 10.5);
+    ctx.restore();
+  };
+  mtRedraw[id] = render;
+  render();
+}
+
+/* ---------- normal probability plot ---------- */
+function drawProb(id, vals, name, ad) {
+  var cv = document.getElementById(id); if (!cv || vals.length < 8) return;
+  var render = function () {
+    var s = cvSize(cv), ctx = s.ctx, w = s.w, h = s.h;
+    var L = 62, R = w - 18, TOP = 36, B = h - 46;
+    var xs = vals.slice().sort(function (a, b) { return a - b; });
+    var n = xs.length, i;
+    var zs = [], ps = [];
+    for (i = 0; i < n; i++) {
+      var p = (i + 1 - 0.375) / (n + 0.25);
+      ps.push(p); zs.push(SPC.ninv(p));
+    }
+    /* least-squares fit of x on z (Minitab's fitted line) */
+    var mz = 0, mx = 0;
+    for (i = 0; i < n; i++) { mz += zs[i]; mx += xs[i]; }
+    mz /= n; mx /= n;
+    var sxy = 0, szz = 0;
+    for (i = 0; i < n; i++) { sxy += (zs[i] - mz) * (xs[i] - mx); szz += (zs[i] - mz) * (zs[i] - mz); }
+    var slope = szz > 0 ? sxy / szz : 0, inter = mx - slope * mz;
+    var ticks = [0.1, 1, 5, 10, 20, 30, 50, 70, 80, 90, 95, 99, 99.9];
+    var zlo = SPC.ninv(0.001), zhi = SPC.ninv(0.999);
+    var xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+    var xa = inter + slope * zlo, xb = inter + slope * zhi;
+    var lo = Math.min(xmin, xa), hi = Math.max(xmax, xb);
+    var pad = (hi - lo) * 0.05 || 0.01;
+    lo -= pad; hi += pad;
+    var X = function (v) { return L + (v - lo) / (hi - lo) * (R - L); };
+    var Y = function (z) { return B - (z - zlo) / (zhi - zlo) * (B - TOP); };
+
+    mtLabel(ctx, 'Normal Probability Plot of ' + name, (L + R) / 2, 12, 'center', MT.ink, 12.5, true);
+    mtLabel(ctx, 'Normal - 95% CI', (L + R) / 2, 26, 'center', MT.mute, 10);
+    ticks.forEach(function (t) {
+      var z = SPC.ninv(t / 100), yy = Y(z);
+      ctx.strokeStyle = MT.grid; ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(R, yy); ctx.stroke();
+      mtLabel(ctx, String(t), L - 6, yy, 'right', '#333', 9.5);
+    });
+    mtFrame(ctx, L, TOP, R, B, w, h);
+    /* fitted line */
+    ctx.beginPath(); ctx.strokeStyle = MT.blue; ctx.lineWidth = 1.3;
+    ctx.moveTo(X(inter + slope * zlo), Y(zlo)); ctx.lineTo(X(inter + slope * zhi), Y(zhi));
+    ctx.stroke();
+    /* points */
+    ctx.fillStyle = MT.blue;
+    for (i = 0; i < n; i++) {
+      var px = X(xs[i]), py = Y(zs[i]);
+      ctx.beginPath(); ctx.arc(px, py, 2.5, 0, 6.2832); ctx.fill();
+    }
+    /* x ticks */
+    var span = hi - lo, nd = decFor(span), k = 6;
+    for (i = 0; i <= k; i++) {
+      var vx = lo + span * i / k, px2 = X(vx);
+      ctx.strokeStyle = MT.frame; ctx.beginPath(); ctx.moveTo(px2, B); ctx.lineTo(px2, B + 4); ctx.stroke();
+      mtLabel(ctx, f(vx, nd), px2, B + 13, 'center', '#333', 9.5);
+    }
+    mtLabel(ctx, 'Measurement', (L + R) / 2, h - 20, 'center', '#333', 10.5);
+    ctx.save();
+    ctx.translate(16, (TOP + B) / 2);
+    ctx.rotate(-Math.PI / 2);
+    mtLabel(ctx, 'Percent', 0, 0, 'center', '#333', 10.5);
+    ctx.restore();
+    /* footer stats */
+    if (ad && ad.ok) {
+      var foot = 'Mean ' + f(mx, 4) + '   StDev ' + f(SPC.sd(xs, 1), 4) + '   N ' + n +
+                 '   AD ' + f(ad.A2, 4) + '   P-Value ' + f(ad.p, 3);
+      mtLabel(ctx, foot, (L + R) / 2, h - 7, 'center', '#333', 10);
+    }
+  };
+  mtRedraw[id] = render;
+  render();
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   EXPERIENCE LAYER: reading of the result, A4 report,
+   state persistence, animated numbers, per-number tooltips
+   ══════════════════════════════════════════════════════════════ */
+var MT_CAUSE = {
+  1: 'قيمة شاذة واحدة. عادةً خطأ قياس، مادة غير مطابقة، أو ضبط آلة اتغيّر فجأة.',
+  2: 'انزياح في المتوسط (shift). إعداد جديد، دفعة مواد مختلفة، أو وردية تانية.',
+  3: 'اتجاه (trend). تآكل أداة، تسخين تدريجي، أو انجراف في المعايرة.',
+  4: 'تبادل منظم. خلط بين مصدرين (آلتين أو ورديتين) أو خطأ في ترتيب التجميع.',
+  5: 'قفزة صغيرة في المتوسط: تغيّر جزئي في الإعداد أو في دفعة المواد.',
+  6: 'انزياح مبكر: بداية تغيّر لسه ما وصلش لحد الضبط.',
+  7: 'تشتت أقل من المتوقع (stratification): حدود محسوبة من بيانات مختلطة، أو تحسين حقيقي في العملية.',
+  8: 'خلط بين مستويين (mixture): مصدران مختلفان بيتحسبوا على نفس اللوحة.'
+};
+var MT_ACTION = {
+  1: 'اعزل النقطة، راجع سجل التشغيل وقتها، وأعد القياس. لو السبب اتأكد، سجّله وأعد حساب الحدود من دونه.',
+  2: 'ارجع لأول نقطة في السلسلة وشوف إيه اللي اتغيّر (إعداد، دفعة، وردية) وثبّت الإعداد الأصلي.',
+  3: 'افحص تآكل الأداة والمعايرة، وحدّد دورية استبدال/ضبط مربوطة بعدد القطع.',
+  4: 'افصل البيانات حسب المصدر (آلة/وردية) في لوحة لكل مصدر، أو ثبّت مصدر واحد.',
+  5: 'راجع الإعداد والوردية عند النقطة، وسجّل أي تغيير في سجل العملية.',
+  6: 'راقب النقاط القليلة الجاية؛ لو استمر الانزياح اتعامل معاه كسبب خاص.',
+  7: 'راجع طريقة التجميع والقياس — التشتت الصغير جدًا غالبًا مشكلة في الحدود مش تحسين.',
+  8: 'افصل المستويين واحسب حدود لكل واحد، أو ادمجهم بحدود مشتركة مبنية على التشتت الكلي.'
+};
+
+function mtReadVerdict(ch, cap) {
+  var v = (ch.primary.violations || []).length +
+          ((ch.secondary && ch.secondary.violations) ? ch.secondary.violations.length : 0);
+  if (ch.primary.noSigma) return { cls: 'na', t: 'غير قابلة للتقييم', s: 'تغيّر العملية = صفر' };
+  if (!v && cap && cap.Cpk !== null && isFinite(cap.Cpk)) {
+    if (cap.Cpk >= 1.33) return { cls: 'ok', t: 'تحت السيطرة وقادرة', s: 'Cpk ' + f(cap.Cpk, 2) };
+    if (cap.Cpk >= 1) return { cls: 'warn', t: 'تحت السيطرة — قدرة حدّية', s: 'Cpk ' + f(cap.Cpk, 2) };
+    return { cls: 'bad', t: 'تحت السيطرة ومش قادرة', s: 'Cpk ' + f(cap.Cpk, 2) };
+  }
+  if (!v) return { cls: 'ok', t: 'تحت السيطرة الإحصائية', s: 'مفيش إشارات على القواعد المفعّلة' };
+  return { cls: 'bad', t: 'خارج السيطرة الإحصائية', s: v + ' إشارة تحتاج سببًا خاصًا' };
+}
+
+function readingHTML(ch, cap, ad, meta) {
+  var v = ch.primary.violations || [];
+  var v2 = (ch.secondary && ch.secondary.violations) ? ch.secondary.violations : [];
+  var all = v.map(function (x) { return { id: x.id, from: x.from, to: x.to, panel: 0 }; })
+             .concat(v2.map(function (x) { return { id: x.id, from: x.from, to: x.to, panel: 1 }; }));
+  var h = '<div class="read"><div class="read-h"><span class="dot" style="background:#0ea5e9"></span>' +
+          'قراءة النتيجة<span class="hint">Plain-language read</span></div><div class="read-b">';
+
+  if (ch.primary.noSigma) {
+    h += '<div class="read-row"><span class="rk">ما حدث</span><div>كل القراءات متساوية، فالانحراف = صفر وحدود الضبط غير معرّفة. ده ناتج عن بيانات مكرّرة أو قياس بدقة أقل من التغيّر الحقيقي.</div></div>' +
+         '<div class="read-row"><span class="rk">الإجراء</span><div>زد دقة القياس (خانة عشرية إضافية) أو راجع طريقة الجمع — لو القراءات فعلاً ثابتة، استخدم لوحة I-MR بعد التأكد من الدقة.</div></div>';
+  } else if (!all.length) {
+    h += '<div class="read-row"><span class="rk">ما حدث</span><div>كل النقاط داخل حدود الضبط، ولا قاعدة من قواعد نيلسون المفعّلة اتحققت في ' +
+         ch.k + ' نقطة. التغيّر الموجود تغيّر عشوائي (أسباب عامة).</div></div>' +
+         '<div class="read-row"><span class="rk">السبب المحتمل</span><div>التباين ناتج عن النظام نفسه (الماكينة، المادة، طريقة القياس) — مفيش سبب خاص ظاهر.</div></div>' +
+         '<div class="read-row"><span class="rk">الإجراء المقترح</span><div>' +
+         (cap && cap.Cpk !== null && cap.Cpk < 1.33
+           ? 'الأولوية مش الضبط، الأولوية القدرة: Cpk = ' + f(cap.Cpk, 2) + ' أقل من 1.33 — قلّل التشتت أو أعِد التمركز قبل أي حاجة تانية.'
+           : 'ثبّت العملية على الوضع ده: سجّل الإعدادات الحالية كمرجع، وراقب بحدود ثابتة لحد ما يظهر تغيّر.') + '</div></div>';
+  } else {
+    var f0 = all[0];
+    var pts = [];
+    for (var i = f0.from; i <= f0.to; i++) pts.push(i + 1);
+    var panelName = f0.panel ? (ch.kind === 'imr' ? 'لوحة المدى المتحرك' : (ch.kind === 'xbarS' ? 'لوحة S' : 'لوحة R')) : (ch.kind === 'imr' ? 'لوحة I' : 'لوحة المتوسطات');
+    var dir = '';
+    var series = f0.panel ? ch.secondary : ch.primary;
+    var above = 0, below = 0;
+    for (var j = f0.from; j <= f0.to; j++) { if (series.points[j] > series.cl) above++; else if (series.points[j] < series.cl) below++; }
+    if (above && !below) dir = ' — أعلى من الخط المركزي';
+    else if (below && !above) dir = ' — أقل من الخط المركزي';
+    h += '<div class="read-row"><span class="rk">ما حدث</span><div><b>TEST ' + f0.id + '</b> — ' + SPC.RULES[f0.id - 1].name + ' في ' + panelName +
+         ' عند ' + (pts.length === 1 ? 'النقطة ' : 'النقاط ') + '<bdi class="num" dir="ltr">' + pts.join(', ') + '</bdi>' + dir + '.' +
+         (all.length > 1 ? ' وفيه ' + (all.length - 1) + ' إشارة كمان.' : '') + '</div></div>';
+    h += '<div class="read-row"><span class="rk">السبب المحتمل</span><div>' + MT_CAUSE[f0.id] + '</div></div>';
+    h += '<div class="read-row"><span class="rk">الإجراء المقترح</span><div>' + MT_ACTION[f0.id] + '</div></div>';
+  }
+
+  if (cap) {
+    var c = cap.Cpk !== null && isFinite(cap.Cpk) ? cap.Cpk : null;
+    var ppm = cap.ppmLt ? cap.ppmLt.total : null;
+    var txt;
+    if (c === null) txt = 'حدود المواصفة مذكورة في اتجاه واحد بس — Cp مش معرّف، والحكم على Cpk/Ppk اللي متاح.';
+    else if (c >= 1.67) txt = 'القدرة ممتازة (Cpk = ' + f(c, 2) + '). المتوقع خارج المواصفة ' + f(ppm, 0) + ' لكل مليون وحدة.';
+    else if (c >= 1.33) txt = 'القدرة مقبولة (Cpk = ' + f(c, 2) + '). المتوقع ' + f(ppm, 0) + ' PPM — مناسب لمعظم الصناعات، وراجع متطلبات عميلك.';
+    else if (c >= 1) txt = 'القدرة حدّية (Cpk = ' + f(c, 2) + '). المتوقع ' + f(ppm, 0) + ' PPM. محتاج تقليل تشتت أو إعادة تمركز قبل ما تعتمد على العملية.';
+    else txt = 'العملية مش قادرة (Cpk = ' + f(c, 2) + '). المتوقع ' + f(ppm, 0) + ' PPM — نسبة الرفض عالية والتحسين ضروري.';
+    h += '<div class="read-row"><span class="rk">القدرة</span><div>' + txt + '</div></div>';
+  }
+  if (ad && ad.ok && !ad.normal) {
+    h += '<div class="read-row"><span class="rk">تحفّظ</span><div>البيانات مش طبيعية (A² = ' + f(ad.A2s, 2) + '، p = ' + f(ad.p, 3) +
+         ')، فأرقام Cp/PPM تقديرية. شوف لوحة الاحتمال الطبيعي تحت.</div></div>';
+  }
+  h += '<div class="read-foot">قراءة آلية مبنية على القواعد المفعّلة والقدرة المحسوبة — مش بديل عن مراجعة مهندس العملية.</div>';
+  return h + '</div></div>';
+}
+
+/* ---------- animated numbers ---------- */
+function animNums(root) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(root.querySelectorAll('.stat .v, .cap .v'), function (el) {
+    var raw = el.textContent;
+    var target = parseFloat(raw);
+    if (!isFinite(target) || Math.abs(target) < 1e-9 || /[A-Za-z>]/.test(raw)) return;
+    var dec = (raw.split('.')[1] || '').length;
+    var t0 = null, dur = 520;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    el.textContent = (0).toFixed(dec);
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- tooltip on every number ---------- */
+function initTips() {
+  var box = document.createElement('div');
+  box.id = 'tipBox'; box.className = 'tipbox';
+  document.body.appendChild(box);
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target.closest('[data-tip]');
+    if (!t) { box.style.opacity = '0'; return; }
+    box.innerHTML = t.getAttribute('data-tip');
+    box.style.opacity = '1';
+  });
+  document.addEventListener('mousemove', function (e) {
+    if (box.style.opacity !== '1') return;
+    var w = box.offsetWidth, hh = box.offsetHeight;
+    var x = Math.min(window.innerWidth - w - 10, e.clientX + 14);
+    var y = e.clientY - hh - 12; if (y < 8) y = e.clientY + 18;
+    box.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-tip]')) box.style.opacity = '0';
+  });
+}
+
+/* ---------- persistence ---------- */
+var LS_KEY = 'spc-engine-v2';
+function saveState() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      v: 2, type: state.type, attr: state.attr, n: state.n, name: state.name,
+      rules: state.rules, rows: state.rows, npN: state.npN, conv: $('inConv').value,
+      zones: $('ckZones').checked, lsl: $('inLSL').value, usl: $('inUSL').value,
+      tgt: $('inTarget').value, kind: $('inChartKind').value, win: $('inWindow').value,
+      opp: $('inOpp').value, who: $('inWho') ? $('inWho').value : ''
+    }));
+  } catch (e) {}
+}
+var saveT = null;
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveState, 400); }
+function loadState() {
+  try { var s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+
+
+/* ---------- A4 report ---------- */
+var LAST = { title: '', sub: '', verdict: null, stats: [], reading: '', name: '' };
+function buildReport() {
+  var who = ($('inWho') && $('inWho').value ? $('inWho').value : 'حمادة أحمد').trim();
+  var d = new Date();
+  var dAr, dEn;
+  try { dAr = d.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); }
+  catch (e) { dAr = d.toISOString().slice(0, 10); }
+  dEn = d.toISOString().slice(0, 10);
+  var imgs = [];
+  var capOf = {
+    chartMain: (LAST.caps && LAST.caps[0]) || LAST.title,
+    chartSec: (LAST.caps && LAST.caps[1]) || LAST.title,
+    chartCap: '', chartProb: ''
+  };
+  ['chartMain', 'chartSec', 'chartCap', 'chartProb'].forEach(function (id) {
+    var cv = document.getElementById(id);
+    if (cv && cv.width > 10) imgs.push({ src: cv.toDataURL('image/png'), cap: capOf[id], id: id });
+  });
+  var testsHtml = '';
+  [].forEach.call(document.querySelectorAll('#results .mt-tests'), function (box) {
+    var body = '';
+    [].forEach.call(box.children, function (c) { body += '<div class="' + c.className + '">' + esc(c.textContent) + '</div>'; });
+    testsHtml += '<div class="mt-tests">' + body + '</div>';
+  });
+  var h = '<div class="pr-page">';
+  h += '<div class="pr-head"><div class="pr-brand"><span class="pr-sig">σ</span> محرك SPC — ضبط العملية والقدرة</div>' +
+       '<div class="pr-meta"><b>' + esc(who) + '</b><br>' + dAr + ' · ' + dEn + '</div></div>';
+  h += '<h1 class="pr-title">تقرير ضبط العملية — ' + esc(LAST.name || '') + '</h1>';
+  h += '<div class="pr-sub">' + esc(LAST.title) + ' · ' + esc(LAST.sub) + '</div>';
+  if (LAST.verdict) h += '<div class="pr-verdict ' + LAST.verdict.cls + '"><b>' + LAST.verdict.t + '</b> — ' + LAST.verdict.s + '</div>';
+  if (LAST.stats.length) {
+    h += '<table class="pr-stats"><tbody>';
+    for (var i = 0; i < LAST.stats.length; i += 3) {
+      h += '<tr>';
+      for (var j = i; j < Math.min(i + 3, LAST.stats.length); j++) {
+        h += '<td><span class="k">' + LAST.stats[j].k + '</span><span class="v">' + LAST.stats[j].v + '</span></td>';
+      }
+      h += '</tr>';
+    }
+    h += '</tbody></table>';
+  }
+  h += '<div class="pr-read">' + LAST.reading + '</div>';
+  imgs.forEach(function (im, idx) {
+    h += '<figure class="pr-fig">' + (im.cap ? '<figcaption>' + esc(im.cap) + '</figcaption>' : '') +
+         '<img src="' + im.src + '"></figure>';
+    if (im.id === 'chartSec' && testsHtml) h += '<div class="pr-tests-wrap">' + testsHtml + '</div>';
+  });
+  h += '<div class="pr-foot">' +
+       'ثوابت اللوحات محسوبة من تعريفها الرياضي ومطابقة لجداول <bdi dir="ltr">Montgomery</bdi> (الملحق السادس) و <bdi dir="ltr">ISO 7870-2</bdi>. ' +
+       'قواعد نيلسون الثمانية كما في <bdi dir="ltr">Nelson (1984)</bdi>. اختبار الطبيعية بصيغة <bdi dir="ltr">D\'Agostino &amp; Stephens (1986)</bdi>. ' +
+       'كل الأرقام في التقرير ناتجة من محرك الحساب الداخلي للصفحة بدون أي تعديل يدوي.</div>';
+  h += '</div>';
+  var root = $('printRoot');
+  root.innerHTML = h;
+  setTimeout(function () { window.print(); }, 60);
+}
+
+/* ---------- restore / sample ---------- */
+function applySpecs(s) {
+  $('inLSL').value = s.lsl == null ? '' : s.lsl;
+  $('inUSL').value = s.usl == null ? '' : s.usl;
+  $('inTarget').value = s.tgt == null ? '' : s.tgt;
+}
+function restore(s) {
+  state.type = s.type || 'variable';
+  state.attr = s.attr || 'p';
+  state.n = s.n || 5;
+  state.name = s.name || 'Bolt Diameter';
+  state.rules = s.rules && s.rules.length ? s.rules : [1,2,3,4,5,6,7,8];
+  state.rows = s.rows || [];
+  state.npN = s.npN || null;
+  [].forEach.call($('segType').children, function (x) { x.classList.toggle('is-on', x.dataset.type === state.type); });
+  $('varBox').style.display = state.type === 'variable' ? 'flex' : 'none';
+  $('attrBox').style.display = state.type === 'attribute' ? 'flex' : 'none';
+  if (state.type === 'attribute') {
+    [].forEach.call($('segAttr').children, function (x) { x.classList.toggle('is-on', x.dataset.attr === state.attr); });
+    $('oppBox').style.display = (state.attr === 'p' || state.attr === 'u') ? 'flex' : 'none';
+  }
+  $('inN').value = state.n;
+  if ($('inName')) $('inName').value = state.name;
+  if ($('inWho') && s.who) $('inWho').value = s.who;
+  $('inConv').value = s.conv || 'direct';
+  $('ckZones').checked = !!s.zones;
+  $('inChartKind').value = s.kind || 'auto';
+  $('inWindow').value = s.win || 0;
+  if (s.opp) $('inOpp').value = s.opp;
+  applySpecs(s);
+  [].forEach.call($('ruleToggles').querySelectorAll('input[data-rule]'), function (x) {
+    x.checked = state.rules.indexOf(+x.dataset.rule) >= 0;
+  });
+  renderGrid(); updateChartHint();
+  run();
+}
+function loadSample() {
+  state.type = 'variable'; state.attr = 'p'; state.n = 5;
+  state.name = 'Bolt Diameter';
+  state.rows = SAMPLE.map(function (r) { return r.map(function (v) { return v.toFixed(3); }); });
+  [].forEach.call($('segType').children, function (x) { x.classList.toggle('is-on', x.dataset.type === 'variable'); });
+  $('varBox').style.display = 'flex'; $('attrBox').style.display = 'none';
+  $('inN').value = 5;
+  if ($('inName')) $('inName').value = state.name;
+  $('inLSL').value = 9.82; $('inUSL').value = 10.18; $('inTarget').value = 10;
+  $('inChartKind').value = 'auto'; $('inWindow').value = 0; $('ckZones').checked = false;
+  renderGrid(); updateChartHint();
+  run();
+}
+function boot() {
+  initTips();
+  var s = loadState();
+  if (s && s.rows && s.rows.length) restore(s);
+  else loadSample();
+  document.addEventListener('input', function (e) {
+    if (e.target.closest('.side') || e.target.id === 'inWho') saveSoon();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.closest('.side')) saveSoon();
+  });
+}
+
+boot();
+$('btnReport').addEventListener('click', buildReport);
+$('btnRun').addEventListener('click', saveState);
+if ($('inName')) $('inName').addEventListener('input', function () {
+  state.name = this.value.trim() || 'Measurement';
+  if (state.hasResults) scheduleRerun();
+  saveSoon();
+});
 })();
 </script>
+<div id="printRoot"></div>
 </body>
 </html>
