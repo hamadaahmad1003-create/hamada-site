@@ -19,7 +19,7 @@
 /* ⬇⬇⬇  الإعدادات — المكان الوحيد اللي بيتعدل  ⬇⬇⬇ */
 
 /* لينك الـWeb App بتاع Apps Script (بينتهي بـ /exec). فاضي = مفيش شيت. */
-var SIGNUP_SHEET_URL = "";
+var SIGNUP_SHEET_URL = "https://script.google.com/macros/s/AKfycby3FLhee5amo1mmtW3xGqn_GRXzx-liqnP0jgNaRV79AhccxPMQk6VTNF2kmRpceCMx/exec";
 
 /* نفس المفتاح اللي في apps-script/Code.gs */
 var SIGNUP_SHARED_KEY = "ha-lab-2026";
@@ -35,7 +35,7 @@ var SIGNUP_EMAIL = "hamada.wta@gmail.com";
   var STORAGE_KEY   = "ha_lab_signup_v1";
   var LOCK_CLASS    = "ha-gate-locked";
   var FORM_ENDPOINT = "https://formsubmit.co/";
-  var SHEET_TIMEOUT = 12000;
+  var SHEET_TIMEOUT = 30000;
 
   /* ---- لغة الواجهة: تتبع نفس مفتاح لغة الموقع (ha_lang) ---- */
   var isEn = false;
