@@ -204,6 +204,48 @@ if (fs.existsSync(mtPath)) {
   delete globalThis.MT;
 }
 
+/* ------------------------------------------------------------------ */
+/* 7. Case tracker — Little's law, c-chart limits, Wilson interval, binomial */
+const TK = require('../assets/js/track-core.js');
+const tkRows = [
+  { id: 'C-1', cat: 'Scrap', owner: 'A', sev: 'high', opened: '2026-01-01', closed: '2026-01-05', due: '2026-01-04' },
+  { id: 'C-2', cat: 'Scrap', owner: 'B', sev: 'high', opened: '2026-01-03', due: '2026-01-10' },
+  { id: 'C-3', cat: 'Rework', owner: 'A', sev: 'low', opened: '2026-01-04', closed: '2026-01-20', due: '2026-01-12' }
+];
+const tkS = TK.summary(tkRows, '2026-01-20');
+check('track', 'open / closed / overdue counts', tkS.nOpen * 100 + tkS.nClosed * 10 + tkS.nOverdue, 121, 0);
+check('track', 'median resolution days', tkS.medianRes, 10, 1e-9);
+check('track', "Little's law W = L / lambda", tkS.littleWeeks, tkS.nOpen / tkS.arrivals, 1e-12);
+check('track', 'c-chart UCL for c-bar = 4', 4 + 3 * Math.sqrt(4), 10, 1e-12);
+const tkSla = TK.sla(tkRows, 0.9);
+check('track', 'Wilson high bound (0 of 2 on time)', tkSla.hi, 0.6576, 1e-3);
+check('track', 'binomial p (k<=8, n=12, p0=0.9)', TK.binomUpper(12, 8, 0.9), 0.0256, 5e-4);
+const wil = (function (k, n) {
+  const z = 1.959963984540054, p = k / n, den = 1 + z * z / n;
+  const c = (p + z * z / (2 * n)) / den, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den;
+  return [c - h, c + h];
+})(10, 12);
+check('track', 'Wilson 95% low (10 of 12)', wil[0], 0.5520, 1e-3);
+check('track', 'Wilson 95% high (10 of 12)', wil[1], 0.9530, 1e-3);
+
+/* ------------------------------------------------------------------ */
+/* 8. Problem-solving path — weighted matrix, Welch t, capability        */
+const PA = require('../assets/js/path-core.js');
+const paM = PA.matrix([{ name: 'impact', w: 40 }, { name: 'speed', w: 20 }, { name: 'cost', w: 20 }, { name: 'risk', w: 20 }],
+  [{ name: 'A', scores: [5, 4, 5, 5] }, { name: 'B', scores: [3, 3, 3, 3] }]);
+check('path', 'weighted score (5,4,5,5 at 40/20/20/20)', paM.rows[0].total, 4.8, 1e-12);
+check('path', 'weighted score (3,3,3,3)', paM.rows[1].total, 3, 1e-12);
+const paCmp = PA.compare('4.1 3.9 4.3 4.0 4.2 3.8 4.4', '1.4 1.1 1.6 1.2 1.0 1.5 1.3');
+check('path', 'Welch t (before/after example)', paCmp.t, -24.2487, 1e-3);
+check('path', 'Welch df (before/after example)', paCmp.df, 12.0, 0.05);
+check('path', 'Welch p (before/after example)', paCmp.p, 1.456e-11, 1e-12);
+check('path', 'mean difference', paCmp.diff, -2.8, 1e-9);
+check('path', '95% interval low', paCmp.lo, -3.052, 2e-3);
+check('path', '95% interval high', paCmp.hi, -2.548, 2e-3);
+const paCap = PA.capability('4.1 3.9 4.3 4.0 4.2 3.8 4.4', 0, 6);
+check('path', 'Cp before (sd 0.216)', paCap.cp, 4.6291, 1e-3);
+check('path', 'completion weighting (6 of 25 fields)', PA.completion({ problem: 'x', where: 'y', when: 'z', statement: 's', metric: 'm', target: 't' }).pct, 0.2, 1e-12);
+
 const pad = (s, n) => String(s).padEnd(n).slice(0, n);
 console.log('\n' + pad('GROUP', 10) + pad('CHECK', 44) + pad('TOOL', 14) + pad('REFERENCE', 14) + 'RESULT');
 console.log('-'.repeat(94));

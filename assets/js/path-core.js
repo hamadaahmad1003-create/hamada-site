@@ -1,40 +1,161 @@
-(function(root){'use strict';var BLOCKED=[{ar:'مفيش حل',en:'there is no solution',fixAr:'لسه ما وصلناش للحل المناسب، إيه الخيارات المتاحة قدامنا؟',fixEn:'We have not reached the right solution yet. What options are open?',whyAr:'تمنع التفكير وتوقف البحث',whyEn:'It stops the thinking and the search',fromSheet:true},{ar:'هو كده',en:'that is how it is',fixAr:'إيه السبب اللي خلانا نشتغل بالطريقة دي من الأول؟',fixEn:'What made us work this way in the first place?',whyAr:'تمنع مراجعة الفرضيات الحالية',whyEn:'It blocks reviewing the assumptions in place',fromSheet:true},{ar:'مش بإيدينا',en:'it is out of our hands',fixAr:'إيه الجزء اللي فعلاً في إيدينا نغيره؟',fixEn:'Which part is actually ours to change?',whyAr:'تنقل المسؤولية للخارج',whyEn:'It moves the responsibility outside',fromSheet:true},{ar:'الناس مهملة',en:'people are careless',fixAr:'إيه في النظام أو الإجراء بيخلي الغلط ده سهل يحصل؟',fixEn:'What in the system or procedure makes this mistake easy to make?',whyAr:'تلوم الأشخاص بدل النظام',whyEn:'It blames people instead of the system',fromSheet:true},{ar:'مش شغلنا',en:'not our job',fixAr:'مين مالك العملية دي، وإيه اللي في نطاقه؟',fixEn:'Who owns this process, and what is inside their scope?',whyAr:'بتقفل السؤال قبل ما يتحدد مالك العملية',whyEn:'It closes the question before the process owner is named'},{ar:'كلهم كده',en:'they are all like that',fixAr:'كام واحد بالظبط، وفي أي وردية؟',fixEn:'Exactly how many, and on which shift?',whyAr:'تعميم بيمنع القياس',whyEn:'A generalisation that blocks measurement'},{ar:'دائماً',en:'always',fixAr:'كام مرة في الشهر، وإمتى آخر مرة؟',fixEn:'How many times a month, and when was the last one?',whyAr:'كلمة مطلقة بدل رقم',whyEn:'An absolute word instead of a number'},{ar:'عمره ما',en:'never',fixAr:'إمتى آخر مرة حصل، وإيه اللي اتغير؟',fixEn:'When did it last happen, and what changed?',whyAr:'كلمة مطلقة بدل رقم',whyEn:'An absolute word instead of a number'},{ar:'مفيش وقت',en:'no time',fixAr:'إيه اللي بياخد الوقت، وكام دقيقة بالظبط؟',fixEn:'What takes the time, and how many minutes exactly?',whyAr:'سبب مش قابل للقياس',whyEn:'A cause that cannot be measured'},{ar:'غلطة شغل',en:'human error',fixAr:'إيه في الإجراء اللي سمح للغلطة دي تعدّي؟',fixEn:'What in the procedure let this error get through?',whyAr:'بتوقف التحليل عند الشخص',whyEn:'It stops the analysis at the person'}];var SOLUTION_WORDS=['نشتري','لازم نعمل','لازم نغير','محتاجين ن','نركّب','الحل إن','الحل هو','نجيب مكنة','نعين','نزوّد عدد','نعمل نظام جديد','نطبق'];var BLAME_WORDS=['الموظف','العامل','فلان','الشخص ده','الراجل','الولاد','الناس','الفني مهمل','الإدارة مهملة','مش مهتم'];var TYPES=['عدم مطابقة داخلية','شكوى عميل','حادث سلامة','ملاحظة تدقيق','اقتراح تحسين','أخرى'];var TYPES_EN=['Internal nonconformity','Customer complaint','Safety incident','Audit finding','Improvement idea','Other'];var PRIORITIES=['حرجة','عالية','متوسطة','منخفضة'];var PRIORITIES_EN=['Critical','High','Medium','Low'];var WHY_TYPES=['نظام','تدريب','أداة','شخص','سياسة','بيئة'];var WHY_TYPES_EN=['System','Training','Tool','Person','Policy','Environment'];var SOL_TYPES=['إجراء','تدريب','أداة','تعديل نظام','إعادة توزيع شغل'];var SOL_TYPES_EN=['Procedure','Training','Tool','System change','Work redistribution'];var ACT_STATUS=['معلق','جار التنفيذ','مكتمل','مغلق'];var ACT_STATUS_EN=['Pending','In progress','Completed','Closed'];var IMPACT_LEVELS=['عالية','متوسطة','منخفضة'];var IMPACT_LEVELS_EN=['High','Medium','Low'];var FISH=[{key:'people',ar:'الأشخاص',en:'People'},{key:'equipment',ar:'المعدات',en:'Equipment'},{key:'methods',ar:'الطرق/العمليات',en:'Methods / process'},{key:'materials',ar:'المواد',en:'Materials'},{key:'environment',ar:'البيئة',en:'Environment'},{key:'management',ar:'الإدارة/القيادة',en:'Management / leadership'}];var CONTRIB=[{key:'people',ar:'الأشخاص',en:'People'},{key:'doc',ar:'التوثيق',en:'Documentation'},{key:'staffing',ar:'مستويات التوظيف',en:'Staffing levels'},{key:'comms',ar:'الاتصالات',en:'Communications'},{key:'equip',ar:'المعدات',en:'Equipment'},{key:'env',ar:'البيئة',en:'Environment'},{key:'external',ar:'العوامل الخارجية',en:'External factors'},{key:'other',ar:'أخرى',en:'Other'}];var VERIFY=[{key:'review',ar:'مراجعة دورية للمقاييس',en:'Periodic review of measures'},{key:'audit',ar:'تدقيق داخلي',en:'Internal audit'},{key:'test',ar:'تجارب واختبارات',en:'Tests and trials'},{key:'line',ar:'فحوصات سطر الإنتاج',en:'Production line checks'}];var INSTITUTION=[{key:'sop',ar:'تحديث إجراء أو SOP',en:'Procedure or SOP updated'},{key:'checklist',ar:'إضافة قائمة تحقق أو نموذج',en:'Checklist or form added'},{key:'training',ar:'تدريب الفريق',en:'Team trained'},{key:'system',ar:'تعديل في النظام أو السيستم',en:'System change made'}];var WEIGHTS={impact:40,speed:20,cost:20,risk:20};var STAGES=[{key:'snapshot',ar:'الحالة',en:'The case'},{key:'language',ar:'لغة المشكلة',en:'Problem language'},{key:'problem',ar:'تعريف المشكلة',en:'Problem definition'},{key:'process',ar:'خريطة العملية',en:'Process map'},{key:'causes',ar:'الأسباب المحتملة',en:'Candidate causes'},{key:'roots',ar:'الأسباب الجذرية',en:'Root causes'},{key:'solutions',ar:'الحلول وتقييمها',en:'Solutions and scoring'},{key:'plan',ar:'خطة العمل والتطبيق',en:'Action plan and execution'},{key:'close',ar:'التحقق والإغلاق',en:'Verification and closure'}];function num(v){if(v===''||v===null||v===undefined)return 0;var n=parseFloat(String(v).replace(/[^\d.\-]/g,''));return isFinite(n)?n:0;}
-function round(v,d){if(v===null||v===undefined||!isFinite(v))return null;var p=Math.pow(10,d===undefined?2:d);return Math.round(v*p)/p;}
-function txt(v){return(v===null||v===undefined)?'':String(v).trim();}
-function blank(){var st={caseNo:'',title:'',dept:'',reporter:'',firstSeen:'',repeat:'no',repeatEvery:'',impact:3,type:'',priority:'',owner:'',dueDate:'',language:{said:'',corrected:'',resolved:{}},problem:{what:'',where:'',when:'',howOften:'',effect:'',effectValue:''},process:[{step:'',owner:'',time:'',notes:''},{step:'',owner:'',time:'',notes:''},{step:'',owner:'',time:'',notes:''}],processIssue:0,causes:{people:'',equipment:'',methods:'',materials:'',environment:'',management:''},causeImpact:{people:3,equipment:3,methods:3,materials:3,environment:3,management:3},contrib:{people:'',doc:'',staffing:'',comms:'',equip:'',env:'',external:'',other:''},whys:[{q:'',a:'',type:'نظام',evidence:'',isRoot:false},{q:'',a:'',type:'نظام',evidence:'',isRoot:false},{q:'',a:'',type:'نظام',evidence:'',isRoot:false},{q:'',a:'',type:'نظام',evidence:'',isRoot:false},{q:'',a:'',type:'نظام',evidence:'',isRoot:false}],weights:{impact:40,speed:20,cost:20,risk:20},solutions:[{desc:'',type:SOL_TYPES[0],impact:3,speed:3,cost:3,risk:3},{desc:'',type:SOL_TYPES[0],impact:3,speed:3,cost:3,risk:3}],chosen:null,actions:[{root:0,action:'',owner:'',start:'',end:'',status:ACT_STATUS[0],applied:'',appliedDate:'',challenges:''}],pilot:{what:'',scope:'',start:'',end:'',lead:'',team:''},kpis:[{name:'',before:'',target:'',source:''}],verify:{methods:{review:{used:false,detail:'',result:'',date:'',owner:''},audit:{used:false,detail:'',result:'',date:'',owner:''},test:{used:false,detail:'',result:'',date:'',owner:''},line:{used:false,detail:'',result:'',date:'',owner:''}},solved:'',notes:''},spread:{similar:'',depts:'',proactive:'',training:'',policies:'',lessons:''},institution:{sop:{owner:'',date:'',done:false},checklist:{owner:'',date:'',done:false},training:{owner:'',date:'',done:false},system:{owner:'',date:'',done:false}}};return st;}
-function lintLanguage(text){var s=txt(text);var hits=[];if(!s)return hits;BLOCKED.forEach(function(b){if(s.indexOf(b.ar)!==-1){hits.push({kind:'blocked',phrase:b.ar,fix:b.fixAr,why:b.whyAr,fromSheet:!!b.fromSheet});}});SOLUTION_WORDS.forEach(function(w){if(s.indexOf(w)!==-1){hits.push({kind:'solution',phrase:w,fix:'اكتب اللي بيحصل فعلًا: إيه الغلط، فين، إمتى، وكام مرة — والحل مكانه بعدين.',why:'دي جملة حل متنكر مش مشكلة'});}});return hits;}
-function blameIn(text){var s=txt(text);if(!s)return[];return BLAME_WORDS.filter(function(w){return s.indexOf(w)!==-1;});}
-function unresolvedBlocked(state){var hits=lintLanguage((state||{}).language?state.language.said:'');var res=((state||{}).language&&state.language.resolved)||{};return hits.filter(function(h){return h.kind==='blocked'&&!res[h.phrase];});}
-function scoreSolutions(solutions,weights){var W=weights||WEIGHTS;var wsum=(num(W.impact)+num(W.speed)+num(W.cost)+num(W.risk))||1;return(solutions||[]).map(function(s,i){var im=num(s.impact)||0,sp=num(s.speed)||0,co=num(s.cost)||0,ri=num(s.risk)||0;var weighted=(im*num(W.impact)+sp*num(W.speed)+co*num(W.cost)+ri*num(W.risk))/wsum;var plain=(im+sp+co+ri)/4;return{index:i,desc:txt(s.desc),type:s.type,impact:im,speed:sp,cost:co,risk:ri,weighted:round(weighted,2),plain:round(plain,2),filled:!!txt(s.desc)};});}
-function rankSolutions(solutions,weights){var rows=scoreSolutions(solutions,weights).filter(function(r){return r.filled;});rows.sort(function(a,b){return b.weighted-a.weighted||b.impact-a.impact;});return rows;}
-function weightSensitivity(solutions,weights){var rows=scoreSolutions(solutions,weights).filter(function(r){return r.filled;});if(rows.length<2)return null;var byW=rows.slice().sort(function(a,b){return b.weighted-a.weighted;});var byP=rows.slice().sort(function(a,b){return b.plain-a.plain;});return{weightedWinner:byW[0].index,plainWinner:byP[0].index,same:byW[0].index===byP[0].index};}
-function roots(state){var out=[];(state.whys||[]).forEach(function(w,i){if(w&&w.isRoot&&txt(w.a)){out.push({level:i+1,text:txt(w.a),type:w.type,evidence:txt(w.evidence),why:txt(w.q)});}});return out;}
-function progress(state){var st=state||blank();var checks=[];function add(key,ok,label,labelEn){checks.push({stage:key,ok:!!ok,label:label,labelEn:labelEn});}
-add('snapshot',txt(st.title),'عنوان المشكلة','Problem title');add('snapshot',txt(st.dept),'القسم أو العملية','Area or process');add('snapshot',txt(st.owner),'المسؤول','Owner');add('snapshot',!!txt(st.type)&&!!txt(st.priority),'نوع الحالة وأولويتها','Case type and priority');add('language',txt(st.language.said),'الجملة اللي بتتقال','The sentence as it is said');add('language',txt(st.language.corrected),'الصياغة المصححة','The corrected wording');if(lintLanguage(st.language.said).some(function(h){return h.kind==='blocked';})){add('language',unresolvedBlocked(st).length===0,'كل عبارة مقفولة اتعالجت','Every thought-stopping phrase resolved');}
-add('problem',txt(st.problem.what),'إيه اللي بيحصل غلط','What goes wrong');add('problem',txt(st.problem.where),'فين','Where');add('problem',txt(st.problem.when),'إمتى','When');add('problem',txt(st.problem.howOften),'كام مرة','How often');add('problem',txt(st.problem.effect),'التأثير','The impact');var causeCats=FISH.filter(function(f){return txt(st.causes[f.key]);}).length;add('causes',causeCats>=2,'سبب محتمل في فئتين على الأقل','Candidate causes in at least two categories');var contribFilled=CONTRIB.filter(function(c){return txt(st.contrib[c.key]);}).length;add('causes',contribFilled>=1,'عامل مساهم واحد على الأقل','At least one contributing factor');var whyAnswered=(st.whys||[]).filter(function(w){return txt(w.a);}).length;add('roots',whyAnswered>=3,'ثلاث حلقات «ليه» على الأقل','At least three why levels');var rt=roots(st);add('roots',rt.length>=1,'سبب جذري محدد','A root cause marked');add('roots',rt.length>=1&&rt.every(function(r){return r.evidence;}),'السبب الجذري مدعوم بدليل أو رقم','Root cause backed by evidence');var filledSol=(st.solutions||[]).filter(function(s){return txt(s.desc);}).length;add('solutions',filledSol>=2,'حلّين على الأقل قبل الاختيار','At least two solutions before choosing');add('solutions',st.chosen!==null&&st.chosen!==undefined&&filledSol>0,'الحل المختار محدد','A solution chosen');var acts=(st.actions||[]).filter(function(a){return txt(a.action);});add('plan',acts.length>=1,'إجراء واحد على الأقل','At least one action');add('plan',acts.length>=1&&acts.every(function(a){return txt(a.owner);}),'كل إجراء له مسؤول','Every action has an owner');var covered=rt.length>0&&rt.every(function(r,i){return acts.some(function(a){return num(a.root)===(r.level-1);});});add('plan',covered,'كل سبب جذري له إجراء','Every root cause has an action');var kpiOk=(st.kpis||[]).some(function(k){return txt(k.name)&&(txt(k.before)||txt(k.target));});add('plan',kpiOk,'مؤشر نجاح بقيمة قبل وهدف','A success measure with before and target');var anyVerify=VERIFY.some(function(v){return st.verify.methods[v.key].used;});add('close',anyVerify,'أسلوب تحقق واحد على الأقل','At least one verification method');add('close',txt(st.verify.solved),'جواب «هل تم حل المشكلة»','The solved question answered');add('close',txt(st.spread.lessons),'الدرس المستفاد','The lesson learned');var total=checks.length;var done=checks.filter(function(c){return c.ok;}).length;var byStage={};STAGES.forEach(function(s){var own=checks.filter(function(c){return c.stage===s.key;});byStage[s.key]=own.length?own.filter(function(c){return c.ok;}).length/own.length:1;});return{checks:checks,done:done,total:total,pct:total?done/total*100:0,byStage:byStage};}
-function validate(state){var st=state||blank();var errors=[],warns=[];var pr=progress(st);var unres=unresolvedBlocked(st);if(unres.length){errors.push({code:'lang_fix',ar:'الجملة لسه فيها '+unres.length+' '+(unres.length===1?'عبارة':'عبارات')+' بتقفل التفكير: '+unres.map(function(h){return'«'+h.phrase+'»';}).join(' · ')+'. لازم كل واحدة تتعالج قبل ما الحالة تتقفل أو يطلع تقرير.',en:'The sentence still holds '+unres.length+' thought-stopping phrase(s): '+unres.map(function(h){return'"'+h.phrase+'"';}).join(' · ')+'. Each must be resolved before the case closes or a report is produced.'});}
-var solHits=lintLanguage(st.problem.what).filter(function(h){return h.kind==='solution';});if(solHits.length){errors.push({code:'solution_disguised',ar:'تعريف المشكلة مكتوب في صورة حل. المشكلة بتوصف اللي بيحصل، والحل مكانه خطوة الحلول.',en:'The problem definition is written as a solution. A problem describes what happens; the solution belongs in the solutions step.'});}
-if(txt(st.problem.howOften)&&!/\d/.test(txt(st.problem.howOften))){warns.push({code:'no_number',ar:'«كام مرة» من غير رقم. الوصف بالأرقام مش بالوصف — اكتب عدد أو معدل.',en:'The frequency has no number. Describe with a number or a rate, not words.'});}
-if(blameIn(st.problem.what).length||blameIn((st.whys[0]||{}).a).length){warns.push({code:'blame',ar:'الوصف فيه لوم لشخص. اسأل إيه في النظام أو الإجراء اللي خلّى الغلط ده سهل يحصل.',en:'The wording blames a person. Ask what in the system or procedure made this mistake easy.'});}
-var whyAnswered=(st.whys||[]).filter(function(w){return txt(w.a);}).length;if(whyAnswered>0&&whyAnswered<3){errors.push({code:'why_short',ar:'سلسلة «ليه» أقل من ثلاث حلقات. الحل اللي بيتبني على حلقة واحدة غالبًا بيعالج الأعراض.',en:'The why chain is shorter than three levels. A fix built on one level usually treats the symptom.'});}
-var rt=roots(st);if(rt.length&&rt.some(function(r){return!r.evidence;})){warns.push({code:'root_no_evidence',ar:'فيه سبب جذري من غير دليل أو رقم. السبب من غير دليل فرضية، والفرضية مش أساس لقرار.',en:'A root cause has no evidence or figure. A cause without evidence is a hypothesis, and a hypothesis is not a basis for a decision.'});}
-var filledSol=(st.solutions||[]).filter(function(s){return txt(s.desc);}).length;if(filledSol===1){warns.push({code:'one_solution',ar:'حل واحد بس. الحل الواحد مش اختيار — اكتب حلّين على الأقل وقارنهم.',en:'Only one solution. A single option is not a choice: write at least two and compare them.'});}
-var sens=weightSensitivity(st.solutions,st.weights);if(sens&&!sens.same){warns.push({code:'weight_flip',ar:'الترتيب بيتغير لو شيلنا الأوزان: الحل الفايز بالوزن مش الفايز بالتقييم المتساوي. راجع هل الأوزان معبّرة عن أولويات الجهة.',en:'The ranking flips without weights: the weighted winner is not the equal-weight winner. Check whether the weights reflect the site priorities.'});}
-var acts=(st.actions||[]).filter(function(a){return txt(a.action);});if(acts.some(function(a){return!txt(a.owner);})){errors.push({code:'no_owner',ar:'فيه إجراء من غير مسؤول. الإجراء من غير مالك مش هيتنفذ.',en:'An action has no owner. An action without an owner does not happen.'});}
-if(rt.length&&!rt.every(function(r){return acts.some(function(a){return num(a.root)===(r.level-1);});})){errors.push({code:'root_uncovered',ar:'فيه سبب جذري من غير إجراء واحد مرتبط بيه.',en:'A root cause has no action linked to it.'});}
-if(txt(st.verify.solved)==='نعم'||txt(st.verify.solved)==='yes'){var anyVerify=VERIFY.some(function(v){return st.verify.methods[v.key].used;});if(!anyVerify){errors.push({code:'closed_without_check',ar:'الحالة مكتوبة «تم الحل» من غير أي أسلوب تحقق. الإغلاق من غير تحقق قرار مش مدعوم.',en:'The case says solved with no verification method. Closing without a check is an unsupported decision.'});}
-var kpiOk=(st.kpis||[]).some(function(k){return txt(k.name)&&txt(k.before)&&txt(k.target);});if(!kpiOk){warns.push({code:'no_before_after',ar:'مفيش مؤشر بقيمة قبل وهدف، فالفعالية مش مقاسة.',en:'No measure with a before value and a target, so effectiveness is not measured.'});}}
-var instDone=INSTITUTION.filter(function(i){return st.institution[i.key].done;}).length;if(txt(st.verify.solved)==='نعم'&&instDone===0){warns.push({code:'not_embedded',ar:'مفيش أي بند تثبيت (إجراء، قائمة تحقق، تدريب، نظام). من غير تثبيت المشكلة بترجع.',en:'Nothing is embedded (procedure, checklist, training, system). Without that the problem comes back.'});}
-return{errors:errors,warnings:warns,progress:pr};}
-function diagnose(state,lang){var en=lang==='en';var st=state||blank();var out=[];var pr=progress(st);var rt=roots(st);if(!txt(st.title)&&!txt(st.problem.what)){out.push(en?'Fill the case and the problem, and the reading appears here.':'املا الحالة وتعريف المشكلة، والقراءة هتظهر هنا.');return out;}
-out.push(en?'Case "'+(txt(st.title)||'—')+'" is at '+round(pr.pct,0)+'% of the path, with '+pr.done+' of '+pr.total+' checks done.':'الحالة «'+(txt(st.title)||'—')+'» واصلة '+round(pr.pct,0)+'% من المسار، بـ'+pr.done+' من '+pr.total+' بندًا مكتملًا.');var unres=unresolvedBlocked(st);if(unres.length){out.push(en?unres.length+' thought-stopping phrase(s) are still in the problem sentence and not resolved, so this case cannot be closed or reported yet.':'فيه '+unres.length+' '+(unres.length===1?'عبارة':'عبارات')+' بتقفل التفكير لسه في جملة المشكلة ومااتعالجتش، فالحالة دي ماينفعش تتقفل ولا يطلع منها تقرير لسه.');}
-if(txt(st.problem.what)){var bits=[];if(txt(st.problem.where))bits.push(en?'at '+st.problem.where:'في '+st.problem.where);if(txt(st.problem.when))bits.push(en?'during '+st.problem.when:'خلال '+st.problem.when);if(txt(st.problem.howOften))bits.push(en?'at '+st.problem.howOften:'بمعدل '+st.problem.howOften);out.push(en?'The problem as recorded: '+st.problem.what+(bits.length?', '+bits.join(', '):'')+'.':'المشكلة كما اتسجلت: '+st.problem.what+(bits.length?'، '+bits.join('، '):'')+'.');}
-var causeCats=FISH.filter(function(f){return txt(st.causes[f.key]);}).length;if(causeCats){var heavy=FISH.slice().sort(function(a,b){return num(st.causeImpact[b.key])-num(st.causeImpact[a.key]);})[0];out.push(en?'Candidate causes are spread over '+causeCats+' of the six categories, and '+heavy.en+' carries the highest impact score ('+num(st.causeImpact[heavy.key])+' of 5).':'الأسباب المحتملة موزعة على '+causeCats+' من الفئات الست، وأعلاها درجة تأثير «'+heavy.ar+'» ('+num(st.causeImpact[heavy.key])+' من 5).');}
-if(rt.length){out.push(en?'The chain stops at '+rt.length+' root cause'+(rt.length>1?'s':'')+': '+rt.map(function(r){return r.text;}).join(' · ')+'.':'السلسلة بتقف عند '+rt.length+' سبب جذري: '+rt.map(function(r){return r.text;}).join(' · ')+'.');var weak=rt.filter(function(r){return!r.evidence;});if(weak.length){out.push(en?'One of them has no evidence behind it, which makes it a hypothesis rather than a cause.':'واحد منهم من غير دليل، وده بيخليه فرضية مش سبب.');}}else{var whyAnswered=(st.whys||[]).filter(function(w){return txt(w.a);}).length;if(whyAnswered)out.push(en?'The why chain has '+whyAnswered+' answers and no root marked yet.':'سلسلة «ليه» فيها '+whyAnswered+' إجابات ولسه مفيش سبب جذري محدد.');}
-var ranked=rankSolutions(st.solutions,st.weights);if(ranked.length){var w=ranked[0];out.push(en?'The strongest solution on the weighted score is "'+w.desc+'" at '+w.weighted+' of 5 ('+w.plain+' unweighted).':'أقوى حل بالدرجة الموزونة «'+w.desc+'» بـ'+w.weighted+' من 5 ('+w.plain+' من غير أوزان).');if(ranked.length>1){out.push(en?'The next one is "'+ranked[1].desc+'" at '+ranked[1].weighted+', a gap of '+round(w.weighted-ranked[1].weighted,2)+'.':'اللي بعده «'+ranked[1].desc+'» بـ'+ranked[1].weighted+'، والفرق '+round(w.weighted-ranked[1].weighted,2)+'.');}
-var sens=weightSensitivity(st.solutions,st.weights);if(sens&&!sens.same){out.push(en?'Without weights the winner changes, so the decision depends on how the four criteria are weighted.':'من غير أوزان الفايز بيتغير، يعني القرار معلّق على إزاي بتوزّن المعايير الأربعة.');}}
-var acts=(st.actions||[]).filter(function(a){return txt(a.action);});if(acts.length){var done=acts.filter(function(a){return a.status==='مكتمل'||a.status==='مغلق';}).length;out.push(en?'The plan holds '+acts.length+' action'+(acts.length>1?'s':'')+', '+done+' of them completed.':'الخطة فيها '+acts.length+' إجراء، منهم '+done+' مكتمل.');}
-if(txt(st.verify.solved)){var anyVerify=VERIFY.some(function(v){return st.verify.methods[v.key].used;});out.push(en?(st.verify.solved==='نعم'?'The case is recorded as solved'+(anyVerify?', backed by a verification method.':' with no verification method behind it.'):'The case is recorded as not solved yet, which is the honest state until a measure proves it.'):(st.verify.solved==='نعم'?'الحالة مسجلة «تم الحل»'+(anyVerify?'، ومدعومة بأسلوب تحقق.':' من غير أي أسلوب تحقق وراها.'):'الحالة مسجلة إنها لسه ما اتحلتش، وده الوضع الأمين لحد ما مؤشر يثبت غير كده.'));}
-return out;}
-function example(){var st=blank();st.caseNo='H-001';st.title='ارتفاع مرتجعات عبوة 500 مل من خط التعبئة 2';st.dept='الجودة — خط التعبئة 2';st.reporter='مشرف الوردية الصباحية';st.firstSeen='2026-11-03';st.repeat='yes';st.repeatEvery='3–4 مرات في الشهر';st.impact=4;st.type='شكوى عميل';st.priority='عالية';st.owner='مسؤول الجودة';st.dueDate='2026-12-30';st.language.said='الناس مهملة، والباقي مش بإيدينا ومفيش حل.';st.language.corrected='إيه في الإجراء اللي بيخلي ضبط السيل سهل يتحرك أثناء التشغيل؟';st.language.resolved={'مفيش حل':true,'مش بإيدينا':true,'الناس مهملة':true};st.problem={what:'عبوات 500 مل بتوصل للعميل بسيل مش مضبوط، وبترجع',where:'خط التعبئة 2 — ماكينة السيل الدوارة',when:'الوردية الليلية، من أول نوفمبر',howOften:'3–4 مرات في الشهر، بمعدل 240 عبوة في المرة',effect:'مرتجعات وشكاوى، وإعادة تشغيل للدفعة',effectValue:'38000'};st.process=[{step:'تغذية العبوات',owner:'عامل التغذية',time:'—',notes:''},{step:'الملء',owner:'مشرف الخط',time:'—',notes:''},{step:'ضبط السيل',owner:'فني الصيانة',time:'كل 4 ساعات',notes:'نقطة المشكلة'},{step:'الفحص النهائي',owner:'الجودة',time:'عينة كل ساعة',notes:''}];st.processIssue=2;st.causes.people='فني واحد بس على الخط في الليل\nمفيش تدريب على ضبط السيل الجديد';st.causes.equipment='مفتاح الضبط بيفك مع الاهتزاز\nمفيش معايرة دورية';st.causes.methods='إجراء الضبط مكتوب لسيل قديم\nمفيش قائمة تحقق بعد الضبط';st.causes.materials='';st.causes.environment='حرارة الليل بتغيّر لزوجة المادة اللاصقة';st.causes.management='هدف الإنتاج بيتقدّم على الفحص';st.causeImpact={people:3,equipment:4,methods:4,materials:2,environment:3,management:3};st.contrib={people:'فني واحد في الوردية الليلية',doc:'إجراء قديم',staffing:'نقص فني في الليل',comms:'التسليم بين الورديات شفهي',equip:'اهتزاز الماكينة',env:'حرارة الليل',external:'',other:''};st.whys=[{q:'ليه العبوة بتسيل؟',a:'لأن ضبط السيل بيتحرك أثناء التشغيل',type:'أداة',evidence:'240 عبوة في المرة',isRoot:false},{q:'ليه بيتحرك؟',a:'لأن مفتاح الضبط بيفك مع الاهتزاز',type:'أداة',evidence:'فحص 12 ماكينة: 9 فيهم نفس المشكلة',isRoot:false},{q:'ليه المفتاح بيفك؟',a:'لأنه مش مربوط بعزم محدد ومفيش معايرة دورية',type:'نظام',evidence:'سجل الصيانة: آخر معايرة قبل 7 شهور',isRoot:true},{q:'',a:'',type:'نظام',evidence:'',isRoot:false},{q:'',a:'',type:'نظام',evidence:'',isRoot:false}];st.solutions=[{desc:'ربط المفتاح بعزم محدد وإضافة معايرة شهرية',type:'إجراء',impact:5,speed:4,cost:5,risk:5},{desc:'قائمة تحقق بعد كل ضبط يوقع عليها الفني',type:'أداة',impact:4,speed:5,cost:5,risk:4},{desc:'تدريب فنيين الوردية الليلية على الضبط',type:'تدريب',impact:3,speed:3,cost:4,risk:4}];st.chosen=0;st.weights={impact:40,speed:20,cost:20,risk:20};st.actions=[{root:2,action:'شراء مفتاح عزم وربط كل مفاتيح الضبط',owner:'الصيانة',start:'2026-12-01',end:'2026-12-15',status:'مكتمل',applied:'نعم',appliedDate:'2026-12-14',challenges:'توقف ساعة أثناء التركيب'},{root:2,action:'إضافة معايرة شهرية إلى خطة الصيانة الوقائية',owner:'مسؤول الصيانة',start:'2026-12-01',end:'2026-12-20',status:'مكتمل',applied:'نعم',appliedDate:'2026-12-18',challenges:''}];st.pilot={what:'تجربة الضبط بعزم على خط 2 لمدة أسبوعين',scope:'خط التعبئة 2 — وردية ليلية',start:'2026-12-05',end:'2026-12-19',lead:'مسؤول الجودة',team:'الصيانة + الجودة'};st.kpis=[{name:'مرتجعات عبوة 500 مل شهريًا',before:'4',target:'0',source:'تقرير المرتجعات'},{name:'عبوات مسيلة مكتشفة في الفحص',before:'240',target:'20',source:'سجل الفحص'}];st.verify.methods.review={used:true,detail:'مراجعة تقرير المرتجعات شهريًا',result:'صفر مرتجعات في ديسمبر',date:'2026-12-28',owner:'مسؤول الجودة'};st.verify.methods.line={used:true,detail:'فحص عينة كل ساعة',result:'18 عبوة في الشهر بدل 240',date:'2026-12-28',owner:'مشرف الخط'};st.verify.solved='نعم';st.verify.notes='الحالة اتقفلت بعد شهرين متتاليين بلا مرتجعات.';st.spread={similar:'yes',depts:'خط التعبئة 1 و3',proactive:'فحص مفاتيح الضبط في كل الخطوط',training:'تدريب الفنيين على مفتاح العزم',policies:'تحديث إجراء الضبط',lessons:'المعايرة الدورية كانت البند الغايب، مش انتباه الفني.'};st.institution.sop={owner:'مسؤول الجودة',date:'2026-12-20',done:true};st.institution.checklist={owner:'مشرف الخط',date:'2026-12-22',done:true};st.institution.training={owner:'الموارد البشرية',date:'2027-01-10',done:false};st.institution.system={owner:'',date:'',done:false};return st;}
-var api={BLOCKED:BLOCKED,TYPES:TYPES,TYPES_EN:TYPES_EN,PRIORITIES:PRIORITIES,PRIORITIES_EN:PRIORITIES_EN,WHY_TYPES:WHY_TYPES,WHY_TYPES_EN:WHY_TYPES_EN,SOL_TYPES:SOL_TYPES,SOL_TYPES_EN:SOL_TYPES_EN,ACT_STATUS:ACT_STATUS,ACT_STATUS_EN:ACT_STATUS_EN,IMPACT_LEVELS:IMPACT_LEVELS,IMPACT_LEVELS_EN:IMPACT_LEVELS_EN,FISH:FISH,CONTRIB:CONTRIB,VERIFY:VERIFY,INSTITUTION:INSTITUTION,WEIGHTS:WEIGHTS,STAGES:STAGES,blank:blank,example:example,num:num,round:round,txt:txt,lintLanguage:lintLanguage,blameIn:blameIn,unresolvedBlocked:unresolvedBlocked,scoreSolutions:scoreSolutions,rankSolutions:rankSolutions,weightSensitivity:weightSensitivity,roots:roots,progress:progress,validate:validate,diagnose:diagnose};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PathCore=api;})(typeof window!=='undefined'?window:globalThis);
+/*!
+ * path-core.js — problem-solving path engine (lab-path)
+ * Pure functions, no DOM: window.PathCore / module.exports.
+ *
+ * Nine steps, each with the fields that make it a step and not a note:
+ * capture · define · map · causes · roots · solutions · plan · verify · close.
+ * The engine scores completion (weighted), ranks causes by frequency x impact,
+ * scores a weighted decision matrix, and runs the before/after comparison
+ * (Welch t, mean-difference interval, Cp/Cpk before and after).
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.PathCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var STEPS = [
+    { key: 'capture', w: 8, ar: 'الالتقاط', en: 'Capture', req: ['problem', 'where', 'when'] },
+    { key: 'define', w: 12, ar: 'التعريف', en: 'Define', req: ['statement', 'metric', 'target'] },
+    { key: 'map', w: 10, ar: 'الخريطة', en: 'Map', req: ['flow'] },
+    { key: 'causes', w: 12, ar: 'الأسباب', en: 'Causes', req: ['causes'] },
+    { key: 'roots', w: 14, ar: 'الجذور', en: 'Roots', req: ['root', 'evidence'] },
+    { key: 'solutions', w: 14, ar: 'الحلول', en: 'Solutions', req: ['solutions'] },
+    { key: 'plan', w: 10, ar: 'الخطة', en: 'Plan', req: ['owner', 'due'] },
+    { key: 'verify', w: 12, ar: 'التحقق', en: 'Verify', req: ['before', 'after'] },
+    { key: 'close', w: 8, ar: 'الإغلاق', en: 'Close', req: ['result'] }
+  ];
+
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; }
+  function mean(a) { return a.length ? a.reduce(function (s, v) { return s + v; }, 0) / a.length : NaN; }
+  function sd(a) {
+    if (a.length < 2) return NaN;
+    var m = mean(a);
+    return Math.sqrt(a.reduce(function (s, v) { return s + (v - m) * (v - m); }, 0) / (a.length - 1));
+  }
+  function parseList(v) {
+    if (Array.isArray(v)) return v.map(num).filter(isFinite);
+    return String(v || '').split(/[\s,;]+/).map(num).filter(isFinite);
+  }
+  function filled(v) {
+    if (v === null || v === undefined) return false;
+    if (Array.isArray(v)) return v.length > 0;
+    return String(v).trim().length > 0;
+  }
+
+  function completion(state) {
+    state = state || {};
+    var total = 0, got = 0;
+    var steps = STEPS.map(function (s) {
+      var have = s.req.filter(function (k) { return filled(state[k]); }).length;
+      total += s.w;
+      got += s.w * (have / s.req.length);
+      return { key: s.key, ar: s.ar, en: s.en, w: s.w, have: have, need: s.req.length, done: have === s.req.length };
+    });
+    return { steps: steps, pct: total ? got / total : 0, closed: steps.every(function (s) { return s.done; }) };
+  }
+
+  function causes(list) {
+    var rows = (list || []).map(function (c, i) {
+      var fq = num(c.freq), im = num(c.impact);
+      return { i: i, name: String(c.name || '').trim(), freq: isFinite(fq) ? fq : 0, impact: isFinite(im) ? im : 0 };
+    }).filter(function (r) { return r.name; });
+    rows.forEach(function (r) { r.score = r.freq * r.impact; });
+    rows.sort(function (a, b) { return b.score - a.score; });
+    var tot = rows.reduce(function (a, r) { return a + r.score; }, 0), cum = 0;
+    rows.forEach(function (r) { r.share = tot > 0 ? r.score / tot : 0; cum += r.share; r.cum = cum; });
+    return { rows: rows, total: tot, top: rows[0] || null, count80: rows.filter(function (r) { return r.cum <= 0.8; }).length || 1 };
+  }
+
+  function matrix(criteria, solutions) {
+    var crit = (criteria || []).map(function (c) { return { name: c.name, w: Math.max(0, num(c.w) || 0) }; });
+    var wsum = crit.reduce(function (a, c) { return a + c.w; }, 0);
+    crit.forEach(function (c) { c.norm = wsum > 0 ? c.w / wsum : 0; });
+    var sols = (solutions || []).map(function (s) {
+      var scores = crit.map(function (c, i) { return Math.max(0, Math.min(5, num(s.scores && s.scores[i]) || 0)); });
+      var total = scores.reduce(function (a, v, i) { return a + v * crit[i].norm; }, 0);
+      return { name: String(s.name || '').trim() || '—', scores: scores, total: total };
+    });
+    var ranked = sols.slice().sort(function (a, b) { return b.total - a.total; });
+    ranked.forEach(function (r, i) { r.rank = i + 1; });
+    return { criteria: crit, wsum: wsum, rows: ranked, best: ranked[0] || null };
+  }
+
+  /* ---------- Welch t and its interval ---------- */
+  function lgamma(x) {
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var y = x, t = x + 5.5;
+    t -= (x + 0.5) * Math.log(t);
+    var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -t + Math.log(2.5066282746310005 * ser / x);
+  }
+  function betacf(a, b, x) {
+    var MAXIT = 300, EPS = 3e-16, FPMIN = 1e-300;
+    var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    d = 1 / d;
+    var h = d;
+    for (var m = 1; m <= MAXIT; m++) {
+      var m2 = 2 * m;
+      var aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < EPS) break;
+    }
+    return h;
+  }
+  function betai(a, b, x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function tP(t, df) { return betai(df / 2, 0.5, df / (df + t * t)); }
+  function tInv(q, df) {
+    var lo = 0, hi = 300;
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2;
+      if (1 - tP(mid, df) / 2 < q) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function compare(before, after) {
+    var b = parseList(before), a = parseList(after);
+    if (b.length < 2 || a.length < 2) return { ok: false };
+    var mb = mean(b), ma = mean(a), sb = sd(b), sa = sd(a);
+    var vb = sb * sb / b.length, va = sa * sa / a.length, se = Math.sqrt(vb + va);
+    var t = se > 0 ? (ma - mb) / se : NaN;
+    var df = Math.pow(vb + va, 2) / (Math.pow(vb, 2) / (b.length - 1) + Math.pow(va, 2) / (a.length - 1));
+    var p = tP(Math.abs(t), df);
+    var tc = tInv(0.975, df);
+    return {
+      ok: true, nb: b.length, na: a.length, meanBefore: mb, meanAfter: ma, sdB: sb, sdA: sa,
+      diff: ma - mb, se: se, t: t, df: df, p: p, lo: (ma - mb) - tc * se, hi: (ma - mb) + tc * se,
+      significant: p < 0.05
+    };
+  }
+
+  function capability(x, lsl, usl) {
+    var v = parseList(x);
+    if (v.length < 2) return { ok: false };
+    var m = mean(v), s = sd(v);
+    var hasL = isFinite(num(lsl)), hasU = isFinite(num(usl));
+    var cpu = hasU ? (num(usl) - m) / (3 * s) : NaN;
+    var cpl = hasL ? (m - num(lsl)) / (3 * s) : NaN;
+    var cpk = Math.min(isFinite(cpu) ? cpu : Infinity, isFinite(cpl) ? cpl : Infinity);
+    return { ok: true, n: v.length, mean: m, sd: s, cp: (hasL && hasU) ? (num(usl) - num(lsl)) / (6 * s) : NaN, cpu: cpu, cpl: cpl, cpk: isFinite(cpk) ? cpk : NaN };
+  }
+
+  return { STEPS: STEPS, completion: completion, causes: causes, matrix: matrix, compare: compare,
+    capability: capability, mean: mean, sd: sd, num: num, parseList: parseList, tP: tP, tInv: tInv };
+});

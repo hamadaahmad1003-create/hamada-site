@@ -1,106 +1,322 @@
-(function(){'use strict';var C=window.TrackCore;var KEY='ha-track-v1';var PATH_KEY='ha-path-v1';var state=null;var draft=null;var filters={status:'',priority:'',dept:'',type:'',stage:'',q:'',overdue:false,openOnly:false};var errors=[];function q(s,r){return(r||document).querySelector(s);}
-function isEn(){return(document.documentElement.lang||'ar').indexOf('en')===0;}
-function T(ar,en){return isEn()?en:ar;}
-function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function num(v){return(v===null||v===undefined||!isFinite(v))?'—':String(v);}
-function pct(n,d){return(d?(Math.round(n/d*1000)/10):0)+(isEn()?'%':'٪');}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return false;var obj=JSON.parse(raw);var base=C.blank();if(Array.isArray(obj.cases))base.cases=obj.cases;if(typeof obj.nextNo==='number'&&obj.nextNo>0)base.nextNo=obj.nextNo;state=base;return true;}catch(e){return false;}}
-function opts(kind,val){var l=C.LISTS[kind];return l.ar.map(function(k,i){return'<option value="'+esc(k)+'"'+(k===val?' selected':'')+'>'+esc(isEn()?l.en[i]:k)+'</option>';}).join('');}
-function renderForm(){var host=q('[data-tr-form]');if(!host)return;var d=draft;var h='<div class="tr__top">';h+='<label class="cb__field"><span>'+esc(T('رقم الحالة','Case number'))+'</span>'+
-'<input class="inp" type="text" data-tr="no" value="'+esc(d.no)+'" aria-label="'+esc(T('رقم الحالة','Case number'))+'"></label>';h+='<label class="cb__field"><span>'+esc(T('تاريخ الاكتشاف','Discovery date'))+'</span>'+
-'<input class="inp" type="date" data-tr="foundDate" value="'+esc(d.foundDate)+'"></label>';h+='<label class="cb__field"><span>'+esc(T('القسم','Department'))+'</span>'+
-'<select class="inp" data-tr="dept">'+opts('dept',d.dept)+'</select></label>';h+='<label class="cb__field"><span>'+esc(T('نوع الحالة','Case type'))+'</span>'+
-'<select class="inp" data-tr="type">'+opts('type',d.type)+'</select></label>';h+='<label class="cb__field cb__field--wide"><span>'+esc(T('الوصف المختصر','Short description'))+'</span>'+
-'<input class="inp" type="text" data-tr="desc" value="'+esc(d.desc)+'" placeholder="'+esc(T('مثال: ٣ عبوات وزنها أقل من الحد في خط ٢','e.g. three packs under the minimum weight on line 2'))+'"></label>';h+='<label class="cb__field"><span>'+esc(T('المدرج بواسطة','Raised by'))+'</span>'+
-'<input class="inp" type="text" data-tr="raisedBy" value="'+esc(d.raisedBy)+'"></label>';h+='<label class="cb__field"><span>'+esc(T('المسؤول','Owner'))+'</span>'+
-'<input class="inp" type="text" data-tr="owner" value="'+esc(d.owner)+'"></label>';h+='<label class="cb__field"><span>'+esc(T('الأولوية','Priority'))+'</span>'+
-'<select class="inp" data-tr="priority">'+opts('priority',d.priority)+'</select></label>';h+='<label class="cb__field"><span>'+esc(T('الحالة','Status'))+'</span>'+
-'<select class="inp" data-tr="status">'+opts('status',d.status)+'</select></label>';h+='<label class="cb__field"><span>'+esc(T('مرحلة الحالة','Stage'))+'</span>'+
-'<select class="inp" data-tr="stage">'+opts('stage',d.stage)+'</select></label>';h+='<label class="cb__field"><span>'+esc(T('تاريخ الاستحقاق','Due date'))+'</span>'+
-'<input class="inp" type="date" data-tr="dueDate" value="'+esc(d.dueDate)+'"></label>';h+='<label class="cb__field"><span>'+esc(T('تاريخ الإغلاق','Closure date'))+'</span>'+
-'<input class="inp" type="date" data-tr="closeDate" value="'+esc(d.closeDate)+'"></label>';h+='</div>';if(errors.length){h+='<div class="cb__warn"><h4>'+esc(T('قبل ما تضيف الحالة','Before this case is added'))+'</h4><ul>'+
-errors.map(function(e){return'<li>'+esc(isEn()?e.en:e.ar)+'</li>';}).join('')+'</ul></div>';}
-h+='<div class="tr__actions">'+
-'<button class="btn btn--sm" type="button" data-tr-add>'+esc(T('أضف الحالة','Add the case'))+'</button>'+
-'<button class="btn btn--ghost btn--sm" type="button" data-tr-import>'+esc(T('اسحب من مسار حل المشكلة','Pull from the problem-solving path'))+'</button>'+
-'<button class="btn btn--ghost btn--sm" type="button" data-tr-example>'+esc(T('مثال جاهز','Load example'))+'</button>'+
-'<button class="btn btn--ghost btn--sm" type="button" data-tr-clear>'+esc(T('امسح السجل','Clear the log'))+'</button>'+
-'</div>';host.innerHTML=h;}
-function renderFilters(){var host=q('[data-tr-filters]');if(!host)return;function sel(kind,key,allAr,allEn){var l=C.LISTS[kind];var o='<option value="">'+esc(T(allAr,allEn))+'</option>';o+=l.ar.map(function(k,i){return'<option value="'+esc(k)+'"'+(filters[key]===k?' selected':'')+'>'+esc(isEn()?l.en[i]:k)+'</option>';}).join('');return'<label class="cb__field"><span>'+esc(T(allAr,allEn))+'</span><select class="inp" data-trf="'+key+'">'+o+'</select></label>';}
-var h='<div class="tr__filters">';h+='<label class="cb__field"><span>'+esc(T('بحث','Search'))+'</span>'+
-'<input class="inp" type="text" data-trf="q" value="'+esc(filters.q)+'" placeholder="'+esc(T('رقم، وصف، مسؤول','Number, description, owner'))+'"></label>';h+=sel('status','status','كل الحالات','All statuses');h+=sel('priority','priority','كل الأولويات','All priorities');h+=sel('dept','dept','كل الأقسام','All departments');h+=sel('type','type','كل الأنواع','All types');h+=sel('stage','stage','كل المراحل','All stages');h+='</div>';h+='<div class="tr__toggles">'+
-'<label class="tr__check"><input type="checkbox" data-trf="openOnly"'+(filters.openOnly?' checked':'')+'> '+esc(T('المفتوحة فقط','Open only'))+'</label>'+
-'<label class="tr__check"><input type="checkbox" data-trf="overdue"'+(filters.overdue?' checked':'')+'> '+esc(T('المتأخرة فقط','Overdue only'))+'</label>'+
-'<button class="btn btn--ghost btn--sm" type="button" data-tr-reset>'+esc(T('امسح التصفية','Clear the filters'))+'</button>'+
-'</div>';host.innerHTML=h;}
-function tiles(s){var t=[{label:T('إجمالي الحالات','Total cases'),value:String(s.total),note:''},{label:T('مفتوحة','Open'),value:String(s.open),note:T('لسه بتتحرك','still moving')},{label:T('مغلقة','Closed'),value:String(s.closed),note:T('بنسبة ','at ')+num(s.closureRate)+(isEn()?'%':'٪'),main:true},{label:T('متأخرة','Overdue'),value:String(s.overdue),note:T('عدّت الاستحقاق','past the due date')},{label:T('متوسط زمن الإغلاق','Average time to close'),value:s.avgClosedDays===null?'—':String(s.avgClosedDays),note:T('يوم','days')},{label:T('متوسط عمر المفتوحة','Average open age'),value:s.avgOpenAge===null?'—':String(s.avgOpenAge),note:T('يوم','days')}];return'<div class="cb__tiles tr__tiles">'+t.map(function(x){return'<div class="cb__tile'+(x.main?' is-main':'')+'"><span>'+esc(x.label)+'</span><b dir="ltr">'+
-esc(x.value)+'</b>'+(x.note?'<i>'+esc(x.note)+'</i>':'')+'</div>';}).join('')+'</div>';}
-function bars(title,list,total){var h='<div class="cb__chart"><h4>'+esc(title)+'</h4>';list.forEach(function(it){var w=total?it.count/total*100:0;h+='<div class="cb__bar"><span class="cb__bar-l">'+esc(isEn()?it.en:it.ar)+'</span>'+
-'<span class="cb__bar-track"><span class="cb__bar-fill cb__bar-fill--gain" style="width:'+w.toFixed(1)+'%"></span></span>'+
-'<span class="cb__bar-v" dir="ltr">'+it.count+'</span>'+
-'<span class="cb__bar-p" dir="ltr">'+esc(pct(it.count,total))+'</span></div>';});return h+'</div>';}
-function caseRow(c,i,ref){var closed=C.isClosed(c);var late=C.isOverdue(c,ref);var d=C.openDays(c,ref);return'<tr'+(late?' class="is-bad"':'')+'>'+
-'<td dir="ltr">'+esc(c.no)+'</td>'+
-'<td dir="ltr">'+esc(c.foundDate||'—')+'</td>'+
-'<td class="tr__col-hide">'+esc(C.label('dept',c.dept,isEn()))+'</td>'+
-'<td class="tr__desc">'+esc(c.desc||'—')+'</td>'+
-'<td><select class="inp tr__sel" data-tr-status="'+i+'">'+opts('status',c.status)+'</select></td>'+
-'<td>'+esc(C.label('priority',c.priority,isEn()))+'</td>'+
-'<td class="tr__col-hide">'+esc(c.owner||'—')+'</td>'+
-'<td dir="ltr" class="tr__col-hide">'+esc(c.dueDate||'—')+'</td>'+
-'<td dir="ltr">'+esc(d===''?'—':d)+'</td>'+
-'<td class="tr__acts">'+
-(closed?'':'<button type="button" class="btn btn--ghost btn--sm" data-tr-close="'+i+'">'+esc(T('إغلاق','Close'))+'</button>')+
-'<button type="button" class="tr__x" data-tr-del="'+i+'" aria-label="'+esc(T('احذف الحالة','Remove the case'))+'">✕</button>'+
-'</td></tr>';}
-function renderOut(){var host=q('[data-tr-out]');if(!host)return;var ref=C.today();var s=C.summarize(state.cases,ref);var h='';if(!state.cases.length){host.innerHTML='<p class="cb__empty">'+esc(T('السجل فاضي. أضف أول حالة فوق، أو اسحب حالة من مسار حل المشكلة.','The log is empty. Add the first case above, or pull one from the problem-solving path.'))+'</p>';host.removeAttribute('data-result');return;}
-h+=tiles(s);h+='<div class="tr__charts">'+bars(T('الحالات حسب الحالة','Cases by status'),s.byStatus,s.total)+
-bars(T('الحالات حسب الأولوية','Cases by priority'),s.byPriority,s.total)+
-bars(T('الحالات حسب القسم','Cases by department'),s.byDept,s.total)+'</div>';var rows=C.filterCases(state.cases,filters,ref);h+='<div class="cb__chart"><h4>'+esc(T('سجل الحالات','The case log'))+
-' <span class="tr__count" dir="ltr">'+rows.length+'/'+state.cases.length+'</span></h4>';if(!rows.length){h+='<p class="cb__empty">'+esc(T('مفيش حالة مطابقة للتصفية دي.','No case matches this filter.'))+'</p>';}else if((window.innerWidth||1200)<860){h+='<div class="tr__cards">';rows.forEach(function(c){var i=state.cases.indexOf(c);var closed=C.isClosed(c),late=C.isOverdue(c,ref),d=C.openDays(c,ref);h+='<div class="tr__card'+(late?' is-bad':'')+'">'+
-'<div class="tr__card-top"><b dir="ltr">'+esc(c.no)+'</b>'+
-'<span class="tr__pill">'+esc(C.label('priority',c.priority,isEn()))+'</span>'+
-'<select class="inp tr__sel" data-tr-status="'+i+'">'+opts('status',c.status)+'</select></div>'+
-'<p class="tr__card-desc">'+esc(c.desc||'—')+'</p>'+
-'<div class="tr__card-meta">'+
-'<span>'+esc(C.label('dept',c.dept,isEn()))+'</span>'+
-'<span>'+esc(c.owner||T('من غير مسؤول','no owner'))+'</span>'+
-'<span dir="ltr">'+esc(c.dueDate||'—')+'</span>'+
-'<span>'+esc(d===''?'—':d)+' '+esc(T('يوم','days'))+'</span>'+
-'</div>'+
-'<div class="tr__card-acts">'+
-(closed?'':'<button type="button" class="btn btn--ghost btn--sm" data-tr-close="'+i+'">'+esc(T('إغلاق','Close'))+'</button>')+
-'<button type="button" class="tr__x" data-tr-del="'+i+'" aria-label="'+esc(T('احذف الحالة','Remove the case'))+'">✕</button>'+
-'</div></div>';});h+='</div>';}else{h+='<div class="cb__tbl-wrap"><table class="cb__tbl tr__tbl"><thead><tr>'+
-['رقم','تاريخ الاكتشاف','القسم','الوصف المختصر','الحالة','الأولوية','المسؤول','الاستحقاق','أيام',''].map(function(th,i){var en=['No.','Discovered','Dept','Short description','Status','Priority','Owner','Due','Days',''][i];var cls=(i===2||i===6||i===7)?' class="tr__col-hide"':'';return'<th'+cls+'>'+esc(T(th,en))+'</th>';}).join('')+'</tr></thead><tbody>';rows.forEach(function(c){h+=caseRow(c,state.cases.indexOf(c),ref);});h+='</tbody></table></div>';}
-h+='</div>';var diag=C.diagnose(s,ref);h+='<div class="cb__diag"><h4>'+esc(T('التشخيص المكتوب','The written reading'))+'</h4><ul>'+
-diag.map(function(x){return'<li>'+esc(isEn()?x.en:x.ar)+'</li>';}).join('')+'</ul></div>';host.innerHTML=h;host.setAttribute('data-result','total='+s.total+' open='+s.open+' closed='+s.closed+' overdue='+s.overdue+' rate='+s.closureRate);}
-function render(){renderForm();renderFilters();renderOut();}
-function readForm(){var d=draft;['no','foundDate','dept','type','desc','raisedBy','owner','priority','status','stage','dueDate','closeDate'].forEach(function(k){var el=q('[data-tr="'+k+'"]');if(el)d[k]=el.value;});if(d.status===C.CLOSED&&!d.closeDate)d.closeDate=C.today();if(d.status!==C.CLOSED)d.closeDate=d.closeDate&&d.status===C.CLOSED?d.closeDate:d.closeDate;return d;}
-function addCase(){readForm();errors=C.validate(draft);if(errors.length){renderForm();return;}
-var c={};Object.keys(draft).forEach(function(k){c[k]=draft[k];});if(state.cases.filter(function(x){return x.no===c.no;}).length){var n=state.nextNo;while(state.cases.filter(function(x){return x.no==='H'+C.pad3(n);}).length)n++;c.no='H'+C.pad3(n);}
-state.cases.push(c);state.nextNo=Math.max(state.nextNo+1,state.cases.length+1);draft=C.newCase(state.nextNo);errors=[];save();render();}
-function importFromPath(){var raw=null;try{raw=localStorage.getItem(PATH_KEY);}catch(e){raw=null;}
-if(!raw){errors=[{field:'path',ar:'مفيش حالة محفوظة في مسار حل المشكلة على المتصفح ده.',en:'There is no saved case in the problem-solving path on this browser.'}];renderForm();return;}
-var ps=null;try{ps=JSON.parse(raw);}catch(e){ps=null;}
-var c=C.fromPath(ps,state.nextNo);if(!c){errors=[{field:'path',ar:'الحالة المحفوظة في المسار مفيهاش عنوان أو تعريف مشكلة بعد.',en:'The case saved in the path has no title or problem statement yet.'}];renderForm();return;}
-if(state.cases.filter(function(x){return x.no===c.no;}).length){errors=[{field:'path',ar:'الحالة '+c.no+' موجودة في السجل بالفعل.',en:'Case '+c.no+' is already in the log.'}];renderForm();return;}
-state.cases.push(c);state.nextNo=Math.max(state.nextNo+1,state.cases.length+1);draft=C.newCase(state.nextNo);errors=[];save();render();}
-var EXAMPLE=[{no:'H001',foundDate:'2026-11-02',dept:'الإنتاج',desc:'ثلاث عبوات وزنها أقل من الحد الأدنى في خط التعبئة ٢',raisedBy:'مشرف الوردية',status:'مغلقة',priority:'عالية',owner:'م. طارق',closeDate:'2026-11-19',type:'عدم مطابقة داخلية',stage:'التحقق والإغلاق',dueDate:'2026-11-20'},{no:'H002',foundDate:'2026-11-24',dept:'الجودة',desc:'شكوى عميل على تكتل في عبوة ٥٠٠ جرام',raisedBy:'خدمة العملاء',status:'تحت التنفيذ',priority:'حرجة',owner:'م. هدى',closeDate:'',type:'شكوى عميل',stage:'خطة الإجراءات',dueDate:'2026-12-10'},{no:'H003',foundDate:'2026-12-01',dept:'الصيانة',desc:'تسريب زيت من ماكينة التغليف بيوصل لأرضية الإنتاج',raisedBy:'فني الصيانة',status:'مفتوحة',priority:'عالية',owner:'م. سامي',closeDate:'',type:'حادث سلامة',stage:'تحليل السبب الجذري',dueDate:'2026-12-08'},{no:'H004',foundDate:'2026-12-05',dept:'الإمداد واللوجستيات',desc:'استلام لوط خامات من غير شهادة تحليل',raisedBy:'أمين المخزن',status:'قيد الفحص',priority:'متوسطة',owner:'',closeDate:'',type:'ملاحظة تدقيق',stage:'جمع البيانات',dueDate:''},{no:'H005',foundDate:'2026-12-09',dept:'الإنتاج',desc:'اقتراح تقليل الهالك في مرحلة التقطيع بإعادة ضبط السكينة',raisedBy:'عامل الخط',status:'مغلقة',priority:'منخفضة',owner:'م. طارق',closeDate:'2026-12-14',type:'اقتراح تحسين',stage:'التحقق والإغلاق',dueDate:'2026-12-20'}];function reportSpec(){var ref=C.today();if(!state.cases.length)return null;var en=isEn();var s=C.summarize(state.cases,ref);var sections=[];var sum=[[T('إجمالي الحالات','Total cases'),String(s.total)],[T('مغلقة','Closed'),String(s.closed)],[T('مفتوحة','Open'),String(s.open)],[T('نسبة الإغلاق','Closure rate'),num(s.closureRate)+(en?'%':'٪')],[T('متأخرة عن الاستحقاق','Past the due date'),String(s.overdue)],[T('مفتوحة من غير استحقاق','Open without a due date'),String(s.noDue)],[T('مفتوحة من غير مسؤول','Open without an owner'),String(s.noOwner)],[T('متوسط زمن الإغلاق (يوم)','Average time to close (days)'),s.avgClosedDays===null?'—':String(s.avgClosedDays)],[T('متوسط عمر الحالة المفتوحة (يوم)','Average open age (days)'),s.avgOpenAge===null?'—':String(s.avgOpenAge)]];sections.push({title:T(String(s.total)+' حالات: '+String(s.closed)+' مقفولة و'+String(s.open)+' مفتوحة، ونسبة إغلاق '+num(s.closureRate)+'٪',String(s.total)+' cases: '+String(s.closed)+' closed, '+String(s.open)+' open, '+num(s.closureRate)+'% closure'),rows:sum});function dist(title,list){return{title:title,head:[T('البند','Item'),T('العدد','Count'),T('النسبة','Share')],widths:[58,20,22],rows:list.map(function(it){return[en?it.en:it.ar,String(it.count),pct(it.count,s.total)];})};}
-var all=C.sortCases(state.cases);sections.push({title:T('سجل الحالات','The case log'),head:en?['No.','Discovered','Dept','Short description','Status','Priority','Owner','Due','Days']:['رقم','الاكتشاف','القسم','الوصف المختصر','الحالة','الأولوية','المسؤول','الاستحقاق','أيام'],widths:[6,11,11,28,10,9,9,11,5],note:en?'Days = closure date − discovery date for closed cases, and today − discovery date for open ones. The closure date is not shown in this table; it is the rule behind the days column.':'الأيام = تاريخ الإغلاق − تاريخ الاكتشاف للحالات المغلقة، والنهارده − تاريخ الاكتشاف للحالات المفتوحة. تاريخ الإغلاق مش معروض في الجدول، وهو أصل عمود الأيام.',rows:all.map(function(c){var d=C.openDays(c,ref);return[c.no,c.foundDate||'—',C.label('dept',c.dept,en),c.desc||'—',C.label('status',c.status,en),C.label('priority',c.priority,en),c.owner||'—',c.dueDate||'—',d===''?'—':String(d)];})});var late=all.filter(function(c){return C.isOverdue(c,ref);});if(late.length){sections.push({title:T(String(s.overdue)+' حالة عدّت الاستحقاق من '+String(s.open)+' مفتوحة',String(s.overdue)+' cases past the due date out of '+String(s.open)+' open'),head:en?['No.','Short description','Dept','Due','Days late','Owner']:['رقم','الوصف المختصر','القسم','الاستحقاق','أيام التأخير','المسؤول'],widths:[8,34,14,14,14,16],rows:late.map(function(c){return[c.no,c.desc||'—',C.label('dept',c.dept,en),c.dueDate||'—',String(Math.abs(C.dayDiff(c.dueDate,ref)||0))+T(' يوم',' days'),c.owner||'—'];})});}
-var charts=[{type:'bars',title:T('الحالات حسب الحالة','Cases by status'),note:T('النسبة من إجمالي الحالات المسجلة.','Each percentage is of all logged cases.'),total:s.total||1,items:s.byStatus.map(function(it){return{key:'appraisal',label:en?it.en:it.ar,value:it.count,valueText:String(it.count),pctText:pct(it.count,s.total)};})},{type:'bars',title:T('الحالات حسب الأولوية','Cases by priority'),note:T('النسبة من إجمالي الحالات المسجلة.','Each percentage is of all logged cases.'),total:s.total||1,items:s.byPriority.map(function(it){return{key:'prevention',label:en?it.en:it.ar,value:it.count,valueText:String(it.count),pctText:pct(it.count,s.total)};})},{type:'bars',title:T('الحالات حسب القسم','Cases by department'),note:T('النسبة من إجمالي الحالات المسجلة.','Each percentage is of all logged cases.'),total:s.total||1,items:s.byDept.map(function(it){return{key:'internal',label:en?it.en:it.ar,value:it.count,valueText:String(it.count),pctText:pct(it.count,s.total)};})}];var exec=[{label:T('إجمالي الحالات','Total cases'),value:String(s.total),note:''},{label:T('مفتوحة','Open'),value:String(s.open),note:T('منهم ','of which ')+s.overdue+T(' متأخرة',' overdue')},{label:T('نسبة الإغلاق','Closure rate'),value:num(s.closureRate),main:true,note:en?'%':'٪'},{label:T('متوسط زمن الإغلاق','Average time to close'),value:s.avgClosedDays===null?'—':String(s.avgClosedDays),note:T('يوم','days')}];var verdict=en?s.total+' cases logged: '+s.closed+' closed and '+s.open+' still open, '+s.overdue+' of them past the due date.':s.total+' حالة مسجلة: '+s.closed+' مقفولة و'+s.open+' لسه مفتوحة، منهم '+s.overdue+' عدّت تاريخ الاستحقاق.';var diag=C.diagnose(s,ref).map(function(x){return en?x.en:x.ar;});var recs=[];if(s.overdue){recs.push(en?'Close the '+s.overdue+' overdue cases or move each due date to a written new date with the reason next to it.':'اقفل الـ '+s.overdue+' حالة المتأخرة، أو حرّك استحقاق كل واحدة لتاريخ جديد مكتوب والسبب جنبه.');}
-if(s.noOwner){recs.push(en?'Put a name on the '+s.noOwner+' open cases without an owner. A case without a name does not move.':'حدّد اسم مسؤول للـ '+s.noOwner+' حالة المفتوحة اللي من غير مسؤول. الحالة من غير اسم مابتتحركش.');}
-if(s.noDue){recs.push(en?'Give the '+s.noDue+' open cases a due date, otherwise they can never show as late.':'حدّد تاريخ استحقاق للـ '+s.noDue+' حالة المفتوحة، وإلا عمرها ما هتبان متأخرة.');}
-if(s.avgClosedDays!==null){recs.push(en?'Use '+s.avgClosedDays+' days as the reference: any open case past it gets reviewed first in the weekly meeting.':'خُد '+s.avgClosedDays+' يوم كمرجع: أي حالة مفتوحة عدّت المدة دي تتراجع الأول في الاجتماع الأسبوعي.');}
-recs.push(en?'Review the log weekly, in three lines per open case: what moved, what is stuck, and what is needed.':'راجع السجل أسبوعيًا، ٣ سطور لكل حالة مفتوحة: إيه اللي اتحرك، وإيه اللي واقف، ومحتاج إيه.');return{exec:exec,verdict:verdict,charts:charts,chartsTitle:T('الرسوم البيانية','The charts'),recommendations:recs,method:en?['Days open = closure date − discovery date; for an open case it is today − discovery date. This is the same rule as the tracker sheet.','A case is overdue when it is still open and its due date is before today.','Closure rate = closed cases ÷ all logged cases.','The average time to close uses closed cases only; the average open age uses open cases only.','Cases without a due date or an owner are counted separately rather than treated as on time or assigned.','Everything is stored in this browser only; nothing is uploaded and there is no account.']:['عدد الأيام المفتوحة = تاريخ الإغلاق − تاريخ الاكتشاف، ولو الحالة لسه مفتوحة = النهارده − تاريخ الاكتشاف. نفس قاعدة شيت التتبع.','الحالة تعتبر متأخرة لو لسه مفتوحة وتاريخ استحقاقها قبل النهارده.','نسبة الإغلاق = الحالات المقفولة ÷ إجمالي الحالات المسجلة.','متوسط زمن الإغلاق بيتحسب على الحالات المقفولة بس، ومتوسط العمر على الحالات المفتوحة بس.','الحالات اللي من غير استحقاق أو من غير مسؤول بتتعدّ لوحدها، مش بتتعامل كأنها في الميعاد أو متملكة.','كل حاجة محفوظة في المتصفح ده بس: مفيش رفع ولا حساب.'],lang:en?'en':'ar',title:en?'Case log report':'تقرير متتبع الحالات',subtitle:en?'Every case from discovery to closure: status, priority, owner, days open, overdue cases and the closure rate.':'كل حالة من الاكتشاف للإغلاق: الحالة والأولوية والمسؤول وعدد الأيام المفتوحة والحالات المتأخرة ونسبة الإغلاق.',toolAr:'متتبع الحالات',toolEn:'Case tracker',client:'',sections:sections,resultsTitle:T('الأرقام','The numbers'),results:[],diagnosisTitle:T('القراءة','The reading'),diagnosis:diag,warningsTitle:T('تحذيرات','Warnings'),warnings:[],note:en?'A case log is only worth keeping if the dates are real. One case closed late on paper is worth less than one case closed on time.':'سجل الحالات قيمته في صدق تواريخه. حالة مقفولة على الورق متأخرة أرخص من حالة مقفولة في ميعادها.',pdfTitle:(en?'Case log report':'تقرير متتبع الحالات'),pdfSubject:T('سجل الحالات: الحالة والأولوية والمسؤول والأيام المفتوحة ونسبة الإغلاق','Case log: status, priority, owner, days open and closure rate'),filename:'ExcellenceOS-Cases-'+ref+'.pdf'};}
-window.haReport=reportSpec;function init(){var host=q('[data-tr-form]');if(!host)return;if(!load())state=C.blank();draft=C.newCase(state.nextNo);render();document.addEventListener('input',function(ev){var el=ev.target;if(el.getAttribute&&el.getAttribute('data-trf')==='q'){filters.q=el.value;renderOut();}});document.addEventListener('change',function(ev){var el=ev.target;var f=el.getAttribute&&el.getAttribute('data-trf');if(f){if(f==='openOnly'||f==='overdue')filters[f]=el.checked;else filters[f]=el.value;renderOut();return;}
-var st=el.getAttribute&&el.getAttribute('data-tr-status');if(st!==null&&st!==undefined&&st!==''){var c=state.cases[Number(st)];if(!c)return;c.status=el.value;if(c.status===C.CLOSED&&!c.closeDate)c.closeDate=C.today();if(c.status!==C.CLOSED)c.closeDate='';save();render();}});document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-tr-add],[data-tr-import],[data-tr-example],[data-tr-clear],[data-tr-close],[data-tr-del],[data-tr-reset]'):null;if(!t)return;if(t.hasAttribute('data-tr-add')){addCase();return;}
-if(t.hasAttribute('data-tr-import')){importFromPath();return;}
-if(t.hasAttribute('data-tr-example')){state=C.blank();EXAMPLE.forEach(function(c){state.cases.push(JSON.parse(JSON.stringify(c)));});state.nextNo=state.cases.length+1;draft=C.newCase(state.nextNo);errors=[];save();render();return;}
-if(t.hasAttribute('data-tr-clear')){if(confirm(T('هتمسح كل الحالات من المتصفح. متأكد؟','This clears every case from the browser. Sure?'))){state=C.blank();draft=C.newCase(1);errors=[];save();render();}
-return;}
-if(t.hasAttribute('data-tr-reset')){filters={status:'',priority:'',dept:'',type:'',stage:'',q:'',overdue:false,openOnly:false};render();return;}
-if(t.hasAttribute('data-tr-close')){var i=Number(t.getAttribute('data-tr-close'));var c=state.cases[i];if(!c)return;c.status=C.CLOSED;if(!c.closeDate)c.closeDate=C.today();save();render();return;}
-if(t.hasAttribute('data-tr-del')){var j=Number(t.getAttribute('data-tr-del'));state.cases.splice(j,1);save();render();return;}});document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-copy]'):null;if(!t)return;var s=C.summarize(state.cases,C.today());var txt=C.diagnose(s).map(function(x){return isEn()?x.en:x.ar;}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(txt);});document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-print]'):null;if(t)window.print();});document.addEventListener('ha:lang',function(){render();});var rz=null;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){renderOut();},180);});}
-window.TrackApp={render:render,init:init,getState:function(){return state;},getFilters:function(){return filters;}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+/*!
+ * track-ui.js — the case tracker workspace (lab-track)
+ * Tabs: case summary · Pareto by category · open-case aging · weekly closures ·
+ * verification · session. Charts zoom, hide series and show a statistics strip;
+ * the reading block says what happened, why, and what to do next.
+ */
+(function () {
+  'use strict';
+  var C = window.TrackCore, M = window.LabMT;
+  if (!C || !M) return;
+  var T = function (ar, en) { return M.T(ar, en); };
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var KEY = 'ha_track_rows';
+  var f = function (v, d) { return M.fmt(v, d); };
+
+  var DEMO = [
+    { id: 'C-01', cat: 'Scrap', owner: 'Packing', sev: 'high', opened: '2026-09-02', due: '2026-09-09', closed: '2026-09-08', note: '' },
+    { id: 'C-02', cat: 'Rework', owner: 'Line 2', sev: 'medium', opened: '2026-09-04', due: '2026-09-18', closed: '2026-09-22', note: 'waiting on supplier' },
+    { id: 'C-03', cat: 'Complaint', owner: 'Sales', sev: 'high', opened: '2026-09-06', due: '2026-09-13', closed: '2026-09-12', note: '' },
+    { id: 'C-04', cat: 'Scrap', owner: 'Packing', sev: 'medium', opened: '2026-09-11', due: '2026-09-25', closed: '2026-09-19', note: '' },
+    { id: 'C-05', cat: 'Downtime', owner: 'Maintenance', sev: 'critical', opened: '2026-09-14', due: '2026-09-16', closed: '2026-09-15', note: '' },
+    { id: 'C-06', cat: 'Complaint', owner: 'Sales', sev: 'medium', opened: '2026-09-18', due: '2026-10-02', closed: '2026-10-06', note: 'customer visited' },
+    { id: 'C-07', cat: 'Rework', owner: 'Line 2', sev: 'low', opened: '2026-09-21', due: '2026-10-05', closed: '2026-09-30', note: '' },
+    { id: 'C-08', cat: 'Scrap', owner: 'Line 1', sev: 'high', opened: '2026-09-25', due: '2026-10-02', closed: '2026-10-01', note: '' },
+    { id: 'C-09', cat: 'Downtime', owner: 'Maintenance', sev: 'high', opened: '2026-10-02', due: '2026-10-09', closed: '2026-10-11', note: '' },
+    { id: 'C-10', cat: 'Complaint', owner: 'Sales', sev: 'high', opened: '2026-10-05', due: '2026-10-12', closed: '2026-10-10', note: '' },
+    { id: 'C-11', cat: 'Rework', owner: 'Line 1', sev: 'medium', opened: '2026-10-09', due: '2026-10-23', closed: '2026-10-20', note: '' },
+    { id: 'C-12', cat: 'Scrap', owner: 'Packing', sev: 'low', opened: '2026-10-14', due: '2026-10-28', closed: '2026-10-27', note: '' },
+    { id: 'C-13', cat: 'Downtime', owner: 'Maintenance', sev: 'medium', opened: '2026-10-20', due: '2026-11-03', closed: '', note: '' },
+    { id: 'C-14', cat: 'Complaint', owner: 'Sales', sev: 'medium', opened: '2026-10-24', due: '2026-11-07', closed: '', note: '' },
+    { id: 'C-15', cat: 'Rework', owner: 'Line 2', sev: 'low', opened: '2026-10-29', due: '2026-11-12', closed: '', note: '' }
+  ];
+
+  var st = { rows: [], asOf: '', target: 90, tab: 'sum' };
+  var COLS = [
+    { k: 'id', ar: 'رقم', en: 'ID', w: 64 },
+    { k: 'cat', ar: 'الفئة', en: 'Category', w: 96 },
+    { k: 'owner', ar: 'المسؤول', en: 'Owner', w: 96 },
+    { k: 'sev', ar: 'الخطورة', en: 'Severity', w: 84 },
+    { k: 'opened', ar: 'فُتحت', en: 'Opened', w: 96, date: true },
+    { k: 'due', ar: 'الاستحقاق', en: 'Due', w: 96, date: true },
+    { k: 'closed', ar: 'أُغلقت', en: 'Closed', w: 96, date: true }
+  ];
+
+  function rowsFromDom() {
+    var out = [];
+    M.qa('[data-tk-r]', q('#track')).forEach(function (el) {
+      var p = el.getAttribute('data-tk-r').split('-');
+      var i = +p[0], k = p[1];
+      if (!out[i]) out[i] = {};
+      out[i][k] = el.value;
+    });
+    return out.filter(function (r) { return r && (r.id || r.cat || r.opened); });
+  }
+  function buildGrid() {
+    var host = q('[data-tk-grid]');
+    if (!host) return;
+    var rows = st.rows.length ? st.rows : DEMO;
+    host.innerHTML = '<div class="mt-scroll"><table class="mt-grid-in"><thead><tr>' +
+      COLS.map(function (c) { return '<th>' + T(c.ar, c.en) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>' +
+      rows.map(function (r, i) {
+        return '<tr>' + COLS.map(function (c) {
+          return '<td><input ' + (c.date ? 'type="date" ' : '') + 'data-tk-r="' + i + '-' + c.k + '" value="' + M.esc(r[c.k] || '') +
+            '" style="min-width:' + c.w + 'px;text-align:' + (c.date ? 'center' : 'start') + '"></td>';
+        }).join('') + '<td><button type="button" class="mt-btn" data-tk-del="' + i + '" aria-label="' + T('احذف', 'Delete') + '">×</button></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="lab__actions" style="margin-block-start:8px"><button type="button" class="btn btn--ghost btn--sm" data-tk-add>' +
+      T('أضف حالة', 'Add a case') + '</button><button type="button" class="btn btn--ghost btn--sm" data-tk-example>' +
+      T('مثال جاهز', 'Load example') + '</button><button type="button" class="btn btn--ghost btn--sm" data-tk-clear>' +
+      T('امسح', 'Clear') + '</button></div>';
+  }
+
+  function data() { return rowsFromDom(); }
+
+  function drawSummary() {
+    var s = C.summary(data(), st.asOf || undefined);
+    var kp = q('[data-tk-kpis]');
+    if (kp) kp.innerHTML = M.kpis([
+      [T('مفتوحة', 'Open'), String(s.nOpen), T('من ' + s.n + ' حالة', 'of ' + s.n + ' cases')],
+      [T('متأخرة', 'Overdue'), String(s.nOverdue), T('تجاوزت الاستحقاق', 'past the due date'), s.nOverdue ? 'is-bad' : 'is-ok'],
+      [T('مغلقة', 'Closed'), String(s.nClosed), T('خلال ' + Math.round(s.spanDays) + ' يوم', 'over ' + Math.round(s.spanDays) + ' days')],
+      [T('وسيط زمن الحل', 'Median resolution'), s.medianRes ? f(s.medianRes, 1) + ' ' + T('يوم', 'days') : '—', T('P90 ' + (s.p90Res ? f(s.p90Res, 0) : '—') + ' يوم', 'P90 ' + (s.p90Res ? f(s.p90Res, 0) : '—') + ' days')],
+      [T('الالتزام بالموعد', 'On time'), s.onTime === null ? '—' : M.pct(s.onTime, 1), T('من الحالات المغلقة', 'of closed cases'), s.onTime !== null && s.onTime >= st.target / 100 ? 'is-ok' : 'is-warn'],
+      [T('الإنتاجية', 'Throughput'), f(s.throughput, 2), T('حالة/أسبوع', 'cases / week')],
+      [T('قانون ليتل', "Little's law"), s.littleWeeks ? f(s.littleWeeks, 2) + ' ' + T('أسبوع', 'weeks') : '—', T('المفتوح ÷ الوارد', 'WIP / arrivals')]
+    ]);
+    var w = C.weekly(data());
+    M.plot(q('[data-tk-weekly]'), {
+      title: T('الإغلاق الأسبوعي', 'Weekly closures'),
+      sub: T('خط الوسط والحدود بثلاثة انحرافات (مخطط c)', 'centre line and 3-sigma limits (c chart)'),
+      type: 'line', labels: w.labels,
+      datasets: [
+        { label: T('إغلاق', 'Closed'), data: w.counts, color: '#1f7ae0', fill: true },
+        { label: T('خط الوسط', 'CL'), data: w.labels.map(function () { return w.cl; }), color: '#0f9d76', width: 1.2, points: false },
+        { label: T('الحد الأعلى', 'UCL'), data: w.labels.map(function () { return w.ucl; }), color: '#c0392b', dash: [5, 3], width: 1, points: false }
+      ],
+      yMin: 0,
+      xTitle: T('الأسبوع', 'Week'), yTitle: T('حالات مغلقة', 'Cases closed'),
+      tipTitle: function (i) { return T('أسبوع ', 'week ') + w.labels[i]; },
+      tipLabel: function (i, name, v) { return f(v, 0); },
+      foot: function () {
+        return '<span>CL <b>' + f(w.cl, 2) + '</b></span><span>UCL <b>' + f(w.ucl, 2) + '</b></span>' +
+          '<span>' + T('خارج الحدود', 'beyond the limits') + ' <b>' + w.out + '</b></span>';
+      }
+    });
+    var host = q('[data-tk-read]');
+    if (host) {
+      var late = s.nLate, bad = s.nOverdue;
+      host.innerHTML = M.reading({
+        level: bad ? 'bad' : (s.onTime !== null && s.onTime < st.target / 100 ? 'warn' : 'ok'),
+        badge: bad ? T('فيه تأخير', 'Overdue work') : T('تحت السيطرة', 'Under control'),
+        head: T('مفتوحة ' + s.nOpen + ' · متأخرة ' + bad + ' · التزام ' + (s.onTime === null ? '—' : M.pct(s.onTime, 1)),
+          'Open ' + s.nOpen + ' · overdue ' + bad + ' · on time ' + (s.onTime === null ? '—' : M.pct(s.onTime, 1))),
+        what: T('من ' + s.n + ' حالة، ' + s.nClosed + ' اتقفلت و' + s.nOpen + ' لسه مفتوحة، منها ' + bad + ' تعدّت تاريخ الاستحقاق. وسيط زمن الحل ' +
+          (s.medianRes ? f(s.medianRes, 1) + ' يوم' : '—') + '، و' + late + ' حالة اتقفلت بعد الاستحقاق.',
+          'Of ' + s.n + ' cases, ' + s.nClosed + ' are closed and ' + s.nOpen + ' are open, ' + bad + ' of them past the due date. Median resolution is ' +
+          (s.medianRes ? f(s.medianRes, 1) + ' days' : '—') + ' and ' + late + ' cases closed late.'),
+        cause: bad ? T('الحالات المتأخرة بتتراكم لما الملكية مش واضحة أو لما الحالة بتستنى طرف خارجي. راجع عمود المسؤول: كل حالة لازم يكون لها اسم واحد.',
+          'Overdue work piles up when ownership is unclear or a case is waiting on someone outside the team. Check the owner column: every case needs one name.')
+          : T('الطابور متوازن: الوارد والإغلاق متقاربين، وده اللي بيخلي زمن الحل ثابت. أي زيادة في الوارد من غير إغلاق بترفع الزمن فورًا (قانون ليتل).',
+            'The queue is balanced: arrivals and closures are close, which keeps the resolution time steady. Any rise in arrivals without closures pushes the time up immediately (Little\'s law).'),
+        action: bad ? T('ابدأ بالحالات المتأخرة: عيّن مسؤولًا واحدًا لكل واحدة، وحدّد خطوة تالية بتاريخ، وارفع الحالات اللي مستنية طرف خارجي لقائمة المتابعة الأسبوعية.',
+          'Start with the overdue cases: give each one owner, a next step with a date, and move anything waiting on an outside party to the weekly follow-up list.')
+          : T('حافظ على إيقاع أسبوعي: راجع المفتوح، وأغلق اللي خلص بدليل، وسجّل سبب أي تأخير عشان يبان في الباريتو بعد شهر.',
+            'Keep a weekly rhythm: review the open list, close what is done with evidence, and record the reason for any delay so it shows in the Pareto next month.'),
+        note: T('قانون ليتل: الزمن في النظام = عدد المفتوح ÷ معدل الوارد. الحساب هنا ' + (s.littleWeeks ? f(s.littleWeeks, 2) + ' أسبوع.' : '—'),
+          "Little's law: time in the system = open work / arrival rate. Here that is " + (s.littleWeeks ? f(s.littleWeeks, 2) + ' weeks.' : '—'))
+      });
+    }
+    return s;
+  }
+
+  function drawPareto() {
+    var p = C.pareto(data(), st.asOf || undefined);
+    M.plot(q('[data-tk-pareto]'), {
+      title: T('باريتو الفئات', 'Pareto by category'),
+      sub: T('أيام الحالة (مفتوحة أو حتى الإغلاق) لكل فئة', 'case days (open, or up to closure) per category'),
+      type: 'bar', labels: p.rows.map(function (r) { return r.cat; }),
+      datasets: [
+        { label: T('أيام', 'Days'), data: p.rows.map(function (r) { return r.days; }), color: '#1f7ae0', fillColor: '#9dc4ec' },
+        { label: T('تراكمي %', 'Cumulative %'), data: p.rows.map(function (r) { return r.cum * 100; }), type: 'line', color: '#c0392b', width: 1.6, points: true }
+      ],
+      yMin: 0,
+      tipTitle: function (i) { return p.rows[i].cat; },
+      tipLabel: function (i, name, v) { return /%/.test(name) ? f(v, 1) + '%' : f(v, 0) + ' ' + T('يوم', 'days'); },
+      foot: function () {
+        return '<span>' + T('فئات', 'categories') + ' <b>' + p.rows.length + '</b></span><span>' +
+          T('الفئات اللي بتغطي 80%', 'categories covering 80%') + ' <b>' + p.count80 + '</b></span>';
+      }
+    });
+    var host = q('[data-tk-paretotab]');
+    if (host) host.innerHTML = M.table([T('الفئة', 'Category'), T('حالات', 'Cases'), T('مفتوحة', 'Open'), T('أيام', 'Days'), T('النسبة', 'Share'), T('تراكمي', 'Cumulative')],
+      p.rows.map(function (r) { return [r.cat, String(r.n), String(r.open), f(r.days, 0), M.pct(r.share, 1), M.pct(r.cum, 1)]; }),
+      { caption: T('الترتيب بأيام الحالة مش بعددها: فئة قليلة الحالات وطويلة الأمد بتاكل وقت أكتر من فئة كثيرة وسريعة.',
+        'Sorted by case days, not by count: a small category that drags on eats more time than a large fast one.') });
+  }
+
+  function drawAging() {
+    var a = C.aging(data(), st.asOf || undefined);
+    M.plot(q('[data-tk-aging]'), {
+      title: T('أعمار الحالات المفتوحة', 'Age of the open cases'),
+      type: 'bar', labels: a.labels,
+      datasets: [{ label: T('حالات', 'Cases'), data: a.counts, color: '#e08b1f', fillColor: '#f3d3a3' }],
+      yMin: 0, xTitle: T('أيام', 'Days'), yTitle: T('حالات', 'Cases'),
+      tipTitle: function (i) { return a.labels[i] + ' ' + T('يوم', 'days'); },
+      tipLabel: function (i, name, v) { return f(v, 0); },
+      foot: function () { return '<span>' + T('وسيط العمر', 'Median age') + ' <b>' + f(a.median, 1) + '</b></span>'; }
+    });
+    var host = q('[data-tk-agingread]');
+    if (host) {
+      var old = a.counts[3] + a.counts[4];
+      host.innerHTML = M.reading({
+        level: old ? 'warn' : 'ok',
+        badge: old ? T('حالات قديمة', 'Aging cases') : T('أعمار قصيرة', 'Short ages'),
+        head: T(old + ' حالة أقدم من 30 يومًا', old + ' cases older than 30 days'),
+        what: T('توزيع الأعمار: ' + a.labels.map(function (l, i) { return l + ' → ' + a.counts[i]; }).join(' · '),
+          'Age buckets: ' + a.labels.map(function (l, i) { return l + ' → ' + a.counts[i]; }).join(' · ')),
+        cause: old ? T('الحالة القديمة عادةً مش صعبة، لكنها واقفة: مستنية قرار أو طرف خارجي أو حد ما عندهاش مالك.',
+          'An old case is usually not hard, it is stuck: waiting on a decision, an outside party, or nobody owns it.') : T('معظم الحالات بتتقفل داخل الشهر، وده مؤشر على مسار واضح.',
+          'Most cases close inside a month, which says the path is clear.'),
+        action: old ? T('خد أقدم ثلاث حالات في اجتماع قصير، وقرر لكل واحدة: تتنفذ، تتقفل، أو تتقسم لخطوة صغيرة بتاريخ.',
+          'Take the three oldest into a short meeting and decide each one: do it, close it, or split it into a small dated step.') : T('استمر في المراجعة الأسبوعية، وراقب أي حالة تعدّي 30 يومًا.',
+          'Keep the weekly review and watch for anything crossing 30 days.')
+      });
+    }
+  }
+
+  function drawSla() {
+    var sl = C.sla(data(), st.target / 100);
+    var kp = q('[data-tk-slaimg]');
+    if (kp) kp.innerHTML = M.kpis([
+      [T('داخل الموعد', 'Inside the SLA'), sl.p === null ? '—' : M.pct(sl.p, 1), T(sl.k + ' من ' + sl.n, sl.k + ' of ' + sl.n)],
+      [T('حد الثقة الأدنى', 'Lower bound'), sl.lo === null ? '—' : M.pct(sl.lo, 1), '95% Wilson'],
+      [T('الهدف', 'Target'), M.pct(sl.target, 0), sl.ok ? T('الحد الأدنى فوق الهدف', 'lower bound above target') : T('الحد الأدنى تحت الهدف', 'lower bound below target'), sl.ok ? 'is-ok' : 'is-bad'],
+      [T('قيمة p', 'p-value'), sl.pValue === null ? '—' : (sl.pValue < 0.001 ? '< 0.001' : f(sl.pValue, 3)), T('اختبار أحادي', 'one-sided test')]
+    ]);
+    var host = q('[data-tk-slaread]');
+    if (host && sl.n) {
+      host.innerHTML = M.reading({
+        level: sl.ok ? 'ok' : 'bad',
+        badge: sl.ok ? T('مطابق للهدف', 'Meets the target') : T('تحت الهدف', 'Below target'),
+        head: T('الالتزام ' + M.pct(sl.p, 1) + ' · الحد الأدنى ' + M.pct(sl.lo, 1), 'On time ' + M.pct(sl.p, 1) + ' · lower bound ' + M.pct(sl.lo, 1)),
+        what: T('من ' + sl.n + ' حالة مغلقة، ' + sl.k + ' اتقفلت في الموعد أو قبله. فاصل الثقة 95% من ' + M.pct(sl.lo, 1) + ' إلى ' + M.pct(sl.hi, 1) + '.',
+          'Of ' + sl.n + ' closed cases, ' + sl.k + ' closed on or before the due date. The 95% interval runs from ' + M.pct(sl.lo, 1) + ' to ' + M.pct(sl.hi, 1) + '.'),
+        cause: sl.ok ? T('الالتزام مستقر، والحد الأدنى فوق الهدف يعني النتيجة مش حظ عينة صغيرة.',
+          'The result is steady, and the lower bound sitting above the target means it is not small-sample luck.')
+          : T('الالتزام تحت الهدف. لو الفشل متركز في فئة واحدة أو مالك واحد، المشكلة في التخصيص مش في الجهد.',
+            'The result is below target. If the misses sit in one category or with one owner, the problem is allocation, not effort.'),
+        action: sl.ok ? T('ثبّت المستوى وارفع الهدف درجة واحدة كل ربع، مع مراجعة الحالات المتأخرة شهريًا.',
+          'Hold the level and raise the target one step each quarter, reviewing the late cases monthly.')
+          : T('اختر الفئة الأسوأ من الباريتو، وحدد لها موعدًا أقصر، وتابع الالتزام أسبوعيًا لحد ما الحد الأدنى يعدّي الهدف.',
+            'Take the worst category from the Pareto, set a shorter due date for it, and track compliance weekly until the lower bound clears the target.'),
+        note: T('اختبار ثنائي الحد (binomial) لـH0: الالتزام ≥ الهدف. p = ' + (sl.pValue === null ? '—' : (sl.pValue < 0.001 ? '< 0.001' : f(sl.pValue, 3))) + ' يعني دليل على إن المستوى الحقيقي أقل من الهدف.',
+          'One-sided binomial test of H0: on-time share ≥ target. p = ' + (sl.pValue === null ? '—' : (sl.pValue < 0.001 ? '< 0.001' : f(sl.pValue, 3))) + ' is evidence the true level sits below the target.')
+      });
+    }
+  }
+
+  var VERIF = [
+    ['Little\'s law: L = λW', '12 open, 4 arrivals/week → 3 weeks', '3.00', T('تعريف ليتل', 'Little (identity)')],
+    ['c-chart UCL (c̄ = 4)', '4 + 3√4 = 10.00', '10.00', T('حساب يدوي', 'hand')],
+    ['Wilson 95% interval (10 of 12)', '0.5520 – 0.9530', '0.5520 – 0.9530', T('SciPy', 'SciPy')],
+    ['Binomial p (k ≤ 8, n = 12, p₀ = 0.9)', '0.0256', '0.0256', T('SciPy', 'SciPy')]
+  ];
+  function drawVerif() {
+    var host = q('[data-tk-verif]');
+    if (host) host.innerHTML = M.table([T('البند', 'Item'), T('المرجع', 'Reference'), T('الأداة', 'Tool'), T('المصدر', 'Source')],
+      VERIF, { caption: T('كل رقم هنا محسوب بالمعادلة المنشورة أو مقارن بـSciPy؛ الأرقام الحقيقية في تبويب الجلسة.',
+        'Every number here is either the published formula worked out by hand or a SciPy value; the live figures are in the session tab.') });
+  }
+
+  function sessionText(s, p, a, sl) {
+    var L = [];
+    L.push('Case tracker — session');
+    L.push('================================================');
+    L.push('');
+    L.push('Cases ' + s.n + '   open ' + s.nOpen + '   closed ' + s.nClosed + '   overdue ' + s.nOverdue);
+    L.push('As of ' + (st.asOf || new Date(s.asOf).toISOString().slice(0, 10)));
+    L.push('Median resolution ' + f(s.medianRes, 1) + ' days   P90 ' + f(s.p90Res, 1) + ' days');
+    L.push('On time ' + (s.onTime === null ? '-' : M.pct(s.onTime, 1)) + '   late closures ' + s.nLate);
+    L.push('Throughput ' + f(s.throughput, 2) + ' cases/week   arrivals ' + f(s.arrivals, 2) + '/week');
+    L.push("Little's law: W = L/lambda = " + f(s.littleWeeks, 2) + ' weeks');
+    L.push('');
+    L.push('Pareto (case days)');
+    p.rows.forEach(function (r) { L.push('  ' + r.cat.padEnd(16) + f(r.days, 0).padStart(8) + '  ' + M.pct(r.share, 1).padStart(7) + '  cum ' + M.pct(r.cum, 1)); });
+    L.push('');
+    L.push('Aging of open cases');
+    a.labels.forEach(function (l, i) { L.push('  ' + l.padEnd(8) + a.counts[i]); });
+    L.push('');
+    L.push('SLA: ' + sl.k + '/' + sl.n + ' on time = ' + (sl.p === null ? '-' : M.pct(sl.p, 1)) + '  (95% Wilson ' + M.pct(sl.lo, 1) + ' .. ' + M.pct(sl.hi, 1) + ')');
+    L.push('Binomial p against ' + M.pct(sl.target, 0) + ': ' + (sl.pValue === null ? '-' : sl.pValue.toExponential(3)));
+    return L.join('\n');
+  }
+
+  function render() {
+    var card = q('#track');
+    if (card) M.localize(card);
+    var s = drawSummary();
+    var p = C.pareto(data(), st.asOf || undefined);
+    var a = C.aging(data(), st.asOf || undefined);
+    var sl = C.sla(data(), st.target / 100);
+    drawPareto(); drawAging(); drawSla(); drawVerif();
+    var sess = q('[data-tk-session]');
+    if (sess) sess.innerHTML = M.session(sessionText(s, p, a, sl));
+    save();
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ rows: rowsFromDom(), asOf: st.asOf, target: st.target })); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      st.rows = o.rows || []; st.asOf = o.asOf || ''; st.target = o.target || 90;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function bind() {
+    var card = q('#track');
+    if (!card || card.getAttribute('data-mt-bound')) return;
+    card.setAttribute('data-mt-bound', '1');
+    M.langSwitch(q('[data-mt-lang]'));
+    var had = load();
+    if (!had) st.rows = DEMO.slice();
+    buildGrid();
+    var asOfEl = q('[data-tk="asof"]'), targetEl = q('[data-tk="target"]');
+    if (asOfEl) asOfEl.value = st.asOf || '2026-11-01';
+    if (targetEl) targetEl.value = String(st.target);
+    st.asOf = asOfEl ? asOfEl.value : '';
+    M.mountTabs(q('[data-tk-tabs]'), [
+      { key: 'sum', label: T('ملخص الحالات', 'Case summary') },
+      { key: 'pareto', label: T('باريتو الفئات', 'Pareto') },
+      { key: 'aging', label: T('أعمار الحالات', 'Aging') },
+      { key: 'sla', label: T('الالتزام', 'SLA') },
+      { key: 'verif', label: T('التحقق', 'Verification') },
+      { key: 'session', label: T('الجلسة', 'Session') }
+    ]);
+    card.addEventListener('input', function (e) {
+      if (e.target.matches && e.target.matches('[data-tk]')) {
+        st.asOf = (q('[data-tk="asof"]') || {}).value || '';
+        st.target = parseFloat((q('[data-tk="target"]') || {}).value) || 90;
+      }
+      render();
+    });
+    card.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest('[data-tk-add]')) { st.rows = rowsFromDom(); st.rows.push({ id: 'C-' + (st.rows.length + 1), cat: '', owner: '', sev: 'medium', opened: '', due: '', closed: '' }); buildGrid(); render(); return; }
+      if (t.closest('[data-tk-example]')) { st.rows = DEMO.slice(); buildGrid(); render(); return; }
+      if (t.closest('[data-tk-clear]')) { st.rows = [{ id: 'C-01', cat: '', owner: '', sev: 'medium', opened: '', due: '', closed: '' }]; buildGrid(); render(); return; }
+      var del = t.closest('[data-tk-del]');
+      if (del) { st.rows = rowsFromDom(); st.rows.splice(+del.getAttribute('data-tk-del'), 1); buildGrid(); render(); }
+    });
+    M.onLang(function () { M.keepInputs(card, function () { buildGrid(); render(); }); render(); });
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();

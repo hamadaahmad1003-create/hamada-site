@@ -18,7 +18,7 @@ const puppeteer = require(process.env.PUPPETEER_PATH || 'puppeteer-core');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const ARABIC = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
-const PAGES = ['lab-variation.html', 'lab-grr.html', 'lab-coq.html', 'lab-cba.html'];
+const PAGES = ['lab-variation.html', 'lab-grr.html', 'lab-coq.html', 'lab-cba.html', 'lab-track.html', 'lab-path.html'];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
 const server = http.createServer((req, res) => {
@@ -93,7 +93,7 @@ for (const p of PAGES) {
   const ar = await page.evaluate(() => ({
     lang: document.documentElement.lang, dir: document.documentElement.dir,
     saved: (() => { try { return localStorage.getItem('ha_lang'); } catch (e) { return null; } })(),
-    kpi: (document.querySelector('[data-var-kpis],[data-grr-kpis],[data-cq-kpis],[data-cb-kpis]') || {}).innerText || ''
+    kpi: (document.querySelector('[data-var-kpis],[data-grr-kpis],[data-cq-kpis],[data-cb-kpis],[data-tk-kpis],[data-pa-kpis]') || {}).innerText || ''
   }));
   checks++;
   if (ar.lang !== 'ar' || ar.dir !== 'rtl' || ar.saved !== 'ar') fail(p, 'switch to AR did not reach the site state (' + ar.lang + '/' + ar.dir + '/' + ar.saved + ')');
@@ -106,7 +106,7 @@ for (const p of PAGES) {
   await new Promise(r => setTimeout(r, 400));
   const en = await page.evaluate(() => ({
     dir: document.documentElement.dir, saved: (() => { try { return localStorage.getItem('ha_lang'); } catch (e) { return null; } })(),
-    kpi: (document.querySelector('[data-var-kpis],[data-grr-kpis],[data-cq-kpis],[data-cb-kpis]') || {}).innerText || ''
+    kpi: (document.querySelector('[data-var-kpis],[data-grr-kpis],[data-cq-kpis],[data-cb-kpis],[data-tk-kpis],[data-pa-kpis]') || {}).innerText || ''
   }));
   checks++;
   if (en.dir !== 'ltr' || en.saved !== 'en') fail(p, 'switch back to EN did not reach the site state');

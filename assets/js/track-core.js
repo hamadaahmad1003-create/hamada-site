@@ -1,36 +1,188 @@
-(function(root){'use strict';var STATUS=['قيد الفحص','مفتوحة','تحت التنفيذ','مغلقة'];var STATUS_EN=['Under review','Open','In progress','Closed'];var PRIORITY=['حرجة','عالية','متوسطة','منخفضة'];var PRIORITY_EN=['Critical','High','Medium','Low'];var DEPT=['الإنتاج','الجودة','الصيانة','السلامة','الموارد البشرية','الإمداد واللوجستيات','الإدارة','أخرى'];var DEPT_EN=['Production','Quality','Maintenance','Safety','HR','Supply and logistics','Management','Other'];var TYPE=['عدم مطابقة داخلية','شكوى عميل','حادث سلامة','ملاحظة تدقيق','اقتراح تحسين','أخرى'];var TYPE_EN=['Internal nonconformity','Customer complaint','Safety incident','Audit finding','Improvement idea','Other'];var STAGE=['تعريف المشكلة','جمع البيانات','تحليل السبب الجذري','خطة الإجراءات','التنفيذ والمتابعة','التحقق والإغلاق'];var STAGE_EN=['Problem definition','Data collection','Root cause analysis','Action plan','Execution and follow-up','Verification and closure'];var CLOSED='مغلقة';var LISTS={status:{ar:STATUS,en:STATUS_EN},priority:{ar:PRIORITY,en:PRIORITY_EN},dept:{ar:DEPT,en:DEPT_EN},type:{ar:TYPE,en:TYPE_EN},stage:{ar:STAGE,en:STAGE_EN}};function label(kind,key,isEn){var l=LISTS[kind];if(!l)return key;var i=l.ar.indexOf(key);return i<0?key:(isEn?l.en[i]:l.ar[i]);}
-function pad3(n){var s=String(n);while(s.length<3)s='0'+s;return s;}
-function round(v,d){if(v===null||v===undefined||!isFinite(v))return null;var p=Math.pow(10,d===undefined?1:d);return Math.round(v*p)/p;}
-function avg(arr){if(!arr.length)return null;var t=0;arr.forEach(function(v){t+=v;});return round(t/arr.length,1);}
-function today(){var d=new Date(),m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0'+m:m)+'-'+(dd<10?'0'+dd:dd);}
-function parse(s){if(!s)return null;var p=String(s).split('-');if(p.length!==3)return null;var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));return isNaN(d.getTime())?null:d;}
-function validDate(s){return!!parse(s);}
-function dayDiff(a,b){var A=parse(a),B=parse(b);if(!A||!B)return null;return Math.round((B.getTime()-A.getTime())/86400000);}
-function openDays(c,ref){if(!c||!validDate(c.foundDate))return'';var end=validDate(c.closeDate)?c.closeDate:(ref||today());var n=dayDiff(c.foundDate,end);if(n===null)return'';return n<0?0:n;}
-function isClosed(c){return!!c&&c.status===CLOSED;}
-function isOverdue(c,ref){if(!c||isClosed(c)||!validDate(c.dueDate))return false;var n=dayDiff(c.dueDate,ref||today());return n!==null&&n>0;}
-function stageIndex(c){var i=STAGE.indexOf(c&&c.stage);return i<0?0:i;}
-function progress(c){if(isClosed(c))return 100;return Math.round((stageIndex(c)+1)/STAGE.length*100);}
-function blank(){return{cases:[],nextNo:1};}
-function newCase(seq){return{no:'H'+pad3(seq||1),foundDate:today(),dept:DEPT[0],desc:'',raisedBy:'',status:STATUS[0],priority:PRIORITY[2],owner:'',closeDate:'',type:TYPE[0],stage:STAGE[0],dueDate:''};}
-function validate(c){var e=[];if(!c)return[{field:'case',ar:'مفيش بيانات',en:'No data'}];if(!String(c.desc||'').trim())e.push({field:'desc',ar:'الوصف المختصر مطلوب',en:'The short description is required'});if(!validDate(c.foundDate))e.push({field:'foundDate',ar:'تاريخ الاكتشاف مطلوب',en:'The discovery date is required'});if(c.closeDate&&!validDate(c.closeDate))e.push({field:'closeDate',ar:'تاريخ الإغلاق مش تاريخ صحيح',en:'The closure date is not a valid date'});if(c.closeDate&&validDate(c.foundDate)&&dayDiff(c.foundDate,c.closeDate)<0){e.push({field:'closeDate',ar:'تاريخ الإغلاق قبل تاريخ الاكتشاف',en:'The closure date is before the discovery date'});}
-if(isClosed(c)&&!validDate(c.closeDate)){e.push({field:'closeDate',ar:'الحالة مقفولة من غير تاريخ إغلاق',en:'The case is closed without a closure date'});}
-if(c.dueDate&&validDate(c.foundDate)&&dayDiff(c.foundDate,c.dueDate)<0){e.push({field:'dueDate',ar:'تاريخ الاستحقاق قبل تاريخ الاكتشاف',en:'The due date is before the discovery date'});}
-return e;}
-function countBy(list,field,ar,en,sortByCount){var out=ar.map(function(k){return{key:k,ar:k,en:en[ar.indexOf(k)],count:0};});var extra={};list.forEach(function(c){var v=c&&c[field]?c[field]:'';var hit=out.filter(function(o){return o.key===v;})[0];if(hit)hit.count++;else if(v)extra[v]=(extra[v]||0)+1;});Object.keys(extra).forEach(function(k){out.push({key:k,ar:k,en:k,count:extra[k]});});if(sortByCount)out.sort(function(a,b){return b.count-a.count||0;});return out;}
-function summarize(cases,ref){ref=ref||today();var list=(cases||[]).slice();var s={total:list.length,closed:0,open:0,overdue:0,noDue:0,noOwner:0,closureRate:null,avgClosedDays:null,avgOpenAge:null,oldestOpen:null,byStatus:[],byPriority:[],byDept:[],byType:[],byStage:[]};var closedDays=[],openAges=[];list.forEach(function(c){if(isClosed(c)){s.closed++;var d=openDays(c,ref);if(typeof d==='number')closedDays.push(d);}else{s.open++;var a=openDays(c,ref);if(typeof a==='number')openAges.push(a);if(!validDate(c.dueDate))s.noDue++;if(!String(c.owner||'').trim())s.noOwner++;if(isOverdue(c,ref))s.overdue++;if(s.oldestOpen===null||(typeof a==='number'&&a>s.oldestOpen.age)){s.oldestOpen={no:c.no,age:typeof a==='number'?a:null};}}});s.closureRate=s.total?round(s.closed/s.total*100,1):null;s.avgClosedDays=avg(closedDays);s.avgOpenAge=avg(openAges);s.byStatus=countBy(list,'status',STATUS,STATUS_EN,false);s.byPriority=countBy(list,'priority',PRIORITY,PRIORITY_EN,false);s.byDept=countBy(list,'dept',DEPT,DEPT_EN,true);s.byType=countBy(list,'type',TYPE,TYPE_EN,true);s.byStage=countBy(list,'stage',STAGE,STAGE_EN,false);return s;}
-function filterCases(cases,f,ref){ref=ref||today();f=f||{};var q=String(f.q||'').trim().toLowerCase();return(cases||[]).filter(function(c){if(f.status&&c.status!==f.status)return false;if(f.priority&&c.priority!==f.priority)return false;if(f.dept&&c.dept!==f.dept)return false;if(f.type&&c.type!==f.type)return false;if(f.stage&&c.stage!==f.stage)return false;if(f.overdue&&!isOverdue(c,ref))return false;if(f.openOnly&&isClosed(c))return false;if(q){var hay=[c.no,c.desc,c.owner,c.raisedBy,c.dept,c.type].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false;}
-return true;});}
-function sortCases(cases){return(cases||[]).slice().sort(function(a,b){var na=String(a.no||''),nb=String(b.no||'');return na<nb?-1:(na>nb?1:0);});}
-function fromPath(ps,seq){if(!ps||typeof ps!=='object')return null;var desc=String(ps.title||(ps.problem&&ps.problem.what)||'').trim();if(!desc)return null;var no=String(ps.caseNo||'').trim()||('H'+pad3(seq||1));return{no:no,foundDate:validDate(ps.firstSeen)?ps.firstSeen:today(),dept:DEPT.indexOf(ps.dept)>=0?ps.dept:'أخرى',desc:desc,raisedBy:String(ps.reporter||'').trim(),status:STATUS[0],priority:PRIORITY.indexOf(ps.priority)>=0?ps.priority:PRIORITY[2],owner:String(ps.owner||'').trim(),closeDate:'',type:TYPE.indexOf(ps.type)>=0?ps.type:'أخرى',stage:STAGE[0],dueDate:validDate(ps.dueDate)?ps.dueDate:''};}
-function diagnose(s,ref){var out=[];if(!s||!s.total){out.push({ar:'مفيش حالات مسجلة لسه. سجّل أول حالة والملخص هيتكلم.',en:'No cases logged yet. Add the first one and the summary starts speaking.'});return out;}
-out.push({ar:'من إجمالي '+s.total+' حالة، '+s.closed+' مقفولة بنسبة '+s.closureRate+'٪، و'+s.open+' لسه مفتوحة.',en:'Of '+s.total+' cases, '+s.closed+' are closed ('+s.closureRate+'%), and '+s.open+' are still open.'});if(s.overdue){out.push({ar:s.overdue+' حالة عدّت تاريخ الاستحقاق ولسه مفتوحة. دي اللي بتتحول لشكوى أو ملاحظة تدقيق لو استنت.',en:s.overdue+' cases are past their due date and still open. These are the ones that turn into a complaint or an audit finding if they sit.'});}else{out.push({ar:'مفيش حالة عدّت تاريخ الاستحقاق.',en:'No case is past its due date.'});}
-if(s.avgClosedDays!==null){out.push({ar:'متوسط زمن الإغلاق '+s.avgClosedDays+' يوم على الحالات المقفولة.',en:'Average time to close is '+s.avgClosedDays+' days across closed cases.'});}
-if(s.avgOpenAge!==null){out.push({ar:'متوسط عمر الحالة المفتوحة '+s.avgOpenAge+' يوم'+
-(s.oldestOpen&&s.oldestOpen.no?'، وأقدمها '+s.oldestOpen.no+' ('+s.oldestOpen.age+' يوم)':'')+'.',en:'The average open case is '+s.avgOpenAge+' days old'+
-(s.oldestOpen&&s.oldestOpen.no?', the oldest being '+s.oldestOpen.no+' at '+s.oldestOpen.age+' days':'')+'.'});}
-if(s.noDue){out.push({ar:s.noDue+' حالة مفتوحة من غير تاريخ استحقاق. الحالة اللي مالهاش استحقاق مابتتأخرش في الورق، بتتأخر في الواقع.',en:s.noDue+' open cases have no due date. A case without a due date never looks late on paper; it is late in reality.'});}
-if(s.noOwner){out.push({ar:s.noOwner+' حالة مفتوحة من غير مسؤول محدد. الحالة من غير اسم مسؤول مابتتحركش.',en:s.noOwner+' open cases have no named owner. A case without a name does not move.'});}
-var top=s.byDept.filter(function(d){return d.count>0;})[0];if(top){out.push({ar:'أكتر قسم عليه حالات: '+top.ar+' بـ '+top.count+' حالة.',en:'The department carrying the most cases is '+top.en+' with '+top.count+'.'});}
-return out;}
-var api={LISTS:LISTS,STATUS:STATUS,STATUS_EN:STATUS_EN,PRIORITY:PRIORITY,PRIORITY_EN:PRIORITY_EN,DEPT:DEPT,DEPT_EN:DEPT_EN,TYPE:TYPE,TYPE_EN:TYPE_EN,STAGE:STAGE,STAGE_EN:STAGE_EN,CLOSED:CLOSED,label:label,pad3:pad3,round:round,today:today,parse:parse,validDate:validDate,dayDiff:dayDiff,openDays:openDays,isClosed:isClosed,isOverdue:isOverdue,stageIndex:stageIndex,progress:progress,blank:blank,newCase:newCase,validate:validate,summarize:summarize,filterCases:filterCases,sortCases:sortCases,fromPath:fromPath,diagnose:diagnose};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.TrackCore=api;})(typeof window!=='undefined'?window:globalThis);
+/*!
+ * track-core.js — case tracker engine (lab-track)
+ * Pure functions, no DOM: window.TrackCore / module.exports.
+ *
+ * A case is { id, cat, owner, sev, opened, closed, due, note } with dates as
+ * 'YYYY-MM-DD'. Everything here is computed from those rows:
+ *   summary      open / closed / overdue, median and P90 resolution days,
+ *                on-time share against the due date, throughput, arrival rate
+ *                and Little's law (L = lambda x W)
+ *   pareto       cases and open days by category
+ *   aging        open-case age buckets
+ *   weekly       closures per week with c-chart limits
+ *   sla          share inside the SLA with a Wilson interval and a one-sided
+ *                binomial test against a target
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.TrackCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function day(s) {
+    if (!s) return NaN;
+    var p = String(s).slice(0, 10).split('-');
+    if (p.length !== 3) return NaN;
+    var d = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    return isFinite(d) ? d : NaN;
+  }
+  function days(a, b) { return (b - a) / 86400000; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; }
+  function mean(a) { return a.length ? a.reduce(function (s, v) { return s + v; }, 0) / a.length : NaN; }
+  function sd(a) {
+    if (a.length < 2) return NaN;
+    var m = mean(a);
+    return Math.sqrt(a.reduce(function (s, v) { return s + (v - m) * (v - m); }, 0) / (a.length - 1));
+  }
+  function quantile(a, q) {
+    if (!a.length) return NaN;
+    var b = a.slice().sort(function (x, y) { return x - y; });
+    var pos = (b.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return lo === hi ? b[lo] : b[lo] + (b[hi] - b[lo]) * (pos - lo);
+  }
+
+  /* ---------- the case list ---------- */
+  function normalize(rows) {
+    return (rows || []).map(function (r, i) {
+      var opened = day(r.opened), closed = day(r.closed), due = day(r.due);
+      return {
+        i: i, id: String(r.id || '').trim() || ('C-' + (i + 1)),
+        cat: String(r.cat || '').trim() || '—',
+        owner: String(r.owner || '').trim() || '—',
+        sev: String(r.sev || 'medium').toLowerCase(),
+        opened: opened, closed: closed, due: due,
+        openRaw: r.opened || '', closedRaw: r.closed || '', dueRaw: r.due || '',
+        note: r.note || ''
+      };
+    }).filter(function (c) { return isFinite(c.opened); });
+  }
+
+  function summary(rows, asOfRaw) {
+    var cs = normalize(rows);
+    var asOf = isFinite(day(asOfRaw)) ? day(asOfRaw) : (cs.length ? Math.max.apply(null, cs.map(function (c) { return isFinite(c.closed) ? c.closed : c.opened; })) : NaN);
+    var open = [], closed = [], overdue = [], res = [], late = [];
+    cs.forEach(function (c) {
+      if (isFinite(c.closed)) {
+        closed.push(c);
+        var d = days(c.opened, c.closed);
+        res.push(d);
+        if (isFinite(c.due) && c.closed > c.due) { late.push(c); }
+      } else {
+        open.push(c);
+        if (isFinite(c.due) && asOf > c.due) overdue.push(c);
+      }
+    });
+    var spanDays = cs.length ? Math.max(7, days(Math.min.apply(null, cs.map(function (c) { return c.opened; })), asOf) + 1) : 0;
+    var weeks = spanDays / 7;
+    var throughput = weeks > 0 ? closed.length / weeks : NaN;      /* closed per week */
+    var arrivals = weeks > 0 ? cs.length / weeks : NaN;           /* opened per week */
+    var wip = open.length;
+    var little = arrivals > 0 ? wip / arrivals : NaN;             /* implied weeks in the system */
+    return {
+      cases: cs, open: open, closed: closed, overdue: overdue, late: late,
+      asOf: asOf, spanDays: spanDays, weeks: weeks,
+      n: cs.length, nOpen: open.length, nClosed: closed.length, nOverdue: overdue.length, nLate: late.length,
+      medianRes: quantile(res, 0.5), p90Res: quantile(res, 0.9), meanRes: mean(res), sdRes: sd(res),
+      throughput: throughput, arrivals: arrivals, wip: wip, littleWeeks: little,
+      onTime: closed.length ? (closed.length - late.length) / closed.length : null,
+      openAge: open.map(function (c) { return days(c.opened, asOf); })
+    };
+  }
+
+  function pareto(rows, asOfRaw) {
+    var s = summary(rows, asOfRaw);
+    var by = {};
+    s.cases.forEach(function (c) {
+      var k = c.cat;
+      if (!by[k]) by[k] = { cat: k, n: 0, open: 0, days: 0 };
+      by[k].n++;
+      if (!isFinite(c.closed)) by[k].open++;
+      by[k].days += isFinite(c.closed) ? days(c.opened, c.closed) : days(c.opened, s.asOf);
+    });
+    var rowsOut = Object.keys(by).map(function (k) { return by[k]; })
+      .sort(function (a, b) { return b.days - a.days || b.n - a.n; });
+    var total = rowsOut.reduce(function (a, r) { return a + r.days; }, 0);
+    var cum = 0;
+    rowsOut.forEach(function (r) {
+      r.share = total > 0 ? r.days / total : 0;
+      cum += r.share;
+      r.cum = cum;
+    });
+    var eighty = rowsOut.filter(function (r) { return r.cum <= 0.8; }).length || 1;
+    return { rows: rowsOut, total: total, top: rowsOut.slice(0, 5), count80: eighty };
+  }
+
+  function aging(rows, asOfRaw) {
+    var s = summary(rows, asOfRaw);
+    var edges = [0, 8, 15, 31, 61];
+    var labels = ['0-7', '8-14', '15-30', '31-60', '61+'];
+    var counts = [0, 0, 0, 0, 0];
+    s.openAge.forEach(function (d) {
+      var k = 4;
+      for (var i = 0; i < edges.length; i++) if (d < edges[i]) { k = i; break; }
+      counts[k === 0 ? 0 : k - 1]++;
+    });
+    return { labels: labels, counts: counts, max: Math.max.apply(null, counts.concat([1])), median: quantile(s.openAge, 0.5) };
+  }
+
+  /* closures per ISO week with c-chart limits (mean +/- 3 sqrt(mean)) */
+  function weekly(rows) {
+    var cs = normalize(rows).filter(function (c) { return isFinite(c.closed); });
+    if (!cs.length) return { labels: [], counts: [], cl: NaN, ucl: NaN, lcl: 0 };
+    var key = function (d) {
+      var t = new Date(d);
+      var dayNum = (t.getUTCDay() + 6) % 7;                 /* Monday = 0 */
+      var monday = d - dayNum * 86400000;
+      return monday;
+    };
+    var by = {};
+    cs.forEach(function (c) { var k = key(c.closed); by[k] = (by[k] || 0) + 1; });
+    var keys = Object.keys(by).map(Number).sort(function (a, b) { return a - b; });
+    var first = keys[0], last = keys[keys.length - 1], counts = [], labels = [];
+    for (var t = first; t <= last; t += 7 * 86400000) {
+      counts.push(by[t] || 0);
+      labels.push(new Date(t).toISOString().slice(5, 10));
+    }
+    var cl = mean(counts), ucl = cl + 3 * Math.sqrt(cl), lcl = Math.max(0, cl - 3 * Math.sqrt(cl));
+    var out = counts.filter(function (v) { return v > ucl || v < lcl; }).length;
+    return { labels: labels, counts: counts, cl: cl, ucl: ucl, lcl: lcl, out: out };
+  }
+
+  /* share of closed cases inside the SLA (due date), with a Wilson interval */
+  function sla(rows, target) {
+    var s = summary(rows);
+    var n = s.closed.length, k = n - s.late.length;
+    if (!n) return { n: 0, k: 0, p: null, lo: null, hi: null, target: target, pValue: null, ok: false };
+    var p = k / n, z = 1.959963984540054, z2 = z * z;
+    var den = 1 + z2 / n;
+    var centre = (p + z2 / (2 * n)) / den;
+    var half = z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den;
+    var lo = Math.max(0, centre - half), hi = Math.min(1, centre + half);
+    /* one-sided binomial test of H0: p >= target against p < target */
+    var t0 = target === undefined || target === null ? 0.9 : target;
+    var pv = binomUpper(n, k, t0);
+    return { n: n, k: k, p: p, lo: lo, hi: hi, target: t0, pValue: pv, ok: lo >= t0 };
+  }
+  /* P(X <= k) for X ~ Bin(n, p), summed in log space for stability */
+  function binomUpper(n, k, p) {
+    if (n > 2000) return NaN;
+    var lp = Math.log(p), lq = Math.log(1 - p), s = 0;
+    for (var i = 0; i <= k; i++) {
+      var lc = lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1);
+      s += Math.exp(lc + i * lp + (n - i) * lq);
+    }
+    return Math.min(1, Math.max(0, s));
+  }
+  function lgamma(x) {
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var y = x, t = x + 5.5;
+    t -= (x + 0.5) * Math.log(t);
+    var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -t + Math.log(2.5066282746310005 * ser / x);
+  }
+
+  return { normalize: normalize, summary: summary, pareto: pareto, aging: aging, weekly: weekly, sla: sla,
+    day: day, days: days, quantile: quantile, mean: mean, sd: sd, num: num, binomUpper: binomUpper };
+});
