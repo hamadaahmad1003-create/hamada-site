@@ -18,11 +18,15 @@
     { key: 'monthly', ar: 'الوفر الشهري', en: 'Monthly savings', kind: 'save' },
     { key: 'once', ar: 'وفر لمرة واحدة', en: 'One-time savings', kind: 'save' }
   ];
+  /* The default example is a plant case that reads like one: 67,000 spent once,
+     8,000 a month saved, 4,700 a month in running cost, so 3,300 net a month,
+     payback in 1.9 years and an IRR near 39%. Everything is consistent with the
+     engine: 36 months, 12% a year, three-month ramp. */
   var DEFAULTS = {
     impl: [42000, 9000, 12000, 4000],
-    ongoing: [1200, 2500, 800, 0],
-    monthly: [18000, 9000, 6000, 3000],
-    once: [15000, 0, 0, 0]
+    ongoing: [1700, 2300, 700, 0],
+    monthly: [3500, 2000, 1500, 1000],
+    once: [0, 0, 0, 0]
   };
   var st = { rows: {}, months: 36, rate: 12, ramp: 3, soft: 1 };
 
