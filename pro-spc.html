@@ -756,7 +756,8 @@ var SPC = (function () {
       S += (2 * i - 1) * (Math.log(Math.max(z1, 1e-300)) + Math.log(Math.max(1 - z2, 1e-300)));
     }
     var A2 = -n - S / n;
-    var A2s = A2 * (1 + 4 / n - 25 / (n * n));
+    /* D'Agostino & Stephens (1986) case 4: mean and sd estimated from the sample */
+    var A2s = A2 * (1 + 0.75 / n + 2.25 / (n * n));
     var p;
     if (A2s >= 0.6) p = Math.exp(1.2937 - 5.709 * A2s + 0.0186 * A2s * A2s);
     else if (A2s >= 0.34) p = Math.exp(0.9177 - 4.279 * A2s - 1.38 * A2s * A2s);

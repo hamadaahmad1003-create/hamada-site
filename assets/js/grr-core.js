@@ -301,8 +301,11 @@
     var xbb = mean(xbar);
     return {
       xbar: xbar, range: rng, rBar: rBar, xbarbar: xbb,
-      xUCL: xbb + (A2[o] || 0) * rBar, xLCL: xbb - (A2[o] || 0) * rBar,
-      rUCL: (D4[o] || 0) * rBar, rLCL: (D3[o] || 0) * rBar
+      /* plotted points are one appraiser's part means/ranges: the subgroup is the
+         number of trials (n), so the constants must be indexed by n, not by the
+         number of appraisers (o). */
+      xUCL: xbb + (A2[n] || 0) * rBar, xLCL: xbb - (A2[n] || 0) * rBar,
+      rUCL: (D4[n] || 0) * rBar, rLCL: (D3[n] || 0) * rBar
     };
   }
   /* per-appraiser series for the X-bar and R charts and the interaction plot */

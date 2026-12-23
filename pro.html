@@ -866,7 +866,7 @@ const TOOL_GROUPS = [
     items: [
       { id: 'pareto', code: '01', name: 'مخطط باريتو', sub: 'التكلفة · المرجّح · مقارنة الفترات', icon: 'bar-chart-3', group: 'كلاسيكية' },
       { id: 'control', code: '02', name: 'خرائط الضبط (8 خرائط)', sub: 'I-MR, X̄-R, X̄-S, x̃-R, p, np, c, u', icon: 'activity', group: 'كلاسيكية' },
-      { id: 'histogram', code: '03', name: 'المدرج التكراري و Cp/Cpk', sub: 'قواعد الفئات + قدرة العملية', icon: 'bar-chart-2', group: 'كلاسيكية' },
+      { id: 'histogram', code: '03', name: 'المدرج التكراري و Pp/Ppk', sub: 'قواعد الفئات + قدرة العملية', icon: 'bar-chart-2', group: 'كلاسيكية' },
       { id: 'scatter', code: '04', name: 'مخطط الانتشار والانحدار', sub: 'الارتباط r, r² + البواقي', icon: 'scatter-chart', group: 'كلاسيكية' },
       { id: 'stratification', code: '05', name: 'التقسيم الطبقي', sub: 'عامل واحد (ANOVA) + عاملين', icon: 'layers', group: 'كلاسيكية' },
       { id: 'checksheet', code: '06', name: 'أوراق التحقق (5 أنواع)', sub: 'عيب · عامل · موضع · توزيع · اعتماد', icon: 'clipboard-check', group: 'كلاسيكية' },
@@ -1204,7 +1204,7 @@ function renderHome(el) {
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         ${[
           { q: 'أين الخسارة الأكبر؟', desc: 'رتّب العيوب بالتكلفة أو اجمعها بأوراق التحقق', go: 'pareto', tag: 'باريتو · أوراق التحقق' },
-          { q: 'هل العملية مستقرة؟', desc: 'افحص النقاط خارج حدود الضبط وقدرة Cp/Cpk', go: 'control', tag: 'خرائط الضبط · المدرج' },
+          { q: 'هل العملية مستقرة؟', desc: 'افحص النقاط خارج حدود الضبط وقدرة Pp/Ppk', go: 'control', tag: 'خرائط الضبط · المدرج' },
           { q: 'ما السبب الجذري؟', desc: 'فكّك المشكلة أو اكتشف المحرّك الأساسي', go: 'fishbone', tag: 'السبب والأثر · العلاقات' },
           { q: 'كيف أخطط وأنفّذ؟', desc: 'شجرة WBS والمسار الحرج وخطط الطوارئ', go: 'arrow', tag: 'الشجري · PERT · PDPC' }
         ].map(d => `
@@ -1777,15 +1777,15 @@ function renderHistogram(el) {
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
       <div class="card p-4"><div class="text-xs text-slate-500">N / k / عرض الفئة</div><div class="text-lg font-extrabold font-mono-num mt-1">${N} / ${k} / ${fmt(h,3)}</div></div>
       <div class="card p-4"><div class="text-xs text-slate-500">المتوسط x̄ / الانحراف s</div><div class="text-lg font-extrabold font-mono-num mt-1">${fmt(m,3)} ± ${fmt(s,3)}</div></div>
-      <div class="card p-4"><div class="text-xs text-slate-500">Cp (القدرة المحتملة)</div><div class="text-2xl font-extrabold font-mono-num ${cp>=1.33?'text-emerald-600':cp>=1?'text-amber-600':'text-red-600'} mt-1">${fmt(cp,3)}</div></div>
-      <div class="card p-4"><div class="text-xs text-slate-500">Cpk (القدرة الفعلية)</div><div class="text-2xl font-extrabold font-mono-num ${cpk>=1.33?'text-emerald-600':cpk>=1?'text-amber-600':'text-red-600'} mt-1">${fmt(cpk,3)}</div></div>
+      <div class="card p-4"><div class="text-xs text-slate-500">Pp (القدرة المحتملة)</div><div class="text-2xl font-extrabold font-mono-num ${cp>=1.33?'text-emerald-600':cp>=1?'text-amber-600':'text-red-600'} mt-1">${fmt(cp,3)}</div></div>
+      <div class="card p-4"><div class="text-xs text-slate-500">Ppk (القدرة الفعلية)</div><div class="text-2xl font-extrabold font-mono-num ${cpk>=1.33?'text-emerald-600':cpk>=1?'text-amber-600':'text-red-600'} mt-1">${fmt(cpk,3)}</div></div>
       <div class="card p-4"><div class="text-xs text-slate-500">مستوى سيجما التقريبي</div><div class="text-2xl font-extrabold font-mono-num text-sky-700 mt-1">${fmt(sigma,2)}σ</div></div>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="card p-4 border-r-4 border-red-500"><div class="text-xs text-slate-500">إجمالي المعيب المتوقع (PPM)</div><div class="text-xl font-extrabold font-mono-num text-red-600 mt-1">${ppmTotal.toLocaleString('en-US')}</div><div class="text-[11px] text-slate-400 font-mono-num">أسفل LSL: ${ppmLow.toLocaleString('en-US')} · أعلى USL: ${ppmHigh.toLocaleString('en-US')}</div></div>
       <div class="card p-4 border-r-4 border-emerald-500"><div class="text-xs text-slate-500">نسبة المطابقة المتوقعة (Yield)</div><div class="text-xl font-extrabold font-mono-num text-emerald-600 mt-1">${fmt(yieldPct,2)}%</div><div class="text-[11px] text-slate-400">وفق التوزيع الطبيعي</div></div>
       <div class="card p-4"><div class="text-xs text-slate-500">الالتواء / التفرطح</div><div class="text-sm font-extrabold font-mono-num mt-1.5">${fmt(skew,2)} / ${fmt(kurt,2)}</div><div class="mt-1"><span class="badge ${normalOk?'badge-green':'badge-amber'}">${normalOk?'قريب من الطبيعي':'تحذير: انحراف عن الطبيعي'}</span></div></div>
-      <div class="card p-4"><div class="text-xs text-slate-500">فرصة تمركز العملية (Cp − Cpk)</div><div class="text-xl font-extrabold font-mono-num text-sky-700 mt-1">${fmt(cp - cpk, 3)}</div><div class="text-[11px] text-slate-400">مكسب ممكن بضبط المركز فقط</div></div>
+      <div class="card p-4"><div class="text-xs text-slate-500">فرصة تمركز العملية (Pp − Ppk)</div><div class="text-xl font-extrabold font-mono-num text-sky-700 mt-1">${fmt(cp - cpk, 3)}</div><div class="text-[11px] text-slate-400">مكسب ممكن بضبط المركز فقط</div></div>
     </div>
     <div class="card p-5">
       <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
@@ -4340,7 +4340,7 @@ function renderA3Report(el) {
           ${[
             { l: 'إجمالي خسائر باريتو', v: paretoTotal.toLocaleString('en-US'), s: `أكبر بند: ${topDef.category}`, c: 'text-sky-700' },
             { l: 'وفر مالي مستهدف (40%)', v: estSavings.toLocaleString('en-US'), s: 'من أعلى عيبين فقط', c: 'text-emerald-700' },
-            { l: 'قدرة العملية (Cpk)', v: fmt(cpk,3), s: `Cp = ${fmt(cp,3)}`, c: cpk>=1.33?'text-emerald-700':cpk>=1?'text-amber-700':'text-red-700' },
+            { l: 'قدرة العملية (Ppk)', v: fmt(cpk,3), s: `Pp = ${fmt(cp,3)}`, c: cpk>=1.33?'text-emerald-700':cpk>=1?'text-amber-700':'text-red-700' },
             { l: 'المعيب المتوقع (PPM)', v: ppm.toLocaleString('en-US'), s: `مطابقة ${fmt(yieldPct,1)}%`, c: ppm<1000?'text-emerald-700':'text-red-700' },
             { l: 'مدة المسار الحرج', v: `${fmt(pert.duration,1)} ي`, s: `احتمال ${fmt(zProb,0)}% (${targetDays}ي)`, c: 'text-indigo-700' },
             { l: 'خفض المخاطر (PDPC)', v: `-${fmt(riskRedPct,0)}%`, s: `${fmt(avgBefore,1)} ← ${fmt(avgAfter,1)}`, c: 'text-emerald-700' }
@@ -4372,7 +4372,7 @@ function renderA3Report(el) {
           <div class="p-3 a3-print-tight rounded-xl border border-slate-200 bg-white">
             <div class="flex items-center justify-between mb-2">
               <h4 class="text-[11px] font-extrabold text-slate-800">الشكل (3): المدرج التكراري وخطوط LSL/USL</h4>
-              <span class="badge ${cpk>=1.33?'badge-green':cpk>=1?'badge-amber':'badge-red'}">Cpk ${fmt(cpk,2)}</span>
+              <span class="badge ${cpk>=1.33?'badge-green':cpk>=1?'badge-amber':'badge-red'}">Ppk ${fmt(cpk,2)}</span>
             </div>
             <div class="a3-chart-box"><canvas id="a3HistChart"></canvas></div>
           </div>

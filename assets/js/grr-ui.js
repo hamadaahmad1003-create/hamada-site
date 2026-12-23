@@ -294,8 +294,8 @@
     var note = ar ? T('التحقق بطريقة المتوسط والمدى (AIAG): %GRR = ' + f(ar.pctGRR, 2) + '% وndc = ' + ar.ndc + '. الاختلاف عن ANOVA طبيعي: طريقة المتوسط والمدى بتفصل التكرار والانحياز بدون التفاعل، فبتضخّم أو تقلل النتيجة شوية.',
       'Average-and-range cross-check (AIAG): %GRR = ' + f(ar.pctGRR, 2) + '% and ndc = ' + ar.ndc + '. The difference from ANOVA is expected: the range method splits repeatability and bias without the interaction.') : '';
     host.innerHTML = M.reading({
-      level: band === 'ok' ? 'ok' : band === 'warn' ? 'warn' : 'bad',
-      badge: band === 'ok' ? T('نظام مقبول', 'Acceptable') : band === 'warn' ? T('مشروط', 'Conditional') : T('مرفوض', 'Rejected'),
+      level: band === 'ok' ? 'ok' : band === 'warn' ? 'warn' : band === 'unknown' ? 'warn' : 'bad',
+      badge: band === 'ok' ? T('نظام مقبول', 'Acceptable') : band === 'warn' ? T('مشروط', 'Conditional') : band === 'unknown' ? T('غير صالح — التباين الكلي صفر', 'Not valid — zero total variation') : T('مرفوض', 'Rejected'),
       head: '%GRR ' + f(pct, 1) + '% · ndc ' + an.ndc + (pctTol ? ' · %Tol ' + f(pctTol, 1) + '%' : ''),
       what: what, cause: cause, action: action, note: note
     });
