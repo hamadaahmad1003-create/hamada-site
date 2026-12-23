@@ -223,9 +223,9 @@
     <section class="hero">
       <h1>من حجم الدفعة إلى قرار مكتوب</h1>
       <p>
-        الأداة دي مبنية على برنامج <span class="font-mono-num">MIL STD 105E</span> بتاعك: نفس جداول حرف الكود،
-        نفس أحجام العينات من A لـ S، نفس قيم Ac/Re لكل AQL في الفحص الطبيعي والمشدد والمخفف،
-        ونفس قاعدة العيوب الحرجة. كل رقم هنا اتقارن بمخرجات البايثون حالة بحالة.
+        كل رقم في الأداة دي مأخوذ من نص معيار <span class="font-mono-num">ISO 2859-1:2026</span> نفسه:
+        جدول حروف الكود، وأحجام العينات من A لـ S، وقيم Ac/Re لكل AQL في الفحص الطبيعي والمشدد والمخفف،
+        وجداول العينة المزدوجة والمتعددة، وقواعد التبديل الرسمية.
       </p>
       <p class="mt-2 text-[11px] text-sky-200/90">
         <span class="legend-dot" style="background:#ff3333"></span>حرجة
@@ -270,12 +270,9 @@
               <option value="reduced">مخفف (Reduced)</option>
             </select>
           </label>
-          <label class="text-xs font-bold">مصدر الأرقام
-            <select id="sourceSelect" class="cell-input mt-1">
-              <option value="iso" selected>ISO 2859-1:2026 (المعيار)</option>
-              <option value="python">ملف البايثون (حمادة)</option>
-            </select>
-          </label>
+          <select id="sourceSelect" hidden>
+            <option value="iso" selected>ISO 2859-1:2026</option>
+          </select>
         </div>
 
         <div id="samplingTypeNote" class="note note-info" hidden></div>
@@ -567,10 +564,9 @@
       <div class="card p-4 space-y-2">
         <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-amber-600"></i>حدود الأداة (شفافية)</h2>
         <ul class="list-disc pe-5 space-y-1 text-xs text-slate-700 leading-relaxed">
-          <li>الجداول مأخوذة حرفيًا من ملف البايثون، ومنها الخانات الفاضية اللي بتطلع رسالة «استخدم السهم ↕».</li>
-          <li>جداول Ac/Re في الملف بتغطي الأكواد A حتى R. الكود S موجود في جدول الأحجام (3150) لكن مفيش له صف Ac/Re، فمش بيتولد رقم من عندنا.</li>
-          <li>مافيش جداول للعينة المزدوجة أو المتعددة في الملف، فاختيارهم بيعرض تنبيه فجوة بدل أرقام مخترعة.</li>
-          <li>منحنى OC حساب ذي الحدين (مش موجود في الملف)، ومكتوب تحته صراحة.</li>
+          <li>الجداول مأخوذة من نص المعيار، ومنها الخانات اللي المعيار بيسيبها بسهم (↑/↓) ومعناها «استخدم أول خطة متاحة» — ودي بتتنفذ زي ما المعيار بيقول، مش بتتملى برقم من عندنا.</li>
+          <li>الكود S موجود في جدول الأحجام (3150) من غير صف Ac/Re، فمش بيتولد رقم من عندنا.</li>
+          <li>منحنى OC حساب رياضي قياسي بتقريب ذي الحدين، ومكتوب تحته صراحة إنه مش رقم منقول من المعيار.</li>
         </ul>
       </div>
     </section>
