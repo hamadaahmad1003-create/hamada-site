@@ -118,15 +118,21 @@
   function compute() {
     var all = items(), per = {}, tot = 0, totW = 0;
     CATS.forEach(function (c) { per[c.k] = { s: 0, w: 0, gaps: [], n: 0 }; });
+    var answered = 0;
     all.forEach(function (it) {
       var w = st.weight[it.id], sc = st.score[it.id];
-      per[it.cat].s += w * sc; per[it.cat].w += 2 * w; per[it.cat].n++;
+      per[it.cat].n++;
+      /* an item nobody has judged yet stays out of the denominator: readiness
+         is measured on what was assessed, not on a fixed 45 */
+      if (sc == null) return;
+      answered++;
+      per[it.cat].s += w * sc; per[it.cat].w += 2 * w;
       tot += w * sc; totW += 2 * w;
       if (sc < 2) per[it.cat].gaps.push({ id: it.id, ar: it.ar, en: it.en, w: w, sc: sc, gap: (2 - sc) * w });
     });
     var pct = {};
     CATS.forEach(function (c) { pct[c.k] = per[c.k].w ? per[c.k].s / per[c.k].w * 100 : 0; });
-    return { per: per, pct: pct, overall: totW ? tot / totW * 100 : 0, gaps: all.filter(function (it) { return st.score[it.id] < 2; }) };
+    return { per: per, pct: pct, overall: totW ? tot / totW * 100 : 0, answered: answered, totalItems: all.length, gaps: all.filter(function (it) { return st.score[it.id] != null && st.score[it.id] < 2; }) };
   }
   function renderAssess() {
     var host = $('#fmGrid');
@@ -170,6 +176,7 @@
     ranked.sort(function (a, b) { return b.g.w - a.g.w; });
     MT.panel.stats('#fmStats', [
       { k: T('الجاهزية الكلية', 'Overall readiness'), v: f(r.overall, 1) + '%', tone: r.overall >= st.target ? 'ok' : r.overall >= 60 ? 'warn' : 'bad' },
+      { k: T('البنود المجابة', 'Items answered'), v: r.answered + ' / ' + r.totalItems, tone: r.answered < r.totalItems ? 'warn' : 'ok' },
       { k: T('الفرد', 'Man'), v: f(r.pct.man, 0) + '%' }, { k: T('الماكينة', 'Machine'), v: f(r.pct.machine, 0) + '%' },
       { k: T('المادة', 'Material'), v: f(r.pct.material, 0) + '%' }, { k: T('الطريقة', 'Method'), v: f(r.pct.method, 0) + '%' },
       { k: T('فجوات', 'Gaps'), v: r.gaps.length, tone: r.gaps.length ? 'warn' : 'ok' },
