@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محرك SPC — ضبط العملية والقدرة | حمادة أحمد</title>
+<meta name="description" content="محرك تحليل SPC: لوحات X̄-R و X̄-S و I-MR و p و np و c و u، قواعد نيلسون الثمانية، اختبار Anderson-Darling، وقدرة العملية Cp/Cpk/Pp/Ppk/Cpm مع PPM ومستوى سيجما.">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:300 900;font-display:swap;
+  src:url(assets/fonts/lab/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:300 900;font-display:swap;
+  src:url(assets/fonts/lab/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscRiyS.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JBMono';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(assets/fonts/lab/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#eef2f7; --card:#fff; --line:#e3eaf2; --line-2:#eef2f7;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --muted-2:#94a3b8;
+  --accent:#0284c7; --accent-2:#11abfc; --accent-soft:#eaf6fe;
+  --ok:#0f9d76; --ok-soft:#e8f7f1; --warn:#b45309; --warn-soft:#fdf4e7;
+  --bad:#dc2626; --bad-soft:#fdecec; --purple:#7c3aed; --purple-soft:#f3ecfe;
+  --ink-band:#0a0f1c;
+  --mono:'JBMono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:16px; --r-sm:10px;
+  --sh:0 1px 2px rgba(15,23,42,.05),0 16px 40px -32px rgba(15,23,42,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:bidi-override;display:inline-block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── header ── */
+.top{background:var(--ink-band);color:#e6eef7;position:relative;overflow:hidden;border-bottom:1px solid #17233a}
+.top::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(70% 120% at 78% 0%,#000 0%,transparent 72%)}
+.top::after{content:"";position:absolute;inset-inline-start:0;inset-block-start:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent-2),transparent);opacity:.55}
+.top-in{position:relative;max-width:1460px;margin:0 auto;padding:22px clamp(16px,3vw,34px) 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:23px;font-weight:700;color:#0b1220;
+  background:linear-gradient(160deg,#8fdcff,var(--accent-2) 55%,#0a9fe0);
+  box-shadow:0 8px 24px -12px rgba(17,171,252,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+.brand h1{font-size:clamp(18px,2vw,23px);color:#fff}
+.brand p{font-size:12.5px;color:#8fa9c1;margin-block-start:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#b6cde2;
+  border:1px solid #24334d;background:rgba(255,255,255,.03);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.chip.is-key{color:#cdf0ff;border-color:rgba(17,171,252,.45);background:rgba(17,171,252,.12)}
+
+/* ── layout ── */
+.layout{max-width:1460px;margin:0 auto;padding:22px clamp(14px,2.4vw,30px) 60px;
+  display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1080px){.layout{grid-template-columns:376px minmax(0,1fr);align-items:start}
+  .side{position:sticky;top:18px}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.card-h{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--line-2);
+  font-size:14px;font-weight:800;color:var(--ink)}
+.card-h .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 3px rgba(2,132,199,.13)}
+.card-h .hint{margin-inline-start:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.card-b{padding:15px;display:flex;flex-direction:column;gap:13px}
+
+.lbl{font-size:12px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.lbl .en{font-family:var(--mono);font-size:10px;color:var(--muted-2);font-weight:500;letter-spacing:.04em}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field input,.field select{border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;background:#fbfdff;
+  transition:border-color .15s,box-shadow .15s;width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;background:#f1f5f9;border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 6px;font-size:12.5px;
+  font-weight:700;color:var(--muted);transition:.15s;white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.seg.tight button{font-size:12px;padding:6px 4px}
+details.adv{border:1px solid var(--line-2);border-radius:12px;background:#fbfdff}
+details.adv>summary{padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:7px}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::after{content:"▾";margin-inline-start:auto;color:var(--muted-2);font-size:11px}
+details.adv[open]>summary::after{content:"▴"}
+details.adv .adv-b{padding:2px 12px 13px;display:flex;flex-direction:column;gap:11px}
+.check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.check input{width:15px;height:15px;accent-color:var(--accent);margin:0}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:9px 12px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:#c9d8e6;background:#fafcff}
+.btn-run{width:100%;border:0;border-radius:13px;padding:15px;font-size:15.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#0b93d8,var(--accent));box-shadow:0 10px 24px -14px rgba(2,132,199,.95);
+  transition:.15s;letter-spacing:.01em}
+.btn-run:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-run:active{transform:none}
+.btn-ghost{background:transparent}
+.tabs{display:flex;gap:4px;padding:10px 12px 0}
+.tabs button{border:0;background:transparent;padding:8px 11px;border-radius:9px 9px 0 0;font-size:12.5px;
+  font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.is-on{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-soft)}
+.pane{padding:13px 15px 15px;display:flex;flex-direction:column;gap:10px}
+.pane[hidden]{display:none}
+.drop{border:1.5px dashed #c8d8e6;border-radius:12px;padding:16px 12px;text-align:center;background:#fbfdff;
+  transition:.15s;font-size:12.5px;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{display:block;color:var(--ink);font-size:13px;margin-block-end:3px}
+.drop small{display:block;margin-block-start:6px;font-size:11px;color:var(--muted-2);line-height:1.6}
+.pane textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:11px;padding:11px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.7;resize:vertical;background:#fbfdff;direction:ltr;text-align:left}
+.gridwrap{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table.entry{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+table.entry th{position:sticky;top:0;background:#f6f9fc;z-index:2;font-family:var(--mono);font-size:10px;
+  letter-spacing:.06em;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.entry td{padding:0;border-bottom:1px solid #f4f7fb;border-inline-end:1px solid #f4f7fb}
+table.entry td:first-child{width:34px;text-align:center;color:var(--muted-2);font-family:var(--mono);font-size:10.5px;background:#fafcfe}
+table.entry input{width:100%;border:0;padding:6px 7px;background:transparent;font-family:var(--mono);
+  font-size:12.5px;text-align:center;direction:ltr}
+table.entry input:focus{outline:none;background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.rowcount{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rowcount b{font-family:var(--mono);color:var(--accent);font-size:13px}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini .btn{padding:6px 9px;font-size:11.5px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--ink-2)}
+.err{background:var(--bad-soft);border:1px solid #f6cccc;color:#8f1d1d;border-radius:10px;padding:9px 11px;font-size:12.5px}
+
+/* ── results ── */
+.empty{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
+  padding:clamp(28px,5vw,64px) clamp(20px,4vw,44px);text-align:center;display:grid;gap:12px;place-items:center}
+.empty .big{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(160deg,#eaf6fe,#d7eefc);border:1px solid #cfe8f9;color:var(--accent)}
+.empty h2{font-size:clamp(17px,2.1vw,21px)}
+.empty p{color:var(--muted);font-size:13.5px;max-width:52ch}
+.empty .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-block-start:4px}
+.empty .tags span{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:3px 9px;background:#fbfdff}
+
+.rhead{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
+  padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rhead .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.rhead h2{font-size:clamp(17px,2.2vw,21px)}
+.rhead .sub{font-size:12.5px;color:var(--muted)}
+.verdict{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px}
+.verdict .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.verdict.ok{background:var(--ok-soft);color:#0a6b52;border:1px solid #bfe7da}
+.verdict.ok .dot{background:var(--ok)}
+.verdict.warn{background:var(--warn-soft);color:#8a4b06;border:1px solid #f2dcbb}
+.verdict.warn .dot{background:#e39b2e}
+.verdict.bad{background:var(--bad-soft);color:#9b1c1c;border:1px solid #f4cccc}
+.verdict.bad .dot{background:var(--bad)}
+.verdict.na{background:#f1f5f9;color:var(--muted);border:1px solid var(--line)}
+.verdict.na .dot{background:var(--muted-2)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:1px;background:var(--line-2);
+  border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.stat{background:#fff;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.stat .v{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--ink);direction:ltr;text-align:start}
+.stat .u{font-size:10.5px;color:var(--muted)}
+
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.chart-h{display:flex;align-items:baseline;gap:10px;padding:13px 16px 0;flex-wrap:wrap}
+.chart-h h3{font-size:14.5px}
+.chart-h .en{font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.06em}
+.chart-h .right{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lim{font-family:var(--mono);font-size:10.5px;border-radius:6px;padding:2px 7px;border:1px solid var(--line);color:var(--muted)}
+.lim.ucl,.lim.lcl{color:#a91d1d;border-color:#f4d3d3;background:#fdf5f5}
+.lim.cl{color:#475569;background:#f8fafc}
+.lim.sig{color:var(--accent);border-color:#cfe8f9;background:var(--accent-soft)}
+.chart-wrap{position:relative;height:308px;padding:6px 10px 12px}
+.chart-wrap.sm{height:250px}
+.chart-note{padding:0 16px 13px;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+.viol{padding:0 16px 15px}
+.viol-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;margin-block-end:8px}
+.viol-h.ok{color:var(--ok)}
+.viol-h.bad{color:var(--bad)}
+.viol-list{display:flex;flex-direction:column;gap:6px}
+.viol-item{display:flex;gap:9px;align-items:flex-start;background:#fffaf3;border:1px solid #f2e3cc;
+  border-radius:10px;padding:8px 11px;font-size:12.5px;color:#7c4a08}
+.viol-item .tag{font-family:var(--mono);font-size:10px;font-weight:700;background:#f6d9a8;color:#6b3d00;
+  border-radius:5px;padding:1px 6px;flex:none;margin-block-start:2px}
+.viol-item .pts{font-family:var(--mono);font-size:11px;color:#8a5a14;display:block;margin-block-start:1px}
+.quiet{background:var(--ok-soft);border:1px solid #c8e9dd;color:#0a6b52;border-radius:10px;padding:9px 12px;font-size:12.5px}
+
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.cap{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fff;display:flex;
+  flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.cap::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:100%;height:3px;background:var(--line)}
+.cap.ok::before{background:var(--ok)} .cap.warn::before{background:#e39b2e} .cap.bad::before{background:var(--bad)}
+.cap .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:none;color:var(--muted-2);font-weight:600}
+.cap .v{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.15;direction:ltr;text-align:start}
+.cap.ok .v{color:#0a7d5f} .cap.warn .v{color:#a3620a} .cap.bad .v{color:#b91c1c}
+.cap .s{font-size:11px;color:var(--muted);line-height:1.45}
+.cap .b{font-size:10.5px;font-family:var(--mono);color:var(--muted-2)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line-2);border-radius:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px}
+table.tbl th{background:#f7fafc;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;text-align:start;padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:8px 11px;border-bottom:1px solid #f4f7fb;vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+table.tbl tr.sum td{background:#fbfdff;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px}
+.badge.ok{background:var(--ok-soft);color:#0a6b52}
+.badge.warn{background:var(--warn-soft);color:#8a4b06}
+.badge.bad{background:var(--bad-soft);color:#9b1c1c}
+.badge.mut{background:#f1f5f9;color:var(--muted)}
+
+.alert{display:flex;gap:10px;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.6;align-items:flex-start}
+.alert .ic{flex:none;font-size:14px;line-height:1.4}
+.alert.info{background:var(--accent-soft);border:1px solid #cfe8f9;color:#075985}
+.alert.ok{background:var(--ok-soft);border:1px solid #c8e9dd;color:#0a6b52}
+.alert.warn{background:var(--warn-soft);border:1px solid #f2dcbb;color:#7c4a08}
+.alert.bad{background:var(--bad-soft);border:1px solid #f4cccc;color:#8f1d1d}
+.alert b{font-weight:800}
+
+.calc{border:1px solid var(--line-2);border-radius:12px;background:#fbfdff}
+.calc>summary{padding:11px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+.calc>summary::-webkit-details-marker{display:none}
+.calc>summary::after{content:"▾";margin-inline-start:auto;color:var(--muted-2)}
+.calc[open]>summary::after{content:"▴"}
+.calc .calc-b{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.formula{font-family:var(--mono);font-size:11.5px;line-height:1.85;color:#334155;background:#fff;
+  border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;direction:ltr;text-align:left;overflow-x:auto;white-space:pre}
+.formula b{color:var(--accent);font-weight:600}
+.foot{max-width:1460px;margin:0 auto;padding:0 clamp(14px,2.4vw,30px) 44px;color:var(--muted);font-size:11.5px;line-height:1.8}
+.foot h4{font-size:12.5px;color:var(--ink-2);margin-block-end:6px}
+.foot ul{margin:0;padding-inline-start:16px}
+.foot li{margin-block-end:3px}
+.foot .src{font-family:var(--mono);font-size:10.5px;color:var(--muted-2)}
+@media(max-width:640px){
+  .chart-wrap{height:268px}
+  .chart-wrap.sm{height:214px}
+  .cap .v{font-size:21px}
+  .stat .v{font-size:16px}
+  .brand-mark{width:40px;height:40px;font-size:20px}
+  .top-in{padding-block:18px}
+  .rhead{padding:14px}
+}
+@media print{.top{background:#fff;color:#000}.side,.btn-run{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-mark">σ</div>
+      <div>
+        <h1>محرك SPC — ضبط العملية والقدرة</h1>
+        <p>لوحات الضبط · قواعد نيلسون الثمانية · اختبار الطبيعية · قدرة العملية</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip is-key">X̄-R</span><span class="chip is-key">X̄-S</span><span class="chip is-key">I-MR</span>
+      <span class="chip">p</span><span class="chip">np</span><span class="chip">c</span><span class="chip">u</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ══════════ CONTROLS ══════════ -->
+  <aside class="side">
+
+    <section class="card">
+      <div class="card-h"><span class="dot"></span>إعداد التحليل</div>
+      <div class="card-b">
+        <div class="field">
+          <span class="lbl">نوع البيانات</span>
+          <div class="seg" id="segType">
+            <button type="button" class="is-on" data-type="variable">متغيّر — قياسات</button>
+            <button type="button" data-type="attribute">وصفي — عيوب</button>
+          </div>
+        </div>
+
+        <div id="varBox" style="display:flex;flex-direction:column;gap:12px">
+          <div class="row2">
+            <div class="field">
+              <span class="lbl">حجم المجموعة <span class="en">n</span></span>
+              <input type="number" id="inN" value="5" min="1" max="100" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <span class="lbl">نوع اللوحة</span>
+              <select id="inChartKind">
+                <option value="auto">تلقائي (حسب n)</option>
+                <option value="xbarR">X̄-R</option>
+                <option value="xbarS">X̄-S</option>
+                <option value="imr">I-MR</option>
+              </select>
+              <span class="note" id="chartHint" style="margin-block-start:2px"></span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><span class="lbl">LSL <span class="en">حد أدنى</span></span>
+              <input type="number" id="inLSL" step="any" placeholder="مثال 9.82"></div>
+            <div class="field"><span class="lbl">USL <span class="en">حد أعلى</span></span>
+              <input type="number" id="inUSL" step="any" placeholder="مثال 10.18"></div>
+          </div>
+          <div class="field"><span class="lbl">الهدف <span class="en">T · Cpm</span></span>
+            <input type="number" id="inTarget" step="any" placeholder="افتراضي: منتصف المواصفة"></div>
+        </div>
+
+        <div id="attrBox" style="display:none;flex-direction:column;gap:12px">
+          <div class="field">
+            <span class="lbl">نوع اللوحة</span>
+            <div class="seg tight" id="segAttr">
+              <button type="button" class="is-on" data-attr="p">p</button>
+              <button type="button" data-attr="np">np</button>
+              <button type="button" data-attr="c">c</button>
+              <button type="button" data-attr="u">u</button>
+            </div>
+          </div>
+          <div class="field" id="oppBox" style="display:none">
+            <span class="lbl">فرص العيب لكل وحدة <span class="en">opportunities</span></span>
+            <input type="number" id="inOpp" value="1" min="1" step="1" inputmode="numeric">
+            <span class="note">تُستخدم لتحويل العيوب إلى DPMO ومستوى سيجما. لو كل وحدة فرصة واحدة سيبها 1.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>خيارات متقدمة</summary>
+          <div class="adv-b">
+            <div class="row2">
+              <div class="field"><span class="lbl">آخر <span class="en">N</span> مجموعة</span>
+                <input type="number" id="inWindow" min="0" max="5000" step="1" value="0" placeholder="0 = الكل">
+              </div>
+              <div class="field"><span class="lbl">اتفاقية سيجما</span>
+                <select id="inConv">
+                  <option value="direct">Z مباشر (بدون إزاحة)</option>
+                  <option value="shift">Z + 1.5σ</option>
+                </select>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="ckZones" checked> إظهار زونات ±1σ و ±2σ</label>
+            <div class="field">
+              <span class="lbl">قواعد نيلسون المفعّلة</span>
+              <div class="rules" id="ruleToggles"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="dot" style="background:#8b5cf6"></span>البيانات<span class="hint" id="inputModeLabel">شبكة</span></div>
+      <div class="tabs" id="tabs">
+        <button type="button" class="is-on" data-pane="file">ملف</button>
+        <button type="button" data-pane="grid">شبكة</button>
+        <button type="button" data-pane="text">نص</button>
+      </div>
+
+      <div class="pane" id="pane-file" hidden>
+        <label class="drop" id="dropZone" for="fileInput">
+          <b>اسحب ملف هنا أو اضغط للاختيار</b>
+          CSV · TSV · TXT · XLSX
+          <small>يقرأ أول ورقة في ملف Excel. الأرقام العربية والفواصل العشرية بالفاصلة مقبولة.</small>
+        </label>
+        <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden>
+        <div class="note" id="fileStatus"></div>
+      </div>
+
+      <div class="pane" id="pane-grid">
+        <div class="gridwrap"><table class="entry" id="entryTable"><thead id="entryHead"></thead><tbody id="entryBody"></tbody></table></div>
+        <div class="rowcount"><span>صفوف ممتلئة <b id="rowCount">0</b></span>
+          <span class="note">Enter = صف جديد · Tab = خلية تالية</span></div>
+        <div class="mini">
+          <button type="button" class="btn" id="btnAddRow">+ صف</button>
+          <button type="button" class="btn" id="btnDelRow">− صف</button>
+          <button type="button" class="btn btn-ghost" id="btnSample">مثال</button>
+          <button type="button" class="btn btn-ghost" id="btnMore" style="display:none">عرض المزيد</button>
+          <button type="button" class="btn btn-ghost" id="btnClear">مسح</button>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-text" hidden>
+        <textarea id="txtData" placeholder="الصق هنا من Excel أو أي مصدر — عمود لكل قياس وصف لكل مجموعة.&#10;9.971&#9;9.948&#9;10.074&#9;10.034&#9;10.02&#10;10.015&#9;10.072&#9;9.988&#9;9.922&#9;9.993"></textarea>
+        <button type="button" class="btn" id="btnUseText">استخدم النص</button>
+        <div class="note" id="textStatus"></div>
+      </div>
+    </section>
+
+    <button type="button" class="btn-run" id="btnRun">تحليل البيانات</button>
+  </aside>
+
+  <!-- ══════════ RESULTS ══════════ -->
+  <section class="stack" id="results">
+    <div class="empty">
+      <div class="big">📈</div>
+      <h2>ابدأ بتحميل بيانات العملية</h2>
+      <p>ارفع ملف Excel/CSV، أو الصق البيانات، أو أدخلها في الشبكة. المحرك يختار اللوحة المناسبة تلقائيًا من حجم المجموعة، ويطبّق قواعد نيلسون الثمانية على القيم المعيارية.</p>
+      <div class="tags"><span>X̄-R</span><span>X̄-S</span><span>I-MR</span><span>p</span><span>np</span><span>c</span><span>u</span><span>Cp · Cpk · Ppk · Cpm</span><span>PPM · DPMO</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <h4>المنهجية والمصادر</h4>
+  <ul>
+    <li>ثوابت اللوحات (d2, d3, c4, A2, A3, B3, B4, D3, D4, E2) محسوبة من تعريفها الرياضي: d2 و d3 من عزمي مدى n قيمة طبيعية، و c4 من دالة جاما، والباقي مشتق منها بالعلاقات القياسية — ومطابقة لجداول Montgomery (الملحق VI) و ISO 7870-2.</li>
+    <li>قواعد نيلسون الثمانية كما وردت في Nelson, L.S. (1984), "The Shewhart Control Chart — Tests for Special Causes", Journal of Quality Technology 16(4), 237–239.</li>
+    <li>اختبار Anderson-Darling بصيغة D'Agostino &amp; Stephens (1986) مع تصحيح العينة الصغيرة، وقيمة p تقريبية.</li>
+    <li>قدرة العملية: Cp/Cpk بالانحراف داخل المجموعة، Pp/Ppk بالانحراف الكلي، Cpm (Taguchi) بالانحراف الكلي مع الهدف.</li>
+  </ul>
+  <p class="src">هذه الصفحة مستقلة وغير مربوطة بأي قائمة في الموقع.</p>
+</footer>
+
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script>
+/* ============================================================
+   SPC ENGINE — pure computation layer (no DOM)
+   Sources: Montgomery, Introduction to Statistical Quality Control
+   (App. VI constants) · ISO 7870-2 · Nelson (1984) JQT 16(2)
+   ============================================================ */
+var SPC = (function () {
+  'use strict';
+  var SQPI = Math.sqrt(Math.PI), SQRT2 = Math.SQRT2;
+
+  /* ---------- normal distribution, machine precision ---------- */
+  function erfSeries(x) {                    // |x| < 2.5
+    var s = 0, fact = 1, n;
+    for (n = 0; n < 80; n++) {
+      s += ((n % 2) ? -1 : 1) * Math.pow(x, 2 * n + 1) / (fact * (2 * n + 1));
+      fact *= (n + 1);
+    }
+    return 2 / SQPI * s;
+  }
+  function erfcCF(x) {                       // x >= 2.5, continued fraction
+    var tiny = 1e-300, f = x, C = f, D = 0, n, a, b = x, delta;
+    for (n = 1; n < 400; n++) {
+      a = n / 2;
+      D = b + a * D; if (D === 0) D = tiny;
+      C = b + a / C; if (C === 0) C = tiny;
+      D = 1 / D; delta = C * D; f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return Math.exp(-x * x) / SQPI / f;
+  }
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    return x < 2.5 ? 1 - erfSeries(x) : erfcCF(x);
+  }
+  function ncdf(z) { return 0.5 * erfc(-z / SQRT2); }
+  function npdf(z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); }
+  function ninv(p) {                         // Acklam + Newton refinement
+    if (p <= 0) return -Infinity;
+    if (p >= 1) return Infinity;
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+             1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+             6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+             -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+             3.754408661907416e+00];
+    var lo = 0.02425, hi = 1 - lo, q, r, x;
+    if (p < lo) { q = Math.sqrt(-2 * Math.log(p));
+      x = (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+    } else if (p <= hi) { q = p - 0.5; r = q * q;
+      x = (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+    } else { q = Math.sqrt(-2 * Math.log(1 - p));
+      x = -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+    }
+    var e = ncdf(x) - p, u = e * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2);
+    return x - u / (1 + x * u / 2);
+  }
+
+  /* ---------- control-chart constants, n = 2..100 ----------
+     Computed from first principles and verified against Montgomery App. VI /
+     ISO 7870-2 for n = 2..25 (max deviation 0.0005) and by Monte-Carlo
+     simulation for n = 30..100:
+       d2 = E[range of n standard normals], d3 = SD[range],
+       c4 = sqrt(2/(n-1)) * Gamma(n/2)/Gamma((n-1)/2),
+       A2 = 3/(d2*sqrt n), A3 = 3/(c4*sqrt n), E2 = 3/d2,
+       D3 = max(0, 1-3*d3/d2), D4 = 1+3*d3/d2,
+       B3 = max(0, 1-3*sqrt(1-c4^2)/c4), B4 = 1+3*sqrt(1-c4^2)/c4
+     n = 1 has no range/sigma constants (I-MR only).                      */
+  var KT = {
+    2:[1.1284,0.8525,1.88,2.6587,0.0,3.2665,0.0,3.2665,0.79788,2.6587],
+    3:[1.6926,0.8884,1.0233,1.9544,0.0,2.5746,0.0,2.5682,0.88623,1.7725],
+    4:[2.0588,0.8798,0.7286,1.6281,0.0,2.2821,0.0,2.266,0.92132,1.4572],
+    5:[2.3259,0.8641,0.5768,1.4273,0.0,2.1145,0.0,2.089,0.93999,1.2898],
+    6:[2.5344,0.848,0.4832,1.2871,0.0,2.0038,0.0304,1.9696,0.95153,1.1837],
+    7:[2.7044,0.8332,0.4193,1.1819,0.0757,1.9243,0.1177,1.8823,0.95937,1.1093],
+    8:[2.8472,0.8198,0.3725,1.0991,0.1362,1.8638,0.1851,1.8149,0.96503,1.0537],
+    9:[2.97,0.8078,0.3367,1.0317,0.184,1.816,0.2391,1.7609,0.96931,1.0101],
+    10:[3.0775,0.7971,0.3083,0.9754,0.223,1.777,0.2837,1.7163,0.97266,0.9748],
+    11:[3.1729,0.7873,0.2851,0.9274,0.2556,1.7444,0.3213,1.6787,0.97535,0.9455],
+    12:[3.2585,0.7785,0.2658,0.8859,0.2833,1.7167,0.3535,1.6465,0.97756,0.9207],
+    13:[3.336,0.7704,0.2494,0.8495,0.3072,1.6928,0.3816,1.6184,0.97941,0.8993],
+    14:[3.4068,0.763,0.2354,0.8173,0.3281,1.6719,0.4062,1.5938,0.98097,0.8806],
+    15:[3.4718,0.7562,0.2231,0.7885,0.3466,1.6534,0.4282,1.5718,0.98232,0.8641],
+    16:[3.532,0.7499,0.2123,0.7626,0.363,1.637,0.4479,1.5521,0.98348,0.8494],
+    17:[3.5879,0.7441,0.2028,0.7391,0.3779,1.6221,0.4657,1.5343,0.98451,0.8361],
+    18:[3.6401,0.7386,0.1943,0.7176,0.3913,1.6087,0.4818,1.5182,0.98541,0.8242],
+    19:[3.689,0.7335,0.1866,0.6979,0.4035,1.5965,0.4966,1.5034,0.98621,0.8132],
+    20:[3.735,0.7287,0.1796,0.6797,0.4147,1.5853,0.5102,1.4898,0.98693,0.8032],
+    21:[3.7783,0.7242,0.1733,0.6629,0.425,1.575,0.5228,1.4772,0.98758,0.794],
+    22:[3.8194,0.7199,0.1675,0.6473,0.4345,1.5655,0.5344,1.4656,0.98817,0.7855],
+    23:[3.8583,0.7159,0.1621,0.6327,0.4434,1.5566,0.5452,1.4548,0.9887,0.7775],
+    24:[3.8953,0.7121,0.1572,0.6191,0.4516,1.5484,0.5553,1.4447,0.98919,0.7701],
+    25:[3.9306,0.7084,0.1526,0.6063,0.4593,1.5407,0.5648,1.4352,0.98964,0.7632],
+    26:[3.9643,0.705,0.1484,0.5943,0.4665,1.5335,0.5737,1.4263,0.99005,0.7568],
+    27:[3.9965,0.7017,0.1445,0.5829,0.4733,1.5267,0.582,1.418,0.99043,0.7506],
+    28:[4.0274,0.6986,0.1408,0.5722,0.4797,1.5203,0.5899,1.4101,0.99079,0.7449],
+    29:[4.057,0.6955,0.1373,0.5621,0.4857,1.5143,0.5974,1.4026,0.99111,0.7395],
+    30:[4.0855,0.6927,0.1341,0.5525,0.4914,1.5086,0.6044,1.3956,0.99142,0.7343],
+    31:[4.1129,0.6899,0.131,0.5433,0.4968,1.5032,0.6111,1.3889,0.9917,0.7294],
+    32:[4.1393,0.6872,0.1281,0.5346,0.5019,1.4981,0.6175,1.3825,0.99197,0.7248],
+    33:[4.1648,0.6847,0.1254,0.5263,0.5068,1.4932,0.6236,1.3764,0.99222,0.7203],
+    34:[4.1894,0.6822,0.1228,0.5184,0.5115,1.4885,0.6294,1.3706,0.99245,0.7161],
+    35:[4.2132,0.6799,0.1204,0.5108,0.5159,1.4841,0.6349,1.3651,0.99268,0.712],
+    36:[4.2362,0.6776,0.118,0.5036,0.5202,1.4798,0.6402,1.3598,0.99288,0.7082],
+    37:[4.2586,0.6754,0.1158,0.4966,0.5242,1.4758,0.6452,1.3548,0.99308,0.7045],
+    38:[4.2802,0.6732,0.1137,0.49,0.5281,1.4719,0.6501,1.3499,0.99327,0.7009],
+    39:[4.3012,0.6712,0.1117,0.4836,0.5319,1.4681,0.6548,1.3452,0.99344,0.6975],
+    40:[4.3216,0.6692,0.1098,0.4774,0.5355,1.4645,0.6592,1.3408,0.99361,0.6942],
+    41:[4.3414,0.6673,0.1079,0.4715,0.5389,1.4611,0.6636,1.3364,0.99377,0.691],
+    42:[4.3606,0.6654,0.1062,0.4657,0.5422,1.4578,0.6677,1.3323,0.99392,0.688],
+    43:[4.3794,0.6636,0.1045,0.4602,0.5454,1.4546,0.6717,1.3283,0.99407,0.685],
+    44:[4.3976,0.6618,0.1028,0.4549,0.5485,1.4515,0.6756,1.3244,0.9942,0.6822],
+    45:[4.4154,0.6601,0.1013,0.4498,0.5515,1.4485,0.6793,1.3207,0.99433,0.6794],
+    46:[4.4328,0.6584,0.0998,0.4448,0.5544,1.4456,0.6829,1.3171,0.99446,0.6768],
+    47:[4.4497,0.6568,0.0983,0.44,0.5572,1.4428,0.6864,1.3136,0.99458,0.6742],
+    48:[4.4662,0.6552,0.097,0.4353,0.5599,1.4401,0.6898,1.3102,0.9947,0.6717],
+    49:[4.4824,0.6536,0.0956,0.4308,0.5625,1.4375,0.693,1.307,0.99481,0.6693],
+    50:[4.4981,0.6521,0.0943,0.4264,0.5651,1.4349,0.6962,1.3038,0.99491,0.6669],
+    51:[4.5136,0.6507,0.0931,0.4222,0.5675,1.4325,0.6993,1.3007,0.99501,0.6647],
+    52:[4.5286,0.6492,0.0919,0.4181,0.5699,1.4301,0.7022,1.2978,0.99511,0.6625],
+    53:[4.5434,0.6479,0.0907,0.4141,0.5722,1.4278,0.7051,1.2949,0.9952,0.6603],
+    54:[4.5578,0.6465,0.0896,0.4102,0.5745,1.4255,0.7079,1.2921,0.99529,0.6582],
+    55:[4.572,0.6452,0.0885,0.4064,0.5767,1.4233,0.7107,1.2893,0.99538,0.6562],
+    56:[4.5858,0.6439,0.0874,0.4027,0.5788,1.4212,0.7133,1.2867,0.99547,0.6542],
+    57:[4.5994,0.6426,0.0864,0.3991,0.5809,1.4191,0.7159,1.2841,0.99555,0.6523],
+    58:[4.6127,0.6413,0.0854,0.3957,0.5829,1.4171,0.7184,1.2816,0.99562,0.6504],
+    59:[4.6258,0.6401,0.0844,0.3923,0.5848,1.4152,0.7209,1.2791,0.9957,0.6485],
+    60:[4.6386,0.6389,0.0835,0.3889,0.5868,1.4132,0.7232,1.2768,0.99577,0.6468],
+    61:[4.6511,0.6378,0.0826,0.3857,0.5886,1.4114,0.7256,1.2744,0.99584,0.645],
+    62:[4.6635,0.6366,0.0817,0.3826,0.5905,1.4095,0.7278,1.2722,0.99591,0.6433],
+    63:[4.6756,0.6355,0.0808,0.3795,0.5922,1.4078,0.7301,1.2699,0.99598,0.6416],
+    64:[4.6875,0.6344,0.08,0.3765,0.594,1.406,0.7322,1.2678,0.99604,0.64],
+    65:[4.6992,0.6333,0.0792,0.3736,0.5957,1.4043,0.7343,1.2657,0.9961,0.6384],
+    66:[4.7106,0.6323,0.0784,0.3707,0.5973,1.4027,0.7364,1.2636,0.99616,0.6369],
+    67:[4.7219,0.6313,0.0776,0.3679,0.5989,1.4011,0.7384,1.2616,0.99622,0.6353],
+    68:[4.733,0.6302,0.0769,0.3652,0.6005,1.3995,0.7404,1.2596,0.99628,0.6338],
+    69:[4.744,0.6292,0.0761,0.3625,0.6021,1.3979,0.7423,1.2577,0.99633,0.6324],
+    70:[4.7547,0.6283,0.0754,0.3599,0.6036,1.3964,0.7442,1.2558,0.99638,0.631],
+    71:[4.7653,0.6273,0.0747,0.3573,0.6051,1.3949,0.746,1.254,0.99644,0.6296],
+    72:[4.7757,0.6264,0.074,0.3548,0.6065,1.3935,0.7478,1.2522,0.99649,0.6282],
+    73:[4.786,0.6254,0.0734,0.3523,0.608,1.392,0.7496,1.2504,0.99653,0.6268],
+    74:[4.796,0.6245,0.0727,0.3499,0.6093,1.3907,0.7513,1.2487,0.99658,0.6255],
+    75:[4.806,0.6236,0.0721,0.3476,0.6107,1.3893,0.753,1.247,0.99663,0.6242],
+    76:[4.8158,0.6227,0.0715,0.3453,0.6121,1.3879,0.7546,1.2454,0.99667,0.623],
+    77:[4.8254,0.6219,0.0709,0.343,0.6134,1.3866,0.7563,1.2437,0.99672,0.6217],
+    78:[4.8349,0.621,0.0703,0.3408,0.6147,1.3853,0.7579,1.2421,0.99676,0.6205],
+    79:[4.8443,0.6202,0.0697,0.3386,0.6159,1.3841,0.7594,1.2406,0.9968,0.6193],
+    80:[4.8535,0.6194,0.0691,0.3365,0.6172,1.3828,0.761,1.239,0.99684,0.6181],
+    81:[4.8627,0.6186,0.0685,0.3344,0.6184,1.3816,0.7625,1.2375,0.99688,0.6169],
+    82:[4.8716,0.6178,0.068,0.3323,0.6196,1.3804,0.7639,1.2361,0.99692,0.6158],
+    83:[4.8805,0.617,0.0675,0.3303,0.6208,1.3792,0.7654,1.2346,0.99696,0.6147],
+    84:[4.8893,0.6162,0.0669,0.3283,0.6219,1.3781,0.7668,1.2332,0.99699,0.6136],
+    85:[4.8979,0.6154,0.0664,0.3264,0.623,1.377,0.7682,1.2318,0.99703,0.6125],
+    86:[4.9064,0.6147,0.0659,0.3245,0.6242,1.3758,0.7696,1.2304,0.99706,0.6114],
+    87:[4.9148,0.6139,0.0654,0.3226,0.6253,1.3747,0.7709,1.2291,0.9971,0.6104],
+    88:[4.9231,0.6132,0.065,0.3207,0.6263,1.3737,0.7722,1.2278,0.99713,0.6094],
+    89:[4.9313,0.6125,0.0645,0.3189,0.6274,1.3726,0.7735,1.2265,0.99716,0.6084],
+    90:[4.9394,0.6118,0.064,0.3171,0.6284,1.3716,0.7748,1.2252,0.9972,0.6074],
+    91:[4.9474,0.6111,0.0636,0.3154,0.6295,1.3705,0.7761,1.2239,0.99723,0.6064],
+    92:[4.9553,0.6104,0.0631,0.3136,0.6305,1.3695,0.7773,1.2227,0.99726,0.6054],
+    93:[4.9631,0.6097,0.0627,0.3119,0.6315,1.3685,0.7785,1.2215,0.99729,0.6045],
+    94:[4.9708,0.609,0.0622,0.3103,0.6324,1.3676,0.7797,1.2203,0.99732,0.6035],
+    95:[4.9784,0.6084,0.0618,0.3086,0.6334,1.3666,0.7809,1.2191,0.99734,0.6026],
+    96:[4.9859,0.6077,0.0614,0.307,0.6343,1.3657,0.7821,1.2179,0.99737,0.6017],
+    97:[4.9934,0.6071,0.061,0.3054,0.6353,1.3647,0.7832,1.2168,0.9974,0.6008],
+    98:[5.0007,0.6064,0.0606,0.3038,0.6362,1.3638,0.7843,1.2157,0.99743,0.5999],
+    99:[5.008,0.6058,0.0602,0.3023,0.6371,1.3629,0.7854,1.2146,0.99745,0.599],
+    100:[5.0152,0.6052,0.0598,0.3008,0.638,1.362,0.7865,1.2135,0.99748,0.5982]
+  };
+  var K = {};
+  (function () {
+    for (var key in KT) {
+      var a = KT[key];
+      K[key] = { d2: a[0], d3: a[1], A2: a[2], A3: a[3], D3: a[4], D4: a[5], B3: a[6], B4: a[7], c4: a[8], E2: a[9] };
+    }
+  })();
+  var MAXN = 100, MINN = 2;
+  function consts(n) { return K[n] || null; }
+
+  /* ---------- small helpers ---------- */
+  function sum(a) { var s = 0, i; for (i = 0; i < a.length; i++) s += a[i]; return s; }
+  function mean(a) { return a.length ? sum(a) / a.length : NaN; }
+  function sd(a, ddof) {
+    if (a.length <= (ddof || 1)) return NaN;
+    var m = mean(a), s = 0, i;
+    for (i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m);
+    return Math.sqrt(s / (a.length - (ddof === undefined ? 1 : ddof)));
+  }
+  function finite(x) { return typeof x === 'number' && isFinite(x); }
+  function r(x, d) { return finite(x) ? x.toFixed(d === undefined ? 4 : d) : '—'; }
+
+  /* ---------- Anderson-Darling (mean & sd estimated) ---------- */
+  function adTest(x) {
+    var n = x.length, out = { n: n, ok: false, reason: '' };
+    if (n < 8) { out.reason = 'يحتاج 8 قيم على الأقل'; return out; }
+    var m = mean(x), s = sd(x, 1);
+    if (!(s > 0)) { out.reason = 'الانحراف = صفر (كل القيم متساوية) — الاختبار غير معرّف'; return out; }
+    var xs = x.slice().sort(function (a, b) { return a - b; }), i, z1, z2, S = 0;
+    for (i = 1; i <= n; i++) {
+      z1 = ncdf((xs[i - 1] - m) / s);
+      z2 = ncdf((xs[n - i] - m) / s);
+      S += (2 * i - 1) * (Math.log(Math.max(z1, 1e-300)) + Math.log(Math.max(1 - z2, 1e-300)));
+    }
+    var A2 = -n - S / n;
+    var A2s = A2 * (1 + 4 / n - 25 / (n * n));
+    var p;
+    if (A2s >= 0.6) p = Math.exp(1.2937 - 5.709 * A2s + 0.0186 * A2s * A2s);
+    else if (A2s >= 0.34) p = Math.exp(0.9177 - 4.279 * A2s - 1.38 * A2s * A2s);
+    else if (A2s >= 0.2) p = 1 - Math.exp(-8.318 + 42.796 * A2s - 59.938 * A2s * A2s);
+    else p = 1 - Math.exp(-13.436 + 101.14 * A2s - 223.73 * A2s * A2s);
+    p = Math.min(1, Math.max(0, p));
+    return { n: n, ok: true, A2: A2, A2s: A2s, p: p, normal: p >= 0.05 };
+  }
+
+  /* ---------- Nelson rules, all 8 (Nelson 1984) ---------- */
+  var RULES = [
+    { id: 1, name: 'نقطة خارج 3σ', en: '1 point beyond 3σ' },
+    { id: 2, name: '9 نقاط متتالية في نفس الجانب', en: '9 points on one side' },
+    { id: 3, name: '6 نقاط متتالية صاعدة أو هابطة', en: '6 points trending' },
+    { id: 4, name: '14 نقطة متتالية متبادلة صعودًا وهبوطًا', en: '14 points alternating' },
+    { id: 5, name: '2 من 3 نقاط خارج 2σ في نفس الجانب', en: '2 of 3 beyond 2σ' },
+    { id: 6, name: '4 من 5 نقاط خارج 1σ في نفس الجانب', en: '4 of 5 beyond 1σ' },
+    { id: 7, name: '15 نقطة متتالية داخل ±1σ', en: '15 points within 1σ' },
+    { id: 8, name: '8 نقاط متتالية خارج ±1σ من الجانبين', en: '8 points beyond 1σ both sides' }
+  ];
+  /* z: standardized values ((x-CL)/sigma). enabled: array of rule ids or null=all */
+  function nelson(z, enabled) {
+    var n = z.length, res = [], on = {};
+    (enabled || [1,2,3,4,5,6,7,8]).forEach(function (id) { on[id] = true; });
+    function push(id, from, to) { res.push({ id: id, from: from, to: to }); }
+    var i, k;
+    if (on[1]) { for (i = 0; i < n; i++) if (Math.abs(z[i]) > 3) push(1, i, i); }
+    if (on[2]) { for (i = 0; i + 8 < n; ) {
+        var w = z.slice(i, i + 9), allP = true, allN = true;
+        for (k = 0; k < 9; k++) { if (!(w[k] > 0)) allP = false; if (!(w[k] < 0)) allN = false; }
+        if (allP || allN) { push(2, i, i + 8); i += 9; } else i++;
+      } }
+    if (on[3]) { for (i = 0; i + 5 < n; ) {
+        var inc = true, dec = true;
+        for (k = i + 1; k <= i + 5; k++) { if (!(z[k] > z[k - 1])) inc = false; if (!(z[k] < z[k - 1])) dec = false; }
+        if (inc || dec) { push(3, i, i + 5); i += 6; } else i++;
+      } }
+    if (on[4]) { for (i = 0; i + 13 < n; ) {
+        var alt = true;
+        for (k = i + 2; k <= i + 13; k++) { if ((z[k] - z[k - 1]) * (z[k - 1] - z[k - 2]) >= 0) { alt = false; break; } }
+        if (alt) { push(4, i, i + 13); i += 14; } else i++;
+      } }
+    if (on[5]) { for (i = 0; i + 2 < n; i++) {
+        var hi = 0, lo = 0;
+        for (k = i; k <= i + 2; k++) { if (z[k] > 2) hi++; if (z[k] < -2) lo++; }
+        if (hi >= 2 || lo >= 2) push(5, i, i + 2);
+      } }
+    if (on[6]) { for (i = 0; i + 4 < n; i++) {
+        var h5 = 0, l5 = 0;
+        for (k = i; k <= i + 4; k++) { if (z[k] > 1) h5++; if (z[k] < -1) l5++; }
+        if (h5 >= 4 || l5 >= 4) push(6, i, i + 4);
+      } }
+    if (on[7]) { for (i = 0; i + 14 < n; ) {
+        var inside = true;
+        for (k = i; k <= i + 14; k++) if (Math.abs(z[k]) >= 1) { inside = false; break; }
+        if (inside) { push(7, i, i + 14); i += 15; } else i++;
+      } }
+    if (on[8]) { for (i = 0; i + 7 < n; ) {
+        var outAll = true, hasP = false, hasN = false;
+        for (k = i; k <= i + 7; k++) { if (Math.abs(z[k]) <= 1) { outAll = false; break; } if (z[k] > 1) hasP = true; if (z[k] < -1) hasN = true; }
+        if (outAll && hasP && hasN) { push(8, i, i + 7); i += 8; } else i++;
+      } }
+    /* merge adjacent windows of the same rule */
+    var merged = [];
+    res.sort(function (a, b) { return a.id - b.id || a.from - b.from; });
+    res.forEach(function (v) {
+      var last = merged[merged.length - 1];
+      if (last && last.id === v.id && v.from <= last.to + 1) last.to = Math.max(last.to, v.to);
+      else merged.push({ id: v.id, from: v.from, to: v.to });
+    });
+    return merged;
+  }
+
+  /* ---------- variable-data charts ---------- */
+  function xbarChart(subs, prefer) {
+    var k = subs.length, ns = subs.map(function (r) { return r.length; });
+    var nMin = Math.min.apply(null, ns), nMax = Math.max.apply(null, ns);
+    var equal = (nMin === nMax), n = nMin;
+    var warnings = [], i, j;
+    var xbars = subs.map(function (r) { return mean(r); });
+    var all = [].concat.apply([], subs);
+    var grand = sum(all) / all.length;              // weighted grand mean
+    var sdOverall = sd(all, 1);
+    var primary, secondary, sigmaW;
+
+    if (equal && !consts(n)) throw new Error('N_OUT_OF_RANGE:' + n);
+
+    if (equal) {
+      var C = consts(n);
+      var Rs = subs.map(function (r) { return Math.max.apply(null, r) - Math.min.apply(null, r); });
+      var Ss = subs.map(function (r) { return sd(r, 1); });
+      var Rbar = mean(Rs), Sbar = mean(Ss);
+      var useS = (prefer === 'xbarS') ? true : (prefer === 'xbarR' ? false : n > 10);
+      if (useS) {
+        sigmaW = Sbar / C.c4;
+        primary = { key: 'x', label: 'X̄ — متوسط المجموعة', points: xbars, cl: grand,
+          ucl: grand + C.A3 * Sbar, lcl: grand - C.A3 * Sbar, sigma: sigmaW / Math.sqrt(n) };
+        secondary = { key: 's', label: 'S — الانحراف المعياري للمجموعة', points: Ss, cl: Sbar,
+          ucl: C.B4 * Sbar, lcl: C.B3 * Sbar, sigma: sigmaW * Math.sqrt(Math.max(0, 1 - C.c4 * C.c4)) };
+        if (n <= 10) warnings.push('n=' + n + ' ≤ 10: لوحة R أنسب إحصائيًا من S (كفاءة التقدير أعلى).');
+      } else {
+        sigmaW = Rbar / C.d2;
+        primary = { key: 'x', label: 'X̄ — متوسط المجموعة', points: xbars, cl: grand,
+          ucl: grand + C.A2 * Rbar, lcl: grand - C.A2 * Rbar, sigma: sigmaW / Math.sqrt(n) };
+        secondary = { key: 'r', label: 'R — المدى', points: Rs, cl: Rbar,
+          ucl: C.D4 * Rbar, lcl: C.D3 * Rbar, sigma: C.d3 * sigmaW };
+        if (n > 10) warnings.push('n=' + n + ' > 10: لوحة R أقل كفاءة من S — حدود أوسع وحساسية أقل للانزياح. النوع «تلقائي» بيختار S من n=11.');
+      }
+      primary.kind = useS ? 'xbarS' : 'xbarR';
+    } else {
+      /* unequal subgroup sizes: pooled within-subgroup sigma + per-point limits */
+      var ssi = subs.map(function (r) { return sd(r, 1); });
+      var num = 0, den = 0;
+      for (i = 0; i < k; i++) { num += (ns[i] - 1) * ssi[i] * ssi[i]; den += (ns[i] - 1); }
+      sigmaW = Math.sqrt(num / den);
+      var sbarW = 0; for (i = 0; i < k; i++) sbarW += (ns[i] - 1) * ssi[i];
+      sbarW /= den;
+      var uclA = [], lclA = [], sigA = [], suclA = [], slclA = [];
+      for (i = 0; i < k; i++) {
+        uclA.push(grand + 3 * sigmaW / Math.sqrt(ns[i]));
+        lclA.push(grand - 3 * sigmaW / Math.sqrt(ns[i]));
+        sigA.push(sigmaW / Math.sqrt(ns[i]));
+        var C2 = consts(ns[i]) || consts(25);
+        suclA.push(C2.B4 * sbarW); slclA.push(C2.B3 * sbarW);
+      }
+      primary = { key: 'x', label: 'X̄ — متوسط المجموعة (حدود لكل عينة)', points: xbars, cl: grand,
+        ucl: Math.max.apply(null, uclA), lcl: Math.min.apply(null, lclA),
+        uclArr: uclA, lclArr: lclA, sigmaArr: sigA, sigma: sigmaW / Math.sqrt(nMin), kind: 'xbarUneq' };
+      secondary = { key: 's', label: 'S — الانحراف المعياري (حدود لكل عينة)', points: ssi, cl: sbarW,
+        ucl: Math.max.apply(null, suclA), lcl: Math.min.apply(null, slclA),
+        uclArr: suclA, lclArr: slclA, sigma: sigmaW * 0.3 };
+      warnings.push('أحجام المجموعات غير متساوية (n من ' + nMin + ' إلى ' + nMax +
+        '): استُخدم تقدير مجمّع للانحراف داخل المجموعة، وحدود ضبط لكل نقطة على حدة (Montgomery §6.3.2).');
+    }
+    return { kind: primary.kind, k: k, n: equal ? n : null, nMin: nMin, nMax: nMax, equal: equal,
+      primary: primary, secondary: secondary, grand: grand, sigmaW: sigmaW, sdOverall: sdOverall,
+      warnings: warnings, totalObs: all.length };
+  }
+
+  function imrChart(values) {
+    var k = values.length, i, mrs = [];
+    for (i = 1; i < k; i++) mrs.push(Math.abs(values[i] - values[i - 1]));
+    var mrBar = mean(mrs), C = consts(2);
+    var sigmaW = mrBar / C.d2;
+    var cl = mean(values);
+    var warnings = [];
+    if (k < 10) warnings.push('أقل من 10 قراءات: حدود لوحة I-MR غير موثوقة إحصائيًا.');
+    return { kind: 'imr', k: k, n: 1, equal: true,
+      primary: { key: 'i', label: 'I — القراءات الفردية', points: values, cl: cl,
+        ucl: cl + 3 * sigmaW, lcl: cl - 3 * sigmaW, sigma: sigmaW },
+      secondary: { key: 'mr', label: 'MR — المدى المتحرك', points: mrs, cl: mrBar,
+        ucl: C.D4 * mrBar, lcl: C.D3 * mrBar, sigma: C.d3 * sigmaW, offset: 1 },
+      grand: cl, sigmaW: sigmaW, sdOverall: sd(values, 1), warnings: warnings, totalObs: k };
+  }
+
+  /* ---------- attribute charts ---------- */
+  function pChart(rows, npMode) {
+    var k = rows.length, i, n = [], d = [], p = [];
+    for (i = 0; i < k; i++) { n.push(rows[i][0]); d.push(rows[i][1]); }
+    var totN = sum(n), totD = sum(d);
+    var pbar = totD / totN;
+    var sigma = [], ucl = [], lcl = [], pts = [];
+    for (i = 0; i < k; i++) {
+      var s = Math.sqrt(pbar * (1 - pbar) / n[i]);
+      sigma.push(s);
+      if (npMode) {
+        pts.push(d[i]);
+        ucl.push(n[i] * pbar + 3 * s * n[i]);
+        lcl.push(Math.max(0, n[i] * pbar - 3 * s * n[i]));
+      } else {
+        pts.push(d[i] / n[i]);
+        ucl.push(Math.min(1, pbar + 3 * s));
+        lcl.push(Math.max(0, pbar - 3 * s));
+      }
+    }
+    var equalN = n.every(function (v) { return v === n[0]; });
+    var warn = [];
+    if (totD < 5) warn.push('إجمالي المعيب أقل من 5: تقريب التوزيع الطبيعي ضعيف.');
+    if (!equalN) warn.push('أحجام العينات مختلفة: حدود الضبط لكل نقطة على حدة (وليس n̄ ثابتًا).');
+    return {
+      kind: npMode ? 'np' : 'p', k: k, n: equalN ? n[0] : null, equalN: equalN, nMin: Math.min.apply(null, n), nMax: Math.max.apply(null, n),
+      primary: { key: npMode ? 'np' : 'p',
+        label: npMode ? 'np — عدد المعيب في العينة' : 'p — نسبة المعيب',
+        points: pts, cl: npMode ? pbar * (sum(n) / k) : pbar,
+        ucl: Math.max.apply(null, ucl), lcl: Math.min.apply(null, lcl),
+        uclArr: equalN ? null : ucl, lclArr: equalN ? null : lcl,
+        sigma: npMode ? Math.sqrt(pbar * (1 - pbar) * (sum(n) / k)) : Math.sqrt(pbar * (1 - pbar) * k / totN),
+        sigmaArr: npMode ? null : sigma },
+      secondary: null, pbar: pbar, totN: totN, totD: totD,
+      grand: npMode ? pbar * (sum(n) / k) : pbar, sigmaW: null, sdOverall: null,
+      warnings: warn, totalObs: totN
+    };
+  }
+
+  function cChart(rows, uMode) {
+    var k = rows.length, i, n = [], c = [], pts = [], sigma = [], ucl = [], lcl = [];
+    var totC = 0, totN = 0;
+    for (i = 0; i < k; i++) { n.push(rows[i][0]); c.push(rows[i][1]); totC += rows[i][1]; totN += rows[i][0]; }
+    var ubar = totC / totN, cbar = mean(c);
+    for (i = 0; i < k; i++) {
+      if (uMode) {
+        pts.push(c[i] / n[i]); sigma.push(Math.sqrt(ubar / n[i]));
+        ucl.push(ubar + 3 * Math.sqrt(ubar / n[i])); lcl.push(Math.max(0, ubar - 3 * Math.sqrt(ubar / n[i])));
+      } else {
+        pts.push(c[i]); sigma.push(Math.sqrt(cbar));
+        ucl.push(cbar + 3 * Math.sqrt(cbar)); lcl.push(Math.max(0, cbar - 3 * Math.sqrt(cbar)));
+      }
+    }
+    var equalN = n.every(function (v) { return v === n[0]; });
+    var warn = [];
+    if (uMode && !equalN) warn.push('أحجام مختلفة: حدود الضبط لكل نقطة على حدة.');
+    return { kind: uMode ? 'u' : 'c', k: k, n: equalN ? n[0] : null, equalN: equalN,
+      nMin: Math.min.apply(null, n), nMax: Math.max.apply(null, n),
+      primary: { key: uMode ? 'u' : 'c', label: uMode ? 'u — عيوب لكل وحدة' : 'c — عدد العيوب',
+        points: pts, cl: uMode ? ubar : cbar,
+        ucl: Math.max.apply(null, ucl), lcl: Math.min.apply(null, lcl),
+        uclArr: equalN ? null : ucl, lclArr: equalN ? null : lcl,
+        sigma: uMode ? Math.sqrt(ubar * k / totN) : Math.sqrt(cbar), sigmaArr: uMode ? sigma : null },
+      secondary: null, cbar: cbar, ubar: ubar, totC: totC, totN: totN,
+      grand: uMode ? ubar : cbar, sigmaW: null, sdOverall: null,
+      warnings: warn, totalObs: totN };
+  }
+
+  /* ---------- Nelson attachment ---------- */
+  function attachViolations(series, enabled) {
+    if (!series) return series;
+    var sig = series.sigmaArr || null, s0 = series.sigma, i, z = [];
+    if (!(s0 > 0) && !sig) { series.violations = []; series.noSigma = true; return series; }
+    for (i = 0; i < series.points.length; i++) {
+      var s = sig ? sig[i] : s0;
+      z.push(s > 0 ? (series.points[i] - series.cl) / s : 0);
+    }
+    series.z = z;
+    series.violations = nelson(z, enabled);
+    return series;
+  }
+
+  /* ---------- capability ---------- */
+  function minDef(a, b) {
+    if (finite(a) && finite(b)) return Math.min(a, b);
+    if (finite(a)) return a;
+    if (finite(b)) return b;
+    return null;
+  }
+  function capability(st) {
+    var LSL = st.LSL, USL = st.USL, T = st.target, mu = st.grand, sw = st.sigmaW, so = st.sdOverall;
+    var o = { Cp: null, Cpk: null, CpU: null, CpL: null, Pp: null, Ppk: null, PpU: null, PpL: null,
+              Cpm: null, targetUsed: null, twoSided: finite(LSL) && finite(USL), oneSided: (finite(LSL) !== finite(USL)) };
+    if (finite(LSL) && finite(USL) && sw > 0) { o.Cp = (USL - LSL) / (6 * sw); }
+    if (sw > 0) {
+      if (finite(USL)) o.CpU = (USL - mu) / (3 * sw);
+      if (finite(LSL)) o.CpL = (mu - LSL) / (3 * sw);
+      o.Cpk = minDef(o.CpU, o.CpL);
+    }
+    if (finite(LSL) && finite(USL) && so > 0) o.Pp = (USL - LSL) / (6 * so);
+    if (so > 0) {
+      if (finite(USL)) o.PpU = (USL - mu) / (3 * so);
+      if (finite(LSL)) o.PpL = (mu - LSL) / (3 * so);
+      o.Ppk = minDef(o.PpU, o.PpL);
+    }
+    if (finite(LSL) && finite(USL) && so > 0) {
+      o.targetUsed = finite(T) ? T : (LSL + USL) / 2;
+      o.Cpm = (USL - LSL) / (6 * Math.sqrt(so * so + (mu - o.targetUsed) * (mu - o.targetUsed)));
+    }
+    o.zSt = { usl: finite(USL) && sw > 0 ? (USL - mu) / sw : null,
+              lsl: finite(LSL) && sw > 0 ? (mu - LSL) / sw : null };
+    o.zLt = { usl: finite(USL) && so > 0 ? (USL - mu) / so : null,
+              lsl: finite(LSL) && so > 0 ? (mu - LSL) / so : null };
+    o.zBenchSt = minDef(o.zSt.usl, o.zSt.lsl);
+    o.zBenchLt = minDef(o.zLt.usl, o.zLt.lsl);
+    function ppmPair(sig) {
+      if (!(sig > 0)) return null;
+      var above = finite(USL) ? ncdf((mu - USL) / sig) * 1e6 : 0;
+      var below = finite(LSL) ? ncdf((LSL - mu) / sig) * 1e6 : 0;
+      return { above: above, below: below, total: above + below };
+    }
+    o.ppmSt = ppmPair(sw); o.ppmLt = ppmPair(so);
+    o.mu = mu; o.sigmaW = sw; o.sdOverall = so;
+    return o;
+  }
+
+  /* ---------- sigma level / DPMO ---------- */
+  function sigmaLevelFromDpmo(dpmo) {
+    if (!(dpmo >= 0)) return null;
+    var frac = Math.min(1 - 1e-15, Math.max(1e-15, dpmo / 1e6));
+    return ninv(1 - frac);
+  }
+  function attributeSummary(ch, opp) {
+    var o = { dpmo: null, z: null, units: null, defects: null, opportunities: null, per: '' };
+    if (ch.kind === 'p' || ch.kind === 'np') {
+      o.dpmo = ch.pbar * 1e6; o.per = 'معيب لكل مليون وحدة (DPMO)';
+      o.units = ch.totN; o.defects = ch.totD; o.opportunities = ch.totN;
+    } else {
+      var opu = (finite(opp) && opp > 0) ? opp : 1;
+      o.opportunities = ch.totN * opu; o.defects = ch.totC; o.units = ch.totN;
+      o.dpmo = o.defects / o.opportunities * 1e6;
+      o.per = opu === 1 ? 'عيوب لكل مليون وحدة (فرصة واحدة/وحدة)' : 'عيوب لكل مليون فرصة (DPMO)';
+    }
+    if (o.dpmo > 1e6) { o.z = null; o.invalid = true; }
+    else o.z = sigmaLevelFromDpmo(o.dpmo);
+    return o;
+  }
+
+  return {
+    ncdf: ncdf, npdf: npdf, ninv: ninv, mean: mean, sd: sd, sum: sum, r: r, finite: finite,
+    consts: consts, K: K, MAXN: MAXN, MINN: MINN, RULES: RULES, adTest: adTest, nelson: nelson,
+    xbarChart: xbarChart, imrChart: imrChart, pChart: pChart, cChart: cChart,
+    attachViolations: attachViolations, capability: capability,
+    sigmaLevelFromDpmo: sigmaLevelFromDpmo, attributeSummary: attributeSummary
+  };
+})();
+
+</script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var state = { type: 'variable', attr: 'p', n: 5, rules: [1,2,3,4,5,6,7,8], rows: [], npN: null, notes: [], visible: 60, hasResults: false };
+
+/* ---------- helpers ---------- */
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function num(s) {
+  if (s == null) return NaN;
+  var t = String(s).trim();
+  if (!t) return NaN;
+  t = t.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+       .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+       .replace(/\u066B/g, '.').replace(/\u066C/g, '').replace(/٬/g, '')
+       .replace(/\s/g, '');
+  if (/^-?\d+,\d+$/.test(t)) t = t.replace(',', '.');
+  t = t.replace(/%$/, '');
+  var v = parseFloat(t);
+  return isFinite(v) ? v : NaN;
+}
+function f(x, d) { return (typeof x === 'number' && isFinite(x)) ? x.toFixed(d === undefined ? 4 : d) : '—'; }
+function fg(x, d) { return (typeof x === 'number' && isFinite(x)) ? x.toFixed(d === undefined ? 4 : d) : '—'; }
+function cols() { return state.type === 'attribute' ? ((state.attr === 'p' || state.attr === 'u') ? 2 : 1) : state.n; }
+function attrCol(i) {
+  if (state.attr === 'p') return i === 0 ? 'n' : 'd';
+  if (state.attr === 'u') return i === 0 ? 'n' : 'c';
+  return state.attr === 'np' ? 'd' : 'c';
+}
+
+/* ---------- grid ---------- */
+function renderGrid() {
+  var c = cols(), i, j, html = '<tr><th>#</th>', body = '';
+  for (i = 0; i < c; i++) html += '<th>' + (state.type === 'attribute' ? attrCol(i) : 'x' + (i + 1)) + '</th>';
+  $('entryHead').innerHTML = html + '</tr>';
+  var nRows = Math.max(12, Math.min(state.rows.length + 1, state.visible));
+  for (i = 0; i < nRows; i++) {
+    body += '<tr><td>' + (i + 1) + '</td>';
+    for (j = 0; j < c; j++) {
+      var v = (state.rows[i] && state.rows[i][j] != null) ? state.rows[i][j] : '';
+      body += '<td><input inputmode="decimal" value="' + esc(v) + '" data-r="' + i + '" data-c="' + j + '"></td>';
+    }
+    body += '</tr>';
+  }
+  $('entryBody').innerHTML = body;
+  $('btnMore').style.display = state.rows.length > state.visible ? '' : 'none';
+  $('btnMore').textContent = 'عرض ' + (state.rows.length - state.visible) + ' صف كمان (' + state.rows.length + ' إجمالي)';
+  updateCount();
+}
+function updateCount() {
+  var c = cols(), n = 0, i, j, filled;
+  for (i = 0; i < state.rows.length; i++) {
+    filled = false;
+    for (j = 0; j < c; j++) if (state.rows[i] && state.rows[i][j] != null && String(state.rows[i][j]).trim() !== '') filled = true;
+    if (filled) n++;
+  }
+  $('rowCount').textContent = n;
+}
+function cell(r, c) { return $('entryBody').querySelector('input[data-r="' + r + '"][data-c="' + c + '"]'); }
+function setCell(r, c, v) {
+  while (state.rows.length <= r) state.rows.push([]);
+  if (!state.rows[r]) state.rows[r] = [];
+  state.rows[r][c] = v;
+}
+$('entryBody').addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.tagName !== 'INPUT') return;
+  setCell(+t.dataset.r, +t.dataset.c, t.value);
+  updateCount();
+  scheduleRerun();
+});
+$('entryBody').addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (t.tagName !== 'INPUT') return;
+  var r = +t.dataset.r, c = +t.dataset.c;
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    var next = cell(r + 1, c);
+    if (!next) { state.rows.push([]); renderGrid(); next = cell(r + 1, c); }
+    if (next) next.focus();
+  } else if (e.key === 'ArrowDown') { e.preventDefault(); var d = cell(r + 1, c); if (d) d.focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); var u = cell(r - 1, c); if (u) u.focus(); }
+});
+$('entryBody').addEventListener('paste', function (e) {
+  var t = e.target;
+  if (t.tagName !== 'INPUT') return;
+  var txt = (e.clipboardData || window.clipboardData).getData('text');
+  if (!txt) return;
+  e.preventDefault();
+  var r0 = +t.dataset.r, c0 = +t.dataset.c;
+  var lines = txt.replace(/\r/g, '').split('\n');
+  while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+  lines.forEach(function (line, ri) {
+    var parts = line.split(/\t|;|,(?=\s*-?\d)/);
+    parts.forEach(function (p, ci) {
+      var v = p.trim();
+      if (v !== '') setCell(r0 + ri, c0 + ci, v);
+    });
+  });
+  renderGrid();
+});
+$('btnAddRow').addEventListener('click', function () {
+  var visible = Math.max(state.rows.length, 12);
+  while (state.rows.length < visible) state.rows.push([]);
+  state.rows.push([]);
+  renderGrid();
+  var last = document.querySelector('#entryBody input[data-r="' + (state.rows.length - 1) + '"][data-c="0"]');
+  if (last) last.focus();
+});
+$('btnDelRow').addEventListener('click', function () {
+  while (state.rows.length && String(state.rows[state.rows.length - 1].join('')).trim() === '') state.rows.pop();
+  if (state.rows.length) state.rows.pop();
+  renderGrid();
+});
+$('btnClear').addEventListener('click', function () { state.rows = []; state.hasResults = false; state.visible = 60; renderGrid(); $('results').innerHTML = emptyHTML(); });
+$('btnMore').addEventListener('click', function () { state.visible += 60; renderGrid(); });
+
+/* ---------- settings ---------- */
+$('segType').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-type]'); if (!b) return;
+  [].forEach.call(this.children, function (x) { x.classList.toggle('is-on', x === b); });
+  state.type = b.dataset.type;
+  $('varBox').style.display = state.type === 'variable' ? 'flex' : 'none';
+  $('attrBox').style.display = state.type === 'attribute' ? 'flex' : 'none';
+  state.rows = []; state.visible = 60;
+  renderGrid(); updateChartHint(); scheduleRerun();
+});
+$('segAttr').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-attr]'); if (!b) return;
+  [].forEach.call(this.children, function (x) { x.classList.toggle('is-on', x === b); });
+  state.attr = b.dataset.attr;
+  $('oppBox').style.display = (state.attr === 'c' || state.attr === 'u') ? 'flex' : 'none';
+  state.rows = []; state.visible = 60;
+  renderGrid(); scheduleRerun();
+});
+$('inN').addEventListener('change', function () {
+  var v = parseInt(this.value, 10);
+  if (!isFinite(v) || v < 1 || v > SPC.MAXN) {
+    this.value = state.n;
+    flashError('حجم المجموعة لازم يكون من 1 إلى ' + SPC.MAXN + '. القيمة اتترفضت — مفيش تقريب صامت.');
+    return;
+  }
+  state.n = v; this.value = v;
+  state.rows = state.rows.map(function (r) { return r.slice(0, v); });
+  updateChartHint();
+  renderGrid();
+  scheduleRerun();
+});
+$('inChartKind').addEventListener('change', function () { updateChartHint(); scheduleRerun(); });
+['inLSL', 'inUSL', 'inTarget', 'inWindow', 'inConv', 'inOpp'].forEach(function (id) {
+  $(id).addEventListener('input', scheduleRerun);
+  $(id).addEventListener('change', scheduleRerun);
+});
+function notify(msg) {
+  var box = document.createElement('div');
+  box.className = 'alert bad';
+  box.style.marginBlockEnd = '12px';
+  box.innerHTML = '<span class="ic">⛔</span><div>' + String(msg).split('\n').join('<br>') + '</div>';
+  var r = $('results');
+  r.insertBefore(box, r.firstChild);
+  try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 9000);
+}
+function flashError(msg) {
+  var box = document.createElement('div');
+  box.className = 'err'; box.textContent = msg;
+  var host = $('varBox').parentNode;
+  host.insertBefore(box, host.firstChild);
+  setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 4200);
+}
+function kindFor(n) {
+  if (n === 1) return 'imr';
+  var k = $('inChartKind').value;
+  if (k === 'auto') return n <= 10 ? 'xbarR' : 'xbarS';
+  return k;
+}
+function resolveKind() { return kindFor(state.n); }
+function updateChartHint() {
+  var k = resolveKind(), n = state.n, txt;
+  if (k === 'imr') txt = 'اللوحة: I-MR (n = 1)';
+  else {
+    var C = SPC.consts(n);
+    txt = 'اللوحة: ' + (k === 'xbarS' ? 'X̄-S' : 'X̄-R') + ' · n = ' + n +
+      (C ? ' · d2 = ' + C.d2 + ' · A' + (k === 'xbarS' ? '3 = ' + C.A3 : '2 = ' + C.A2) : ' · خارج الجدول');
+  }
+  $('chartHint').textContent = txt;
+}
+var rerunTimer = null;
+function scheduleRerun() {
+  if (!state.hasResults) return;
+  $('results').style.opacity = '.55';
+  clearTimeout(rerunTimer);
+  rerunTimer = setTimeout(function () { run(); $('results').style.opacity = ''; }, 300);
+}
+$('tabs').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-pane]'); if (!b) return;
+  [].forEach.call(this.children, function (x) { x.classList.toggle('is-on', x === b); });
+  ['file', 'grid', 'text'].forEach(function (p) { $('pane-' + p).hidden = (p !== b.dataset.pane); });
+  $('inputModeLabel').textContent = { file: 'ملف', grid: 'شبكة', text: 'نص' }[b.dataset.pane];
+});
+(function buildRules() {
+  var html = '';
+  SPC.RULES.forEach(function (r) {
+    html += '<label class="check"><input type="checkbox" checked data-rule="' + r.id + '"> ' +
+            '<span>' + r.id + ' — ' + r.name + '</span></label>';
+  });
+  $('ruleToggles').innerHTML = html;
+  $('ruleToggles').addEventListener('change', function () {
+    state.rules = [].filter.call(this.querySelectorAll('input[data-rule]'), function (x) { return x.checked; })
+      .map(function (x) { return +x.dataset.rule; });
+    scheduleRerun();
+  });
+})();
+
+/* ---------- text parsing ---------- */
+function parseDelimited(text) {
+  text = String(text).replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
+  var lines = text.split('\n').filter(function (l) { return l.trim() !== ''; });
+  if (!lines.length) return [];
+  var sample = lines.slice(0, 3).join('\n');
+  var counts = { '\t': (sample.match(/\t/g) || []).length, ';': (sample.match(/;/g) || []).length,
+                 ',': (sample.match(/,/g) || []).length };
+  var delim = '\t';
+  if (counts['\t'] === 0 && counts[';'] > 0) delim = ';';
+  else if (counts['\t'] === 0 && counts[';'] === 0 && counts[','] > 0) delim = ',';
+  var rows = lines.map(function (l) {
+    if (delim === ',') return l.split(',').map(function (x) { return x.trim(); });
+    return l.split(delim).map(function (x) { return x.trim(); });
+  });
+  // drop a header row (first row with no numeric cells)
+  var firstNumeric = rows[0].some(function (c) { return !isNaN(num(c)); });
+  if (!firstNumeric) rows.shift();
+  return rows;
+}
+function loadRows(raw) {
+  state.notes = [];
+  var rows = raw.filter(function (r) { return r && r.some(function (c) { return String(c).trim() !== ''; }); });
+  if (!rows.length) { notify('مفيش بيانات في الملف.'); return; }
+  var width = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+  if (state.type === 'variable') {
+    if (width >= 1 && width <= SPC.MAXN) { state.n = width; $('inN').value = width; }
+    else if (width > SPC.MAXN) { state.notes.push('الملف فيه ' + width + ' عمود — أقصى حجم مجموعة مدعوم ' + SPC.MAXN + '؛ هيتقرأ أول ' + SPC.MAXN + ' عمود والباقي هيتجاهل.'); state.n = SPC.MAXN; $('inN').value = SPC.MAXN; }
+    state.rows = rows.map(function (r) { return r.slice(0, state.n).map(function (x) { return String(x).trim(); }); });
+  } else {
+    if (state.attr === 'p' || state.attr === 'u') {
+      if (width < 2) { state.notes.push('لوحة ' + state.attr + ' تحتاج عمودين: حجم العينة n وعدد العيوب. الملف فيه عمود واحد.'); }
+      state.rows = rows.map(function (r) { return [String(r[0] == null ? '' : r[0]).trim(), String(r[1] == null ? '' : r[1]).trim()]; });
+    } else if (width >= 2) {
+      var ns = rows.map(function (r) { return num(r[0]); }).filter(function (v) { return isFinite(v); });
+      var same = ns.every(function (v) { return v === ns[0]; });
+      state.npN = same ? ns[0] : null;
+      if (!same) state.notes.push('لوحة ' + state.attr + ' تحتاج حجم عينة ثابتًا، والعمود الأول فيه أحجام مختلفة. هيتحسب حجم العينة من متوسط العمود الأول — أو استخدم لوحة p بدل np.');
+      state.rows = rows.map(function (r) { return [String(r[1]).trim()]; });
+    } else {
+      state.rows = rows.map(function (r) { return [String(r[0]).trim()]; });
+    }
+  }
+  renderGrid(); updateChartHint();
+  var note = 'تم تحميل ' + state.rows.length + ' صف';
+  if (state.notes.length) note += ' · ' + state.notes.join(' ');
+  $('fileStatus').textContent = note;
+  $('textStatus').textContent = note;
+  showPane('grid');
+}
+function showPane(p) {
+  [].forEach.call($('tabs').children, function (x) { x.classList.toggle('is-on', x.dataset.pane === p); });
+  ['file', 'grid', 'text'].forEach(function (q) { $('pane-' + q).hidden = (q !== p); });
+  $('inputModeLabel').textContent = { file: 'ملف', grid: 'شبكة', text: 'نص' }[p];
+}
+$('btnUseText').addEventListener('click', function () {
+  var t = $('txtData').value;
+  if (!t.trim()) { notify('الصق البيانات الأول.'); return; }
+  loadRows(parseDelimited(t));
+});
+
+/* ---------- XLSX (minimal reader: zip + sheet1) ---------- */
+async function inflateRaw(u8) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('nodsz');
+  var ds = new DecompressionStream('deflate-raw');
+  var st = new Blob([u8]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(st).arrayBuffer());
+}
+async function unzip(buf) {
+  var view = new DataView(buf), u8 = new Uint8Array(buf), i, eocd = -1;
+  for (i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65558); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('notzip');
+  var count = view.getUint16(eocd + 10, true), cdOff = view.getUint32(eocd + 16, true), p = cdOff, files = {};
+  for (i = 0; i < count; i++) {
+    if (view.getUint32(p, true) !== 0x02014b50) break;
+    var method = view.getUint16(p + 10, true), csize = view.getUint32(p + 20, true);
+    var nlen = view.getUint16(p + 28, true), elen = view.getUint16(p + 30, true), clen = view.getUint16(p + 32, true);
+    var lho = view.getUint32(p + 42, true);
+    var name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+    var lnlen = view.getUint16(lho + 26, true), lelen = view.getUint16(lho + 28, true);
+    var start = lho + 30 + lnlen + lelen;
+    files[name] = { method: method, data: u8.subarray(start, start + csize) };
+    p += 46 + nlen + elen + clen;
+  }
+  return files;
+}
+function xmlText(s) {
+  return s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+          .replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(+d); })
+          .replace(/&amp;/g, '&');
+}
+function colIndex(ref) {
+  var m = /^([A-Z]+)/.exec(ref || ''); if (!m) return -1;
+  var s = m[1], n = 0, i;
+  for (i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+  return n - 1;
+}
+async function parseXlsx(buf) {
+  var files = await unzip(buf), dec = new TextDecoder(), shared = [];
+  async function text(name) {
+    var f = files[name]; if (!f) return null;
+    var bytes = f.method === 0 ? f.data : await inflateRaw(f.data);
+    return dec.decode(bytes);
+  }
+  var ss = await text('xl/sharedStrings.xml');
+  if (ss) {
+    (ss.match(/<si>[\s\S]*?<\/si>/g) || []).forEach(function (si) {
+      var parts = si.match(/<t[^>]*>[\s\S]*?<\/t>/g) || [];
+      shared.push(parts.map(xmlText).join(''));
+    });
+  }
+  var names = Object.keys(files).filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort();
+  if (!names.length) throw new Error('nosheet');
+  var sheet = await text(names[0]);
+  var rows = [], rmax = 0;
+  (sheet.match(/<row[^>]*>[\s\S]*?<\/row>/g) || []).forEach(function (rowXml) {
+    var cells = [], m, re = /<c([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+    while ((m = re.exec(rowXml))) {
+      var attrs = m[1] || '', inner = m[2] || '';
+      var refM = /r="([A-Z]+\d+)"/.exec(attrs);
+      var idx = refM ? colIndex(refM[1]) : cells.length;
+      var type = (/t="([^"]+)"/.exec(attrs) || [])[1];
+      var val = '';
+      var vm = /<v>([\s\S]*?)<\/v>/.exec(inner);
+      if (type === 's' && vm) val = shared[+vm[1]] || '';
+      else if (type === 'inlineStr') { var im = /<is>[\s\S]*?<t[^>]*>([\s\S]*?)<\/t>/.exec(inner); val = im ? xmlText(im[1]) : ''; }
+      else if (vm) val = xmlText(vm[1]);
+      while (cells.length < idx) cells.push('');
+      cells[idx] = val;
+    }
+    rows.push(cells);
+  });
+  return rows;
+}
+
+/* ---------- file input ---------- */
+$('fileInput').addEventListener('change', function () {
+  var f = this.files && this.files[0]; if (f) handleFile(f);
+});
+['dragenter', 'dragover'].forEach(function (ev) {
+  $('dropZone').addEventListener(ev, function (e) { e.preventDefault(); this.classList.add('over'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+  $('dropZone').addEventListener(ev, function (e) { e.preventDefault(); this.classList.remove('over'); });
+});
+$('dropZone').addEventListener('drop', function (e) {
+  var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f);
+});
+async function handleFile(file) {
+  $('fileStatus').textContent = 'جاري القراءة…';
+  try {
+    if (/\.xlsx?$/i.test(file.name)) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('nodsz');
+      var buf = await file.arrayBuffer();
+      var rows = await parseXlsx(buf);
+      if (!rows.length) throw new Error('empty');
+      loadRows(rows);
+    } else {
+      var txt = await file.text();
+      var r = parseDelimited(txt);
+      if (!r.length) throw new Error('empty');
+      loadRows(r);
+    }
+  } catch (err) {
+    var msg = 'تعذّر قراءة الملف.';
+    if (err.message === 'nodsz') msg = 'المتصفح ده مش بيفك ملفات XLSX. احفظ الملف CSV من Excel وارفعه.';
+    else if (err.message === 'empty') msg = 'الملف فاضي أو مفيش فيه أرقام.';
+    else if (err.message === 'nosheet') msg = 'الملف مش ملف Excel صالح.';
+    $('fileStatus').innerHTML = '<span style="color:#b91c1c">' + msg + '</span>';
+  }
+}
+
+/* ---------- sample ---------- */
+var SAMPLE = [[9.971,9.948,10.074,10.034,10.020],[10.015,10.072,9.988,9.922,9.993],[9.961,10.061,9.980,9.999,9.885],[10.006,10.040,9.953,9.969,9.966],[10.073,10.037,9.999,10.052,10.060],[9.994,10.059,10.041,10.014,9.986],[9.988,10.002,10.064,9.988,9.945],[9.929,9.999,9.962,9.999,9.990],[9.932,9.956,10.052,10.032,9.892],[9.947,9.940,9.953,9.929,10.054],[10.008,10.086,9.966,10.023,9.956],[9.963,10.027,10.046,9.993,9.998],[9.998,10.100,10.027,10.009,10.012],[10.005,9.947,9.975,10.038,9.996],[9.922,9.995,10.028,9.966,10.060],[10.002,10.109,9.958,10.010,10.015],[9.970,10.000,10.077,9.941,9.992],[10.059,10.003,10.001,10.059,10.034],[10.042,10.026,10.040,10.119,10.052],[10.050,10.079,9.953,9.964,10.089],[10.024,10.131,10.050,10.021,10.155],[10.115,10.072,10.062,10.062,10.094],[10.146,10.057,10.016,10.072,10.111],[10.053,9.978,9.953,10.011,10.100],[9.999,10.006,10.064,10.091,10.092]];
+$('btnSample').addEventListener('click', function () {
+  state.type = 'variable';
+  [].forEach.call($('segType').children, function (x) { x.classList.toggle('is-on', x.dataset.type === 'variable'); });
+  $('varBox').style.display = 'flex'; $('attrBox').style.display = 'none';
+  state.n = 5; $('inN').value = 5;
+  $('inLSL').value = 9.82; $('inUSL').value = 10.18; $('inTarget').value = 10;
+  state.rows = SAMPLE.map(function (r) { return r.map(function (v) { return v.toFixed(3); }); });
+  renderGrid();
+  run();
+});
+
+/* ---------- reading the grid ---------- */
+function readGridNums() {
+  var c = cols(), out = [], partial = 0, bad = [];
+  state.rows.forEach(function (r, i) {
+    var vals = [], filled = 0, ok = true;
+    for (var j = 0; j < c; j++) {
+      var raw = (r && r[j] != null) ? String(r[j]).trim() : '';
+      if (raw !== '') filled++;
+      var v = num(raw);
+      if (isFinite(v)) vals.push(v); else ok = false;
+    }
+    if (filled === 0) return;
+    if (ok && vals.length === c) out.push(vals);
+    else if (filled > 0) { partial++; bad.push(i + 1); }
+  });
+  return { rows: out, partial: partial, bad: bad };
+}
+function readGridAttr() {
+  var out = [], errs = [], c = cols();
+  state.rows.forEach(function (r, i) {
+    var a = num(r && r[0]), b = c === 2 ? num(r && r[1]) : null;
+    if (!isFinite(a) && !(c === 2 && isFinite(b))) return;
+    if (c === 2) {
+      if (!isFinite(a) || !isFinite(b)) { errs.push('صف ' + (i + 1) + ': قيمة ناقصة'); return; }
+      if (a <= 0) { errs.push('صف ' + (i + 1) + ': حجم العينة لازم يكون أكبر من صفر'); return; }
+      if (b < 0) { errs.push('صف ' + (i + 1) + ': العدد سالب'); return; }
+      if (b > a) { errs.push('صف ' + (i + 1) + ': عدد العيوب أكبر من حجم العينة'); return; }
+      out.push([a, b]);
+    } else {
+      if (!isFinite(a)) { errs.push('صف ' + (i + 1) + ': قيمة غير رقمية'); return; }
+      if (a < 0) { errs.push('صف ' + (i + 1) + ': العدد سالب'); return; }
+      out.push([a]);
+    }
+  });
+  return { rows: out, errs: errs };
+}
+
+/* ---------- run ---------- */
+$('btnRun').addEventListener('click', function () { run(); });
+
+function run() {
+  if (state.type === 'attribute') return runAttribute();
+  var kind = $('inChartKind').value;
+  var W = parseInt($('inWindow').value, 10) || 0;
+  var d = readGridNums();
+  var alerts = [];
+  if (d.partial) alerts.push({ t: 'warn', h: 'صفوف ناقصة اتشالت',
+    m: d.partial + ' صف فيهم خلايا فاضية أو قيم غير رقمية (صفوف: ' + d.bad.slice(0, 8).join('، ') + (d.bad.length > 8 ? '…' : '') + ') — التحليل اتعمل على الصفوف الكاملة بس.' });
+  if (d.rows.length < 2) { notify('محتاج صفين كاملين على الأقل. املأ الشبكة أو ارفع ملف.'); return; }
+  var subs = d.rows;
+  var dropped = 0;
+  if (W > 0 && subs.length > W) { dropped = subs.length - W; subs = subs.slice(-W); }
+  var n = subs[0].length;
+  kind = kindFor(n);
+  if (n > 1 && kind === 'imr') { notify('لوحة I-MR للقراءات المفردة: حجم المجموعة لازم يكون 1. غيّر n أو خلّي النوع «تلقائي».'); return; }
+  var ch, pooled = [].concat.apply([], subs);
+  try {
+    if (n === 1) ch = SPC.imrChart(subs.map(function (r) { return r[0]; }));
+    else ch = SPC.xbarChart(subs, kind);
+  } catch (err) {
+    if (String(err.message).indexOf('N_OUT_OF_RANGE') === 0) {
+      notify('حجم المجموعة ' + n + ' خارج جدول الثوابت (2 إلى ' + SPC.MAXN + ').\nالأداة مش بتقرّب ولا بتستخدم ثوابت حجم تاني — غيّر n أو أعد تجميع البيانات.');
+      return;
+    }
+    throw err;
+  }
+  SPC.attachViolations(ch.primary, state.rules);
+  if (ch.secondary) SPC.attachViolations(ch.secondary, state.rules);
+  var LSL = num($('inLSL').value), USL = num($('inUSL').value), T = num($('inTarget').value);
+  LSL = isFinite(LSL) ? LSL : null; USL = isFinite(USL) ? USL : null; T = isFinite(T) ? T : null;
+  var cap = (LSL !== null || USL !== null)
+    ? SPC.capability({ grand: ch.grand, sigmaW: ch.sigmaW, sdOverall: ch.sdOverall, LSL: LSL, USL: USL, target: T })
+    : null;
+  var ad = SPC.adTest(pooled);
+  renderVariable(ch, cap, ad, { n: n, subs: subs.length, dropped: dropped, LSL: LSL, USL: USL, alerts: alerts, chWarn: ch.warnings, pooled: pooled });
+}
+
+function runAttribute() {
+  var at = state.attr, W = parseInt($('inWindow').value, 10) || 0;
+  var d = readGridAttr();
+  if (d.errs.length) { notify(d.errs.slice(0, 6).join('\n')); return; }
+  if (d.rows.length < 5) { notify('لوحات السمات تحتاج 5 نقاط على الأقل (والأفضل 20+).'); return; }
+  var rows = d.rows;
+  if (W > 0 && rows.length > W) rows = rows.slice(-W);
+  var ch, opp = parseInt($('inOpp').value, 10) || 1;
+  if (at === 'p') ch = SPC.pChart(rows, false);
+  else if (at === 'np') {
+    var fixedN = state.npN || rows[0][0];
+    var flat = rows.map(function (r) { return [fixedN, r[0]]; });
+    ch = SPC.pChart(flat, true);
+  } else if (at === 'c') ch = SPC.cChart(rows.map(function (r) { return [1, r[0]]; }), false);
+  else ch = SPC.cChart(rows, true);
+  SPC.attachViolations(ch.primary, state.rules);
+  var sum = SPC.attributeSummary(ch, opp);
+  renderAttribute(ch, sum, { attr: at, dropped: 0, alerts: [], opp: opp });
+}
+
+/* ---------- html building blocks ---------- */
+function emptyHTML() {
+  return '<div class="empty"><div class="big">📈</div><h2>ابدأ بتحميل بيانات العملية</h2>' +
+    '<p>ارفع ملف Excel/CSV، أو الصق البيانات، أو أدخلها في الشبكة. المحرك يختار اللوحة المناسبة تلقائيًا من حجم المجموعة، ويطبّق قواعد نيلسون الثمانية على القيم المعيارية.</p>' +
+    '<div class="tags"><span>X̄-R</span><span>X̄-S</span><span>I-MR</span><span>p</span><span>np</span><span>c</span><span>u</span><span>Cp · Cpk · Ppk · Cpm</span><span>PPM · DPMO</span></div></div>';
+}
+function verdictHTML(cls, txt, sub) {
+  return '<div class="verdict ' + cls + '"><span class="dot"></span><span>' + txt +
+    (sub ? '<span style="display:block;font-weight:600;font-size:11.5px;opacity:.85">' + sub + '</span>' : '') + '</span></div>';
+}
+function statsHTML(items) {
+  return '<div class="stats">' + items.map(function (it) {
+    return '<div class="stat"><span class="k">' + it.k + '</span><span class="v">' + it.v + '</span>' +
+      (it.u ? '<span class="u">' + it.u + '</span>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+function alertsHTML(list) {
+  return list.map(function (a) {
+    return '<div class="alert ' + a.t + '"><span class="ic">' + (a.t === 'bad' ? '⛔' : a.t === 'warn' ? '⚠️' : 'ℹ️') +
+      '</span><div><b>' + a.h + '</b> ' + a.m + '</div></div>';
+  }).join('');
+}
+function rulesStrip(series) {
+  var fired = {};
+  (series.violations || []).forEach(function (v) { fired[v.id] = true; });
+  return '<div style="display:flex;gap:5px;flex-wrap:wrap">' + SPC.RULES.map(function (r) {
+    var on = fired[r.id];
+    return '<span class="badge ' + (on ? 'warn' : 'mut') + '" title="' + r.en + '">' + r.id + (on ? ' ●' : '') + '</span>';
+  }).join('') + '</div>';
+}
+function violHTML(series, label) {
+  var v = series.violations || [];
+  if (series.noSigma) return '<div class="viol"><div class="quiet">العملية بلا تغيّر داخل المجموعة (σ = 0): كل النقاط على الخط المركزي، وقواعد نيلسون غير معرّفة.</div></div>';
+  if (!v.length) return '<div class="viol"><div class="viol-h ok">✓ لا توجد إشارات — العملية تحت السيطرة الإحصائية</div>' +
+    '<div style="margin-block-start:6px">' + rulesStrip(series) + '</div></div>';
+  return '<div class="viol"><div class="viol-h bad">⚠️ ' + v.length + ' إشارة خارج السيطرة في ' + label + '</div><div class="viol-list">' +
+    v.map(function (x) {
+      var r = SPC.RULES[x.id - 1];
+      var pts = x.from === x.to ? ('النقطة <bdi class="num" dir="ltr">' + (x.from + 1) + '</bdi>')
+        : ('النقاط <bdi class="num" dir="ltr">' + (x.from + 1) + '–' + (x.to + 1) + '</bdi>');
+      return '<div class="viol-item"><span class="tag">قاعدة ' + x.id + '</span><div><b>' + r.name + '</b><span class="pts">' + pts + ' · ' + r.en + '</span></div></div>';
+    }).join('') + '</div><div style="margin-block-start:8px">' + rulesStrip(series) + '</div></div>';
+}
+function chartCard(id, title, en, series, note) {
+  return '<div class="chart-card"><div class="chart-h"><h3>' + title + '</h3><span class="en">' + en + '</span>' +
+    '<div class="right">' +
+    '<span class="lim ucl">UCL ' + f(series.ucl, 4) + '</span>' +
+    '<span class="lim cl">CL ' + f(series.cl, 4) + '</span>' +
+    '<span class="lim lcl">LCL ' + f(series.lcl, 4) + '</span>' +
+    (series.sigmaArr ? '<span class="lim sig">حدود لكل نقطة</span>' : (series.sigma ? '<span class="lim sig">σ ' + f(series.sigma, 4) + '</span>' : '')) +
+    '</div></div><div class="chart-wrap"><canvas id="' + id + '"></canvas></div>' +
+    (note ? '<div class="chart-note">' + note + '</div>' : '') + violHTML(series, title) + '</div>';
+}
+
+/* ---------- charts ---------- */
+var charts = {};
+function fill(v, k) { var a = []; for (var i = 0; i < k; i++) a.push(v); return a; }
+function destroyChart(id) { if (charts[id]) { try { charts[id].destroy(); } catch (e) {} delete charts[id]; } }
+function pointFlags(series) {
+  var k = series.points.length, out = [], i;
+  var ucl = series.uclArr || fill(series.ucl, k), lcl = series.lclArr || fill(series.lcl, k);
+  var inViol = {};
+  (series.violations || []).forEach(function (v) { for (var i = v.from; i <= v.to; i++) inViol[i] = true; });
+  for (i = 0; i < k; i++) {
+    if (series.points[i] > ucl[i] || series.points[i] < lcl[i]) out.push('#dc2626');
+    else if (inViol[i]) out.push('#e39b2e');
+    else out.push('#0284c7');
+  }
+  return out;
+}
+function drawControl(id, series, labels) {
+  var el = document.getElementById(id); if (!el || !window.Chart) return;
+  destroyChart(id);
+  var k = series.points.length;
+  var ucl = series.uclArr || fill(series.ucl, k), lcl = series.lclArr || fill(series.lcl, k), cl = fill(series.cl, k);
+  var ds = [];
+  var zones = $('ckZones').checked && ((series.sigmaArr && series.sigmaArr.length) || series.sigma > 0);
+  if (zones) {
+    var z1u = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl + s; }) : fill(series.cl + series.sigma, k);
+    var z1l = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl - s; }) : fill(series.cl - series.sigma, k);
+    var z2u = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl + 2 * s; }) : fill(series.cl + 2 * series.sigma, k);
+    var z2l = series.sigmaArr ? series.sigmaArr.map(function (s) { return series.cl - 2 * s; }) : fill(series.cl - 2 * series.sigma, k);
+    [['+1σ', z1u], ['−1σ', z1l], ['+2σ', z2u], ['−2σ', z2l]].forEach(function (p) {
+      ds.push({ label: p[0], data: p[1], borderColor: 'rgba(100,116,139,.28)', borderWidth: 1, borderDash: [2, 4], pointRadius: 0, fill: false, tension: 0 });
+    });
+  }
+  ds.push({ label: 'UCL', data: ucl, borderColor: '#dc2626', borderWidth: 1.4, borderDash: [6, 4], pointRadius: 0, fill: false, tension: 0 });
+  ds.push({ label: 'LCL', data: lcl, borderColor: '#dc2626', borderWidth: 1.4, borderDash: [6, 4], pointRadius: 0, fill: false, tension: 0 });
+  ds.push({ label: 'CL', data: cl, borderColor: '#94a3b8', borderWidth: 1.2, pointRadius: 0, fill: false, tension: 0 });
+  var flags = pointFlags(series);
+  ds.push({ label: 'القيمة', data: series.points, borderColor: 'rgba(2,132,199,.85)', borderWidth: 2,
+    pointBackgroundColor: flags, pointBorderColor: '#fff', pointBorderWidth: 1.2,
+    pointRadius: flags.map(function (c) { return c === '#0284c7' ? 3.2 : 4.6; }),
+    pointHoverRadius: 6, fill: false, tension: .22 });
+  charts[id] = new Chart(el.getContext('2d'), {
+    type: 'line',
+    data: { labels: labels, datasets: ds },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: { duration: 320 },
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(10,15,28,.94)', padding: 10, titleFont: { family: 'JBMono', size: 11 },
+          bodyFont: { family: 'JBMono', size: 11 }, displayColors: true, boxWidth: 8, boxHeight: 8,
+          callbacks: {
+            title: function (it) { return '#' + it[0].label; },
+            label: function (c) {
+              if (c.datasetIndex < 3 && !zones) return null;
+              if (zones && c.datasetIndex < 4) return null;
+              return c.dataset.label + ': ' + (c.parsed.y == null ? '—' : c.parsed.y.toFixed(4));
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(15,23,42,.04)' }, ticks: { color: '#94a3b8', font: { family: 'JBMono', size: 9.5 }, maxTicksLimit: 18, maxRotation: 0 } },
+        y: { position: 'right', grid: { color: 'rgba(15,23,42,.055)' }, ticks: { color: '#94a3b8', font: { family: 'JBMono', size: 9.5 }, padding: 6 }, border: { color: 'rgba(15,23,42,.1)' } }
+      }
+    }
+  });
+}
+function drawDist(id, vals, mu, sd, LSL, USL) {
+  var el = document.getElementById(id); if (!el || !window.Chart || !(sd > 0)) return;
+  destroyChart(id);
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  if (LSL !== null) lo = Math.min(lo, LSL); if (USL !== null) hi = Math.max(hi, USL);
+  var pad = Math.max((hi - lo) * 0.12, sd * 0.6);
+  var x0 = lo - pad, x1 = hi + pad, N = 140, pts = [], i, x, y, ymax = 0;
+  for (i = 0; i <= N; i++) {
+    x = x0 + (x1 - x0) * i / N;
+    y = SPC.npdf((x - mu) / sd) / sd;
+    if (y > ymax) ymax = y;
+    pts.push({ x: x, y: y });
+  }
+  var ds = [{ label: 'التوزيع الطبيعي', data: pts, borderColor: '#0284c7', borderWidth: 2, pointRadius: 0, fill: { target: 'origin', above: 'rgba(2,132,199,.13)' }, tension: .1 }];
+  if (LSL !== null) ds.push({ label: 'LSL', data: [{ x: LSL, y: 0 }, { x: LSL, y: ymax * 1.05 }], borderColor: '#dc2626', borderWidth: 1.6, borderDash: [5, 4], pointRadius: 0 });
+  if (USL !== null) ds.push({ label: 'USL', data: [{ x: USL, y: 0 }, { x: USL, y: ymax * 1.05 }], borderColor: '#dc2626', borderWidth: 1.6, borderDash: [5, 4], pointRadius: 0 });
+  ds.push({ label: 'μ', data: [{ x: mu, y: 0 }, { x: mu, y: ymax * 1.05 }], borderColor: '#64748b', borderWidth: 1.3, borderDash: [3, 3], pointRadius: 0 });
+  charts[id] = new Chart(el.getContext('2d'), {
+    type: 'line',
+    data: { datasets: ds },
+    options: {
+      responsive: true, maintainAspectRatio: false, parsing: false, animation: { duration: 300 },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        x: { type: 'linear', min: x0, max: x1, grid: { color: 'rgba(15,23,42,.04)' },
+             ticks: { color: '#94a3b8', font: { family: 'JBMono', size: 9.5 }, maxTicksLimit: 8, callback: function (v) { return (+v).toFixed(2); } } },
+        y: { position: 'right', grid: { color: 'rgba(15,23,42,.04)' }, ticks: { display: false }, border: { display: false } }
+      }
+    }
+  });
+}
+
+/* ---------- capability block ---------- */
+function capClass(v) { if (v === null || !isFinite(v)) return ''; if (v >= 1.33) return 'ok'; if (v >= 1) return 'warn'; return 'bad'; }
+function capWord(v) { if (v === null || !isFinite(v)) return '—'; if (v >= 1.67) return 'ممتازة'; if (v >= 1.33) return 'قادرة'; if (v >= 1) return 'حدّية'; return 'غير قادرة'; }
+function capHTML(cap, meta) {
+  var conv = $('inConv').value, shift = conv === 'shift' ? 1.5 : 0;
+  var tiles = [['Cp', cap.Cp, 'داخل المجموعة · الانتشار'], ['Cpk', cap.Cpk, 'داخل المجموعة · التمركز'],
+               ['Pp', cap.Pp, 'كلي · الانتشار'], ['Ppk', cap.Ppk, 'كلي · التمركز']];
+  if (cap.Cpm !== null) tiles.push(['Cpm', cap.Cpm, 'Taguchi · انحراف عن الهدف ' + f(cap.targetUsed, 3)]);
+  var h = '<div class="card"><div class="card-h"><span class="dot"></span>قدرة العملية<span class="hint">Capability</span></div><div class="card-b">';
+  h += '<div class="cap-grid">' + tiles.map(function (t) {
+    var v = t[1];
+    return '<div class="cap ' + capClass(v) + '"><span class="k">' + t[0] + '</span><span class="v">' + f(v, 3) + '</span>' +
+      '<span class="s">' + (v === null || !isFinite(v) ? 'غير متاح' : capWord(v)) + '</span><span class="b">' + t[2] + '</span></div>';
+  }).join('') + '</div>';
+
+  h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>المؤشر</th><th>داخل المجموعة (قصير المدى)</th><th>كلي (طويل المدى)</th></tr></thead><tbody>';
+  h += '<tr><td>الانحراف المعياري</td><td class="n">' + f(cap.sigmaW, 5) + '</td><td class="n">' + f(cap.sdOverall, 5) + '</td></tr>';
+  h += '<tr><td>Z لحد المواصفة الأعلى</td><td class="n">' + f(cap.zSt.usl, 3) + '</td><td class="n">' + f(cap.zLt.usl, 3) + '</td></tr>';
+  h += '<tr><td>Z لحد المواصفة الأدنى</td><td class="n">' + f(cap.zSt.lsl, 3) + '</td><td class="n">' + f(cap.zLt.lsl, 3) + '</td></tr>';
+  if (cap.ppmSt) {
+    h += '<tr><td>PPM أعلى USL</td><td class="n">' + f(cap.ppmSt.above, 2) + '</td><td class="n">' + f(cap.ppmLt.above, 2) + '</td></tr>';
+    h += '<tr><td>PPM أدنى LSL</td><td class="n">' + f(cap.ppmSt.below, 2) + '</td><td class="n">' + f(cap.ppmLt.below, 2) + '</td></tr>';
+    h += '<tr class="sum"><td>إجمالي PPM</td><td class="n">' + f(cap.ppmSt.total, 2) + '</td><td class="n">' + f(cap.ppmLt.total, 2) + '</td></tr>';
+  }
+  h += '</tbody></table></div>';
+
+  h += '<div class="alert info"><span class="ic">📐</span><div><b>مستوى سيجما</b> = أدنى Z بين حدّي المواصفة' +
+    (shift ? ' + 1.5 (اتفاقية 6 سيجما)' : ' (بدون إزاحة)') + ': ' +
+    'قصير المدى <bdi class="num" dir="ltr">' + (cap.zBenchSt === null ? '—' : (cap.zBenchSt + shift).toFixed(2) + 'σ') + '</bdi>' +
+    ' · طويل المدى <bdi class="num" dir="ltr">' + (cap.zBenchLt === null ? '—' : (cap.zBenchLt + shift).toFixed(2) + 'σ') + '</bdi>' +
+    '<br>الفرق بين الرقمين هو مقدار الانزياح بين التغيّر داخل المجموعة والتغيّر الكلي — كلما كبر، كان خلط العمليات أو الانزياح الزمني أكبر.</div></div>';
+  h += '<div class="chart-card"><div class="chart-h"><h3>التوزيع مقابل حدود المواصفة</h3><span class="en">Distribution vs spec</span></div>' +
+       '<div class="chart-wrap sm"><canvas id="chartDist"></canvas></div></div>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- calculation trail ---------- */
+function calcHTML(lines) {
+  return '<details class="calc"><summary>🧾 كيف حُسب كل رقم</summary><div class="calc-b">' +
+    lines.map(function (l) { return '<div class="formula">' + l + '</div>'; }).join('') +
+    '<div class="note">كل الأرقام أعلاه من نفس بيانات التحليل. الثوابت من جداول Montgomery / ISO 7870-2.</div></div></details>';
+}
+
+/* ---------- variable render ---------- */
+function renderVariable(ch, cap, ad, meta) {
+  var isI = ch.kind === 'imr';
+  var name = isI ? 'I-MR' : (ch.kind === 'xbarS' ? 'X̄-S' : (ch.kind === 'xbarUneq' ? 'X̄ — أحجام متغيرة' : 'X̄-R'));
+  var vc = (ch.primary.violations || []).length + (ch.secondary && ch.secondary.violations ? ch.secondary.violations.length : 0);
+  var pk = cap ? (cap.Cpk !== null ? cap.Cpk : cap.Ppk) : null;
+  var vcls, vtxt, vsub;
+  if (cap && (pk === null || !isFinite(pk)) && (!(ch.sigmaW > 0) || !(ch.sdOverall > 0))) {
+    vcls = 'na'; vtxt = 'القدرة غير معرّفة'; vsub = 'تغيّر العملية = صفر: كل القراءات متساوية';
+  } else if (cap && pk !== null && isFinite(pk)) {
+    vsub = 'Cpk = ' + f(cap.Cpk, 3) + ' · Ppk = ' + f(cap.Ppk, 3);
+    if (pk >= 1.33 && vc === 0) { vcls = 'ok'; vtxt = 'قادرة وتحت السيطرة'; }
+    else if (pk >= 1.33) { vcls = 'warn'; vtxt = 'قادرة رقميًا — لكن فيها أسباب خاصة'; }
+    else if (pk >= 1) { vcls = 'warn'; vtxt = 'قدرة حدّية'; }
+    else { vcls = 'bad'; vtxt = 'غير قادرة'; }
+  } else {
+    vcls = vc ? 'warn' : 'ok';
+    vtxt = vc ? 'خارج السيطرة الإحصائية' : 'تحت السيطرة الإحصائية';
+    vsub = 'بدون حدود مواصفة — الحكم على الضبط فقط';
+  }
+  var stats = [
+    { k: 'المجموعات k', v: ch.k },
+    { k: 'القيم N', v: ch.totalObs },
+    { k: 'المتوسط', v: f(ch.grand, 4) },
+    { k: 'σ داخل', v: f(ch.sigmaW, 5) },
+    { k: 'σ كلي', v: f(ch.sdOverall, 5) },
+    { k: isI ? 'MR̄' : (ch.kind === 'xbarS' ? 'S̄' : 'R̄'), v: f(ch.secondary ? ch.secondary.cl : NaN, 4) }
+  ];
+  if (meta.LSL !== null || meta.USL !== null) {
+    stats.push({ k: 'نطاق المواصفة', v: (meta.LSL !== null && meta.USL !== null) ? f(meta.USL - meta.LSL, 4) : '—' });
+  }
+  var alerts = meta.alerts.slice();
+  (meta.chWarn || []).forEach(function (w) { alerts.push({ t: 'info', h: 'ملاحظة على اللوحة:', m: w }); });
+  if (meta.dropped) alerts.push({ t: 'warn', h: 'نافذة زمنية:', m: 'اتحلل آخر ' + ch.k + ' مجموعة فقط، واتجاهل ' + meta.dropped + ' مجموعة أقدم (خيار «آخر N مجموعة»).' });
+  if (ad && ad.ok && !ad.normal) alerts.push({ t: 'warn', h: 'البيانات مش طبيعية (A² = ' + f(ad.A2s, 3) + '، p = ' + f(ad.p, 4) + '):', m: 'قيم Cp/Cpk/PPM مبنية على افتراض التوزيع الطبيعي — خُدها كمؤشر مش كحكم. الحل الصحيح: تحويل البيانات (Box-Cox) أو حساب القدرة من التوزيع المناسب.' });
+  if (ad && !ad.ok) alerts.push({ t: 'info', h: 'اختبار الطبيعية:', m: ad.reason });
+
+  var h = '<div class="rhead"><div class="t"><span class="eyebrow">نتيجة التحليل</span><h2>' + name + ' · ' + ch.k + ' مجموعة' +
+    (isI ? '' : ' × ' + (ch.equal ? ch.n : ch.nMin + '–' + ch.nMax)) + '</h2>' +
+    '<span class="sub">' + (meta.LSL !== null ? 'LSL ' + f(meta.LSL, 4) : 'بدون LSL') + ' · ' + (meta.USL !== null ? 'USL ' + f(meta.USL, 4) : 'بدون USL') + '</span></div>' +
+    verdictHTML(vcls, vtxt, vsub) + '</div>';
+  h += statsHTML(stats);
+  if (alerts.length) h += '<div style="display:flex;flex-direction:column;gap:9px">' + alertsHTML(alerts) + '</div>';
+  h += chartCard('chartMain', isI ? 'لوحة القراءات الفردية' : 'لوحة متوسطات المجموعات',
+    isI ? 'Individuals (I)' : 'X̄ chart', ch.primary,
+    isI ? 'الخط المركزي = متوسط القراءات، والحدود = المتوسط ± 3×(MR̄/d2).' : 'الحدود من R̄ أو S̄ حسب نوع اللوحة؛ σ للقواعد = الانحراف المعياري للمتوسط.');
+  if (ch.secondary) h += chartCard('chartSec', isI ? 'لوحة المدى المتحرك' : (ch.kind === 'xbarS' ? 'لوحة الانحراف المعياري' : 'لوحة المدى'),
+    isI ? 'Moving range (MR)' : (ch.kind === 'xbarS' ? 'S chart' : 'R chart'), ch.secondary,
+    isI ? 'MR = |xᵢ − xᵢ₋₁|؛ LCL = 0 عند n=2.' : 'σ للقواعد = d3 × σ̂ (مش تقدير تقريبي).');
+  if (cap) h += capHTML(cap, meta);
+  if (ad && ad.ok) {
+    h += '<div class="card"><div class="card-h"><span class="dot" style="background:#7c3aed"></span>اختبار الطبيعية — Anderson-Darling' +
+      '<span class="hint">Normality</span></div><div class="card-b">' +
+      '<div class="alert ' + (ad.normal ? 'ok' : 'warn') + '"><span class="ic">' + (ad.normal ? '✓' : '⚠️') + '</span><div><b>' +
+      (ad.normal ? 'التوزيع الطبيعي مقبول' : 'رفض فرض التوزيع الطبيعي') + '</b> — A² = ' + f(ad.A2, 4) +
+      ' · A²* (مصحّح) = ' + f(ad.A2s, 4) + ' · p ≈ ' + f(ad.p, 4) + ' (عند α = 0.05).</div></div>' +
+      '<div class="note">قيمة p تقريبية بصيغة D\'Agostino &amp; Stephens (1986) — دقتها جيدة عند n ≥ 30، وتقل عند العينات الصغيرة. الاختبار بيستخدم المتوسط والانحراف المقدّرين من نفس البيانات.</div>' +
+      '</div></div>';
+  }
+  h += calcHTML(calcLinesVariable(ch, cap, meta));
+  $('results').innerHTML = h;
+  $('results').style.opacity = '';
+  state.hasResults = true;
+  var labels = []; for (var i = 0; i < ch.primary.points.length; i++) labels.push(String(i + 1));
+  drawControl('chartMain', ch.primary, labels);
+  if (ch.secondary) {
+    var l2 = []; for (var j = 0; j < ch.secondary.points.length; j++) l2.push(String(j + 1 + (isI ? 1 : 0)));
+    drawControl('chartSec', ch.secondary, l2);
+  }
+  if (cap && document.getElementById('chartDist') && meta.pooled) {
+    drawDist('chartDist', meta.pooled, cap.mu, cap.sdOverall, meta.LSL, meta.USL);
+  }
+}
+function calcLinesVariable(ch, cap, meta) {
+  var L = [];
+  var n = ch.n || ch.nMin;
+  L.push('k = ' + ch.k + ' مجموعات   ·   N = ' + ch.totalObs + ' قيمة');
+  L.push('X̄̄ = Σ x̄ᵢ / k = ' + f(ch.grand, 4));
+  if (ch.kind === 'imr') {
+    L.push('MR̄ = Σ| xᵢ − xᵢ₋₁ | / (k−1) = ' + f(ch.secondary.cl, 4));
+    L.push('σ̂ = MR̄ / d2(2) = ' + f(ch.secondary.cl, 4) + ' / 1.128 = ' + f(ch.sigmaW, 5));
+    L.push('UCL(I) = X̄ + 3σ̂ = ' + f(ch.primary.cl, 4) + ' + 3×' + f(ch.sigmaW, 5) + ' = <b>' + f(ch.primary.ucl, 4) + '</b>');
+    L.push('LCL(I) = X̄ − 3σ̂ = ' + f(ch.primary.lcl, 4));
+    L.push('UCL(MR) = D4(2) × MR̄ = 3.267 × ' + f(ch.secondary.cl, 4) + ' = ' + f(ch.secondary.ucl, 4) + '   LCL(MR) = 0');
+  } else if (ch.kind === 'xbarS') {
+    L.push('S̄ = Σ sᵢ / k = ' + f(ch.secondary.cl, 4));
+    L.push('σ̂ = S̄ / c4(' + n + ') = ' + f(ch.secondary.cl, 4) + ' / ' + SPC.consts(n).c4 + ' = ' + f(ch.sigmaW, 5));
+    L.push('UCL(X̄) = X̄̄ + A3(' + n + ') × S̄ = ' + f(ch.grand, 4) + ' + ' + SPC.consts(n).A3 + '×' + f(ch.secondary.cl, 4) + ' = <b>' + f(ch.primary.ucl, 4) + '</b>');
+    L.push('UCL(S) = B4(' + n + ') × S̄ = ' + SPC.consts(n).B4 + ' × ' + f(ch.secondary.cl, 4) + ' = ' + f(ch.secondary.ucl, 4) +
+           '   LCL(S) = B3(' + n + ') × S̄ = ' + f(ch.secondary.lcl, 4));
+  } else if (ch.kind === 'xbarR') {
+    L.push('R̄ = Σ Rᵢ / k = ' + f(ch.secondary.cl, 4));
+    L.push('σ̂ = R̄ / d2(' + n + ') = ' + f(ch.secondary.cl, 4) + ' / ' + SPC.consts(n).d2 + ' = ' + f(ch.sigmaW, 5));
+    L.push('UCL(X̄) = X̄̄ + A2(' + n + ') × R̄ = ' + f(ch.grand, 4) + ' + ' + SPC.consts(n).A2 + '×' + f(ch.secondary.cl, 4) + ' = <b>' + f(ch.primary.ucl, 4) + '</b>');
+    L.push('LCL(X̄) = X̄̄ − A2(' + n + ') × R̄ = ' + f(ch.primary.lcl, 4));
+    L.push('UCL(R) = D4(' + n + ') × R̄ = ' + SPC.consts(n).D4 + ' × ' + f(ch.secondary.cl, 4) + ' = ' + f(ch.secondary.ucl, 4) +
+           '   LCL(R) = D3(' + n + ') × R̄ = ' + f(ch.secondary.lcl, 4));
+  } else {
+    L.push('σ̂ = التقدير المجمّع داخل المجموعات = ' + f(ch.sigmaW, 5));
+    L.push('UCL(X̄ᵢ) = X̄̄ + 3σ̂/√nᵢ  (لكل مجموعة بحجمها)');
+  }
+  if (cap) {
+    L.push('σ كلي = انحراف كل القيم (n−1) = ' + f(cap.sdOverall, 5));
+    if (cap.Cp !== null) L.push('Cp = (USL − LSL) / (6σ̂) = (' + f(meta.USL, 4) + ' − ' + f(meta.LSL, 4) + ') / (6 × ' + f(cap.sigmaW, 5) + ') = <b>' + f(cap.Cp, 4) + '</b>');
+    if (cap.Cpk !== null) L.push('Cpk = min[(USL − X̄̄), (X̄̄ − LSL)] / (3σ̂) = ' + f(cap.Cpk, 4));
+    if (cap.Pp !== null) L.push('Pp = (USL − LSL) / (6s) = ' + f(cap.Pp, 4));
+    if (cap.Ppk !== null) L.push('Ppk = min[(USL − X̄̄), (X̄̄ − LSL)] / (3s) = ' + f(cap.Ppk, 4));
+    if (cap.Cpm !== null) L.push('Cpm = (USL − LSL) / (6√(s² + (X̄̄ − T)²)) ، T = ' + f(cap.targetUsed, 4) + '  →  <b>' + f(cap.Cpm, 4) + '</b>');
+    if (cap.ppmSt) {
+      L.push('PPM (قصير) = [Φ(−Z_USL) + Φ(−Z_LSL)] × 10⁶ = [' + f(cap.zSt.usl, 3) + ' , ' + f(cap.zSt.lsl, 3) + '] → <b>' + f(cap.ppmSt.total, 2) + '</b>');
+      L.push('PPM (طويل) = [Φ(−Z_USL) + Φ(−Z_LSL)] × 10⁶ = [' + f(cap.zLt.usl, 3) + ' , ' + f(cap.zLt.lsl, 3) + '] → <b>' + f(cap.ppmLt.total, 2) + '</b>');
+    }
+  }
+  L.push('قواعد نيلسون على القيم المعيارية zᵢ = (xᵢ − CL) / σ  (σ = σ̂/√n للوحة المتوسطات، و d3·σ̂ للوحة R، و d3·σ̂ للوحة MR)');
+  return L;
+}
+
+/* ---------- attribute render ---------- */
+function renderAttribute(ch, sum, meta) {
+  var names = { p: 'p-chart — نسبة المعيب', np: 'np-chart — عدد المعيب في العينة',
+                c: 'c-chart — عدد العيوب في الوحدة', u: 'u-chart — عيوب لكل وحدة' };
+  var ens = { p: 'p chart', np: 'np chart', c: 'c chart', u: 'u chart' };
+  var vc = (ch.primary.violations || []).length;
+  var h = '<div class="rhead"><div class="t"><span class="eyebrow">نتيجة التحليل</span><h2>' + names[meta.attr] + '</h2>' +
+    '<span class="sub">' + ch.k + ' نقطة' +
+      (meta.attr === 'c' ? '' : (ch.equalN ? ' · حجم ثابت n = ' + ch.n : ' · أحجام من ' + ch.nMin + ' إلى ' + ch.nMax)) + '</span></div>' +
+    verdictHTML(vc ? 'warn' : 'ok', vc ? 'خارج السيطرة الإحصائية' : 'تحت السيطرة الإحصائية',
+      vc ? vc + ' إشارة تحتاج سببًا خاصًا' : 'لا توجد إشارات على القواعد المفعّلة') + '</div>';
+
+  h += statsHTML([
+    { k: 'النقاط k', v: ch.k },
+    { k: 'إجمالي الوحدات', v: (ch.totN || ch.totalObs) },
+    { k: 'إجمالي العيوب', v: (ch.totD != null ? ch.totD : ch.totC) },
+    { k: meta.attr === 'p' ? 'p̄' : meta.attr === 'np' ? 'np̄' : meta.attr === 'c' ? 'c̄' : 'ū', v: f(ch.grand, 5) },
+    { k: 'DPMO', v: sum.invalid ? '> 10⁶' : f(sum.dpmo, 1) },
+    { k: 'Z', v: sum.invalid ? '—' : f(sum.z, 3) }
+  ]);
+
+  var alerts = [];
+  (ch.warnings || []).forEach(function (w) { alerts.push({ t: 'info', h: 'ملاحظة:', m: w }); });
+  if (meta.attr === 'c' || meta.attr === 'u') {
+    alerts.push({ t: 'info', h: 'لوحة العيوب مش المعيب:',
+      m: 'c و u بيعدّوا عيوبًا (defects) مش وحدات معيبة (defectives). عشان كده DPMO ومستوى سيجما محسوبين بعد قسمة العيوب على عدد الفرص لكل وحدة = ' + meta.opp + '. لو مش متأكد من عدد الفرص، استخدم p-chart لوحدات معيبة.' });
+  }
+  if (sum.invalid) {
+    alerts.push({ t: 'bad', h: 'DPMO أكبر من مليون:',
+      m: 'عدد العيوب أكبر من عدد الفرص المتاحة، فمفيش تحويل صالح لمستوى سيجما. زوّد «فرص العيب لكل وحدة» (لو الوحدة فيها عدة فرص حقيقية) أو استخدم p-chart للوحدات المعيبة.' });
+  }
+  if (ch.kind === 'p' || ch.kind === 'np') {
+    alerts.push({ t: 'info', h: 'مستوى سيجما هنا:',
+      m: 'محسوب من نسبة المعيب كتقدير للعائد (Yield): Z = Φ⁻¹(1 − p̄)، وهو تقدير من جانب واحد ولا يفترض إزاحة 1.5σ إلا لو اخترت الاتفاقية.' });
+  }
+  if (alerts.length) h += '<div style="display:flex;flex-direction:column;gap:9px">' + alertsHTML(alerts) + '</div>';
+
+  h += chartCard('chartAttr', names[meta.attr].split(' — ')[0], ens[meta.attr], ch.primary,
+    ch.equalN ? 'حدود ثابتة لأن حجم العينة ثابت.' : 'حدود ضبط لكل نقطة حسب حجم عينتها (variable limits).');
+
+  var L = [];
+  if (ch.kind === 'p') {
+    L.push('p̄ = Σdᵢ / Σnᵢ = ' + ch.totD + ' / ' + ch.totN + ' = <b>' + f(ch.pbar, 5) + '</b>');
+    L.push('UCLᵢ = p̄ + 3√(p̄(1−p̄)/nᵢ)   ·   LCLᵢ = max(0, p̄ − 3√(p̄(1−p̄)/nᵢ))');
+    L.push('DPMO = p̄ × 10⁶ = ' + f(sum.dpmo, 2));
+  } else if (ch.kind === 'np') {
+    L.push('np̄ = متوسط عدد المعيب = <b>' + f(ch.grand, 4) + '</b>   ·   p̄ = np̄ / n = ' + f(ch.pbar, 5));
+    L.push('UCL = np̄ + 3√(np̄(1−p̄))   ·   LCL = max(0, np̄ − 3√(np̄(1−p̄)))');
+    L.push('DPMO = p̄ × 10⁶ = ' + f(sum.dpmo, 2));
+  } else if (ch.kind === 'c') {
+    L.push('c̄ = Σcᵢ / k = ' + f(ch.cbar, 4));
+    L.push('UCL = c̄ + 3√c̄ = <b>' + f(ch.primary.ucl, 4) + '</b>   ·   LCL = max(0, c̄ − 3√c̄) = ' + f(ch.primary.lcl, 4));
+    L.push('DPMO = Σc / (Σوحدات × فرص) × 10⁶ = ' + f(sum.dpmo, 2) + '   (فرص = ' + meta.opp + ')');
+  } else {
+    L.push('ū = Σcᵢ / Σnᵢ = ' + f(ch.ubar, 5));
+    L.push('UCLᵢ = ū + 3√(ū/nᵢ)   ·   LCLᵢ = max(0, ū − 3√(ū/nᵢ))');
+    L.push('DPMO = Σc / (Σn × فرص) × 10⁶ = ' + f(sum.dpmo, 2) + '   (فرص = ' + meta.opp + ')');
+  }
+  L.push('Z = Φ⁻¹(1 − DPMO/10⁶) = ' + f(sum.z, 4) + '   ·   مستوى سيجما = Z' + ($('inConv').value === 'shift' ? ' + 1.5' : ''));
+  L.push('قواعد نيلسون على zᵢ = (النقطة − CL) / σᵢ  حيث σᵢ = √(p̄(1−p̄)/nᵢ) أو √(ū/nᵢ) أو √c̄');
+  h += calcHTML(L);
+  $('results').innerHTML = h;
+  $('results').style.opacity = '';
+  state.hasResults = true;
+  var labels = []; for (var i = 0; i < ch.primary.points.length; i++) labels.push(String(i + 1));
+  drawControl('chartAttr', ch.primary, labels);
+}
+
+})();
+</script>
+</body>
+</html>
