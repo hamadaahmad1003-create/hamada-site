@@ -3,124 +3,690 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-ar="الإحصاء الوصفي — معمل الأدوات | حمادة أحمد" data-en="Descriptive statistics — tools lab | Hamada Ahmed">الإحصاء الوصفي — معمل الأدوات | حمادة أحمد</title>
-<meta name="description" content="الإحصاء الوصفي: المتوسط والوسيط والمنوال، التشتت بالعينة والمجتمع، الالتواء والتفرطح، الربيعيات والنسب المئوية، ومخطط الصندوق، على دوال ملف Basic Statistics نفسه." data-ar="الإحصاء الوصفي: المتوسط والوسيط والمنوال، التشتت بالعينة والمجتمع، الالتواء والتفرطح، الربيعيات والنسب المئوية، ومخطط الصندوق، على دوال ملف Basic Statistics نفسه." data-en="Descriptive statistics: mean, median, mode, spread for sample and population, skewness and kurtosis, quartiles and percentiles, and a box plot, on the same functions as the Basic Statistics workbook.">
-<meta name="theme-color" content="#06111F">
-<meta property="og:title" content="الإحصاء الوصفي — معمل الأدوات | حمادة أحمد" data-ar="الإحصاء الوصفي — معمل الأدوات | حمادة أحمد" data-en="Descriptive statistics — tools lab | Hamada Ahmed">
-<meta property="og:description" content="الإحصاء الوصفي: المتوسط والوسيط والمنوال، التشتت بالعينة والمجتمع، الالتواء والتفرطح، الربيعيات والنسب المئوية، ومخطط الصندوق، على دوال ملف Basic Statistics نفسه." data-ar="الإحصاء الوصفي: المتوسط والوسيط والمنوال، التشتت بالعينة والمجتمع، الالتواء والتفرطح، الربيعيات والنسب المئوية، ومخطط الصندوق، على دوال ملف Basic Statistics نفسه." data-en="Descriptive statistics: mean, median, mode, spread for sample and population, skewness and kurtosis, quartiles and percentiles, and a box plot, on the same functions as the Basic Statistics workbook.">
-<meta property="og:type" content="website">
+<title>الإحصاء الوصفي وتحليل التوزيع — معمل الأدوات | حمادة أحمد</title>
+<meta name="description" content="لوحة إحصاءات وصفية كاملة بمنهج Minitab: متوسط ووسيط وتشتت والتفاف وتفرطح، فترات ثقة للمتوسط والوسيط والانحراف، اختبارات الطبيعية Anderson-Darling وRyan-Joiner، كشف الشواذ بـ1.5 و3 أمثال المدى الربيعي وباختبار Grubbs، ومخطط تشغيل مع اختبار الاتجاه — بالعربي وتعمل دون اتصال.">
+<meta name="theme-color" content="#0a0f1c">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<meta property="og:image" content="https://hamadaahmad1003-create.github.io/hamada-site/assets/img/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hamadaahmad1003-create.github.io/hamada-site/assets/img/og-image.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-800-arabic.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-400-arabic.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-700-arabic.woff2">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/data-input.css">
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<script src="assets/js/stats-core.js" defer></script><script src="assets/js/stats-ui.js" defer></script><script src="assets/js/data-input.js" defer></script><script src="assets/js/lab-inputs.js" defer></script>
-</head>
-<body data-page="lab-stats">
-<script>try{var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('ha_lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
-<div class="progress" aria-hidden="true"></div>
-<a class="skip" href="#main"><span class="t" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</span></a>
-<div class="topbar"><div class="wrap topbar__in">
-<span class="dot" aria-hidden="true"></span>
-<span><span class="t" data-ar="كورسات مسجّلة على منصة فوكسيرا · أدوات جاهزة · استشارات مصانع. التواصل مباشرة على واتساب" data-en="Recorded courses on the Focusera platform · ready-made toolkits · factory consulting. Talk to us directly on WhatsApp">كورسات مسجّلة على منصة فوكسيرا · أدوات جاهزة · استشارات مصانع. التواصل مباشرة على واتساب</span></span>
-</div></div><header class="header">
-  <div class="wrap header__in">
-    <a class="brand" href="index.html" data-ar-aria-label="حمادة أحمد — الصفحة الرئيسية" data-en-aria-label="Hamada Ahmed — home">
-      <span class="brand__mark brand__mark--logo"><img src="assets/img/etqan-icon.png" alt="إتقان Etqan"></span>
-      <span class="brand__txt">
-        <span class="brand__name"><span class="t" data-ar="حمادة أحمد" data-en="Hamada Ahmed">حمادة أحمد</span></span>
-        <span class="brand__sub">Quality · Safety · Improvement</span>
-      </span>
-    </a>
-    <nav class="nav" data-ar-aria-label="التنقل الرئيسي" data-en-aria-label="Main navigation"><a href="index.html"><span class="t" data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="courses.html"><span class="t" data-ar="الكورسات" data-en="Courses">الكورسات</span></a><a href="tools.html"><span class="t" data-ar="الأدوات" data-en="Toolkits">الأدوات</span></a><a href="index.html#products"><span class="t" data-ar="المنتجات" data-en="Products">المنتجات</span></a><a href="lab.html" aria-current="page"><span class="t" data-ar="المعمل" data-en="Lab">المعمل</span></a><a href="dashboard.html"><span class="t" data-ar="لوحة الجودة" data-en="Dashboard">لوحة الجودة</span></a><a href="path.html"><span class="t" data-ar="المسار" data-en="Path">المسار</span></a><a href="about.html"><span class="t" data-ar="عن حمادة" data-en="About">عن حمادة</span></a><a href="faq.html"><span class="t" data-ar="أسئلة" data-en="FAQ">أسئلة</span></a></nav>
-    <div class="header__actions">
-      <div class="lang" role="group" data-ar-aria-label="اللغة" data-en-aria-label="Language">
-  <button type="button" class="lang__btn is-on" data-lang="ar" aria-pressed="true">AR</button>
-  <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
-</div>
-      <a class="btn btn--sm header__wa" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="header__wa-t"><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span></span></a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="drawer" data-ar-aria-label="فتح القائمة" data-en-aria-label="Open menu"><span aria-hidden="true"></span></button>
-    </div>
-  </div>
-  <div class="drawer" id="drawer" data-drawer>
-    <div class="wrap drawer__in"><a href="index.html"><span class="t" data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="courses.html"><span class="t" data-ar="الكورسات" data-en="Courses">الكورسات</span></a><a href="tools.html"><span class="t" data-ar="الأدوات" data-en="Toolkits">الأدوات</span></a><a href="index.html#products"><span class="t" data-ar="المنتجات" data-en="Products">المنتجات</span></a><a href="lab.html" aria-current="page"><span class="t" data-ar="المعمل" data-en="Lab">المعمل</span></a><a href="dashboard.html"><span class="t" data-ar="لوحة الجودة" data-en="Dashboard">لوحة الجودة</span></a><a href="path.html"><span class="t" data-ar="المسار" data-en="Path">المسار</span></a><a href="about.html"><span class="t" data-ar="عن حمادة" data-en="About">عن حمادة</span></a><a href="faq.html"><span class="t" data-ar="أسئلة" data-en="FAQ">أسئلة</span></a><a class="btn btn--block" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><span class="t" data-ar="تواصل على واتساب" data-en="Chat on WhatsApp">تواصل على واتساب</span></a></div>
-  </div>
-</header><section class="hero" style="padding-block:clamp(30px,4vw,58px) clamp(38px,4.6vw,64px)">
-  <div class="hero__bg" aria-hidden="true"></div><div class="hero__glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="crumbs mono" style="font-size:11.5px;letter-spacing:.1em;color:#6C8AA8;margin-block-end:18px"><a href="index.html"><span class="t" data-ar="الرئيسية" data-en="Home">الرئيسية</span></a> <span aria-hidden="true">/</span> <a href="lab.html"><span class="t" data-ar="معمل الأدوات" data-en="Tools lab">معمل الأدوات</span></a> <span aria-hidden="true">/</span> <span><span class="t" data-ar="الإحصاء الوصفي" data-en="Descriptive statistics">الإحصاء الوصفي</span></span></div>
-    <div class="sec-head">
-      <p class="eyebrow"><span class="t" data-ar="الإحصاء الوصفي" data-en="Descriptive statistics">الإحصاء الوصفي</span></p>
-      <h1 class="h-display" style="font-size:clamp(30px,4.3vw,52px)"><span class="t" data-ar="قبل أن تحكم على العملية، اعرف شكل بياناتها" data-en="Before judging a process, know the shape of its data">قبل أن تحكم على العملية، اعرف شكل بياناتها</span></h1>
-      <p class="lead"><span class="t" data-ar="المتوسط وحده يخفي الكثير: قيمتان لهما المتوسط نفسه قد تكون إحداهما متماثلة والأخرى ذات ذيل طويل وقيم شاذة. هنا تحصل على التمركز والتشتت والشكل والموقع في شاشة واحدة، مع مخطط صندوق يوضح مكان التشتت." data-en="A mean hides a lot: two data sets with the same mean can be one symmetric set and one long-tailed set with outliers. Here you get central tendency, spread, shape and position on one screen, with a box plot showing where the spread sits.">المتوسط وحده يخفي الكثير: قيمتان لهما المتوسط نفسه قد تكون إحداهما متماثلة والأخرى ذات ذيل طويل وقيم شاذة. هنا تحصل على التمركز والتشتت والشكل والموقع في شاشة واحدة، مع مخطط صندوق يوضح مكان التشتت.</span></p>
-    </div>
-    
-  </div>
-</section><main id="main"><section class="section section--tight"><div class="wrap"><article class="lab__card lab__tool lab__card--wide" id="stats"><div class="lab__head"><div><p class="lab__tag">02 · <span class="t" data-ar="قياس" data-en="Measure">قياس</span></p><h3 class="lab__title"><span class="t" data-ar="الإحصاء الوصفي" data-en="Descriptive statistics">الإحصاء الوصفي</span></h3></div><span class="lab__live"><span class="t" data-ar="تعمل الآن" data-en="live">تعمل الآن</span></span></div><p class="lab__desc"><span class="t" data-ar="قبل أي مخطط أو اختبار: ما شكل البيانات؟ تعطي هذه الأداة المتوسط والوسيط والمنوال، والتشتت بالعينة والمجتمع، والمدى والمدى الربيعي، والالتواء والتفرطح، والربيعيات والنسب المئوية مع ترتيبها المئوي، ثم مخطط الصندوق لبيان مكان التشتت والقيم الشاذة. الحساب على دوال ملف Basic Statistics نفسه." data-en="Before any chart or test: what shape are the data in? This tool gives the mean, median and mode, the spread for sample and population, the range and interquartile range, skewness and kurtosis, the quartiles and percentiles with their percentile rank, then a box plot showing where the spread sits and which values are outliers. The calculation uses the same functions as the Basic Statistics workbook.">قبل أي مخطط أو اختبار: ما شكل البيانات؟ تعطي هذه الأداة المتوسط والوسيط والمنوال، والتشتت بالعينة والمجتمع، والمدى والمدى الربيعي، والالتواء والتفرطح، والربيعيات والنسب المئوية مع ترتيبها المئوي، ثم مخطط الصندوق لبيان مكان التشتت والقيم الشاذة. الحساب على دوال ملف Basic Statistics نفسه.</span></p><div class="lab__body"><label class="lab__lab" for="s-data"><span class="t" data-ar="البيانات (قيمة في كل سطر، أو مفصولة بفاصلة أو مسافة)" data-en="Data (one value per line, or separated by commas or spaces)">البيانات (قيمة في كل سطر، أو مفصولة بفاصلة أو مسافة)</span></label><textarea class="inp vr__data" id="s-data" data-st="data" rows="6" spellcheck="false" placeholder="مثال: 9 ثم سطر جديد 6 …"></textarea><div class="st__controls"><label class="lab__lab" for="s-k"><span class="t" data-ar="عدد الانحرافات المعيارية" data-en="Standard deviations">عدد الانحرافات المعيارية</span></label><input class="inp inp--num" id="s-k" data-st="k" type="number" step="0.1" min="1" value="1.5"><span class="st__hint"><span class="t" data-ar="يُستخدم في نظرية تشيبيشيف والقاعدة التجريبية." data-en="Used for Chebyshev&#x27;s theorem and the empirical rule.">يُستخدم في نظرية تشيبيشيف والقاعدة التجريبية.</span></span></div><div class="vr__bar"><div class="lab__actions"><button class="btn btn--ghost btn--sm" type="button" data-st-example><span class="t" data-ar="مثال جاهز" data-en="Load example">مثال جاهز</span></button><button class="btn btn--ghost btn--sm" type="button" data-st-clear><span class="t" data-ar="امسح" data-en="Clear">امسح</span></button></div><p class="small lab__note"><span class="t" data-ar="البيانات تبقى على جهازك، ولا يخرج أي شيء من المتصفح." data-en="Data stays on your device; nothing leaves the browser.">البيانات تبقى على جهازك، ولا يخرج أي شيء من المتصفح.</span></p></div><div data-st-out></div><div data-st-chart></div><div data-st-pct></div><div data-st-cheb></div></div><div class="lab__foot"><div class="lab__acts"><button class="btn btn--ghost btn--sm" type="button" data-copy><span class="t" data-ar="انسخ النتيجة" data-en="Copy the result">انسخ النتيجة</span></button><button class="btn btn--ghost btn--sm" type="button" data-print><span class="t" data-ar="اطبع" data-en="Print">اطبع</span></button></div><div class="lab__cta"><p class="lab__cta-txt"><span class="t" data-ar="هذه الأداة جزء من حقيبة إتقان — 63 حزمة مهارات جاهزة للتثبيت و15 حاسبة تعمل دون اتصال. هل ترغب في الحقيبة كاملة؟" data-en="This tool is part of the Etqan toolkit — 63 installable skill packs and 15 offline calculators. Want the whole toolkit?">هذه الأداة جزء من حقيبة إتقان — 63 حزمة مهارات جاهزة للتثبيت و15 حاسبة تعمل دون اتصال. هل ترغب في الحقيبة كاملة؟</span></p><a class="btn btn--sm" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C%20%D8%AC%D8%B1%D8%A8%D8%AA%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1%20%D8%A7%D9%84%D9%88%D8%B5%D9%81%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AD%D9%82%D9%8A%D8%A8%D8%A9%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="t" data-ar="تواصل معي على واتساب" data-en="Message me on WhatsApp">تواصل معي على واتساب</span></a></div></div></article></div></section><section class="section section--paper"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow"><span class="t" data-ar="الدوال كما وردت في الملف" data-en="The functions, as they are in the file">الدوال كما وردت في الملف</span></p><h2 class="h2" style="margin-block:14px 0"><span class="t" data-ar="راجع كل رقم بنفسك" data-en="Check every number yourself">راجع كل رقم بنفسك</span></h2></div><div class="grid grid--2 reveal" style="margin-block-start:28px"><article class="card"><span class="card__num">01</span><h3 class="card__title" style="font-size:17px"><span class="t" data-ar="التمركز" data-en="Central tendency">التمركز</span></h3><p class="card__desc"><span class="t" data-ar="المتوسط والوسيط والمنوال. الوسيط لا يتأثر بالقيم الشاذة، والمنوال يغيب إذا لم تتكرر قيمة." data-en="Mean, median and mode. The median ignores outliers, and the mode is absent when no value repeats.">المتوسط والوسيط والمنوال. الوسيط لا يتأثر بالقيم الشاذة، والمنوال يغيب إذا لم تتكرر قيمة.</span></p><p class="mono" style="font-size:12.5px;color:#4C6478;margin-block-start:8px">AVERAGE · MEDIAN · MODE</p></article><article class="card"><span class="card__num">02</span><h3 class="card__title" style="font-size:17px"><span class="t" data-ar="التشتت" data-en="Dispersion">التشتت</span></h3><p class="card__desc"><span class="t" data-ar="التباين والانحراف بالعينة (المقام n−1) وبالمجتمع (المقام n)، والمدى، والمدى الربيعي بين الربيع الأول والثالث." data-en="Variance and standard deviation for a sample (n−1) and a population (n), the range, and the interquartile range between the first and third quartiles.">التباين والانحراف بالعينة (المقام n−1) وبالمجتمع (المقام n)، والمدى، والمدى الربيعي بين الربيع الأول والثالث.</span></p><p class="mono" style="font-size:12.5px;color:#4C6478;margin-block-start:8px">VAR · VARP · STDEV · STDEVP · MAX−MIN · Q3−Q1</p></article><article class="card"><span class="card__num">03</span><h3 class="card__title" style="font-size:17px"><span class="t" data-ar="الشكل" data-en="Shape">الشكل</span></h3><p class="card__desc"><span class="t" data-ar="الالتواء يبيّن جهة الذيل: سالب يعني ذيلًا إلى القيم الصغيرة، وموجب ذيلًا إلى الكبيرة. والتفرطح الموجب يعني ذيولًا أثقل من الطبيعي." data-en="Skewness shows which side the tail sits on: negative means a tail toward small values, positive toward large ones. Positive kurtosis means heavier tails than normal.">الالتواء يبيّن جهة الذيل: سالب يعني ذيلًا إلى القيم الصغيرة، وموجب ذيلًا إلى الكبيرة. والتفرطح الموجب يعني ذيولًا أثقل من الطبيعي.</span></p><p class="mono" style="font-size:12.5px;color:#4C6478;margin-block-start:8px">SKEW = n/((n−1)(n−2))·Σ((x−x̄)/s)³ · KURT</p></article><article class="card"><span class="card__num">04</span><h3 class="card__title" style="font-size:17px"><span class="t" data-ar="الموقع" data-en="Position">الموقع</span></h3><p class="card__desc"><span class="t" data-ar="الربيعيات والنسب المئوية بطريقة Excel الشاملة، والترتيب المئوي لأي قيمة يُقرأ بثلاث خانات معنوية." data-en="Quartiles and percentiles on the inclusive Excel method, with the percentile rank of a value read to three significant digits.">الربيعيات والنسب المئوية بطريقة Excel الشاملة، والترتيب المئوي لأي قيمة يُقرأ بثلاث خانات معنوية.</span></p><p class="mono" style="font-size:12.5px;color:#4C6478;margin-block-start:8px">PERCENTILE · QUARTILE · PERCENTRANK</p></article></div></div></section><section class="section section--tight"><div class="wrap">
-  <div class="cta-band"><div class="cta-band__in">
-    <div><h2 class="h2"><span class="t" data-ar="هل ترغب في قراءة بيانات خط كامل قبل اتخاذ قرار؟" data-en="Want a full line&#x27;s data read before a decision?">هل ترغب في قراءة بيانات خط كامل قبل اتخاذ قرار؟</span></h2><p><span class="t" data-ar="يبدأ العمل بتحديد ما تُقاس عليه البيانات، ثم قراءة التمركز والتشتت والشكل، لأن كل خطوة بعدها تعتمد على صحة هذه القراءة." data-en="It starts by settling what the data are measured on, then reading central tendency, spread and shape, because every later step rests on that reading being right.">يبدأ العمل بتحديد ما تُقاس عليه البيانات، ثم قراءة التمركز والتشتت والشكل، لأن كل خطوة بعدها تعتمد على صحة هذه القراءة.</span></p></div>
-    <div class="btn-row"><a class="btn" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="t" data-ar="ابدأ محادثة على واتساب" data-en="Start a WhatsApp chat">ابدأ محادثة على واتساب</span></a><a class="btn btn--ghost" href="lab.html"><span class="t" data-ar="رجوع لمعمل الأدوات" data-en="Back to the tools lab">رجوع لمعمل الأدوات</span></a></div>
-  </div></div>
-</div></section></main><footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__about">
-        <a class="brand" href="index.html">
-          <span class="brand__mark brand__mark--logo"><img src="assets/img/etqan-icon.png" alt="إتقان Etqan"></span>
-          <span class="brand__txt"><span class="brand__name"><span class="t" data-ar="حمادة أحمد" data-en="Hamada Ahmed">حمادة أحمد</span></span><span class="brand__sub">Quality · Safety · Improvement</span></span>
-        </a>
-        <p><span class="t" data-ar="تدريب واستشارات في إدارة الجودة وسلامة الغذاء، وأدوات عربية بتشتغل على أرض المصنع. كل حاجة هنا مبنية على شغل حقيقي، ومن غير أرقام مش مسندة." data-en="Training and consulting in quality management and food safety, with Arabic tools built for the factory floor. Everything here comes from real work, and nothing rests on a number I cannot show.">تدريب واستشارات في إدارة الجودة وسلامة الغذاء، وأدوات عربية بتشتغل على أرض المصنع. كل حاجة هنا مبنية على شغل حقيقي، ومن غير أرقام مش مسندة.</span></p>
-        <div class="etqan-panel"><img src="assets/img/etqan-lockup.png" alt="إتقان Etqan"><span class="etqan-panel__cap"><span class="t" data-ar="ماركة منتجات حمادة أحمد" data-en="A Hamada Ahmed product brand">ماركة منتجات حمادة أحمد</span></span></div>
-      </div>
-      <div>
-        <h4><span class="t" data-ar="الكورسات" data-en="Courses">الكورسات</span></h4>
-        <div class="footer__links">
-          <a href="courses.html#cqts"><span class="t" data-ar="استراتيجي تحول الجودة" data-en="Quality Transformation Strategist">استراتيجي تحول الجودة</span></a>
-          <a href="courses.html#builder"><span class="t" data-ar="عقلية البناء" data-en="Builder&#x27;s Mindset">عقلية البناء</span></a>
-          <a href="courses.html#ps"><span class="t" data-ar="حل المشكلات الاحترافي" data-en="Professional Problem Solving">حل المشكلات الاحترافي</span></a>
-          <a href="courses.html#qtools"><span class="t" data-ar="أدوات الجودة" data-en="Quality Tools">أدوات الجودة</span></a>
-          <a href="path.html"><span class="t" data-ar="المسار التعليمي" data-en="Learning path">المسار التعليمي</span></a>
-        </div>
-      </div>
-      <div>
-        <h4><span class="t" data-ar="الأدوات والخدمات" data-en="Toolkits &amp; services">الأدوات والخدمات</span></h4>
-        <div class="footer__links">
-          <a href="tools.html#etqan"><span class="t" data-ar="حقيبة إتقان" data-en="Etqan toolkit">حقيبة إتقان</span></a>
-          <a href="tools.html#library"><span class="t" data-ar="مكتبة الأدوات العربية" data-en="Arabic reference library">مكتبة الأدوات العربية</span></a>
-          <a href="tools.html#sim"><span class="t" data-ar="أدوات المحاكاة" data-en="Simulation tools">أدوات المحاكاة</span></a>
-          <a href="tools.html#services"><span class="t" data-ar="الاستشارات" data-en="Consulting">الاستشارات</span></a>
-          <a href="dashboard.html"><span class="t" data-ar="لوحة إدارة الجودة" data-en="QMS dashboard">لوحة إدارة الجودة</span></a>
-        </div>
-      </div>
-      <div>
-        <h4><span class="t" data-ar="تواصل" data-en="Contact">تواصل</span></h4>
-        <div class="footer__links">
-          <a href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span>: <span class="num">+20 111 363 6219</span></a>
-          <a href="https://www.linkedin.com/in/hamada-ahmed2020" target="_blank" rel="noopener"><span class="t" data-ar="لينكدإن" data-en="LinkedIn">لينكدإن</span></a>
-          <a href="https://youtube.com/@hamadaahmedconsulting" target="_blank" rel="noopener"><span class="t" data-ar="يوتيوب" data-en="YouTube">يوتيوب</span></a>
-          <a href="https://www.facebook.com/E.hamadaa.ahmed" target="_blank" rel="noopener"><span class="t" data-ar="فيسبوك" data-en="Facebook">فيسبوك</span></a>
-          <a href="https://www.tiktok.com/@hamadaahmed052" target="_blank" rel="noopener"><span class="t" data-ar="تيك توك" data-en="TikTok">تيك توك</span></a>
-          <a href="mailto:hamada.wta@gmail.com"><span class="t" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span></a>
-          <a href="faq.html"><span class="t" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span><span class="t" data-ar="© 2026 حمادة أحمد محمد عبدالرحيم. جميع الحقوق محفوظة." data-en="© 2026 Hamada Ahmed Mohamed Abdelrahim. All rights reserved.">© 2026 حمادة أحمد محمد عبدالرحيم. جميع الحقوق محفوظة.</span></span>
-      <span class="mono">LAST UPDATE · DEC 2026</span>
-    </div>
-  </div>
-</footer>
-<a class="fab" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener" data-ar-aria-label="تواصل على واتساب" data-en-aria-label="Chat on WhatsApp"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg><span><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span></span></a>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/motion.js" defer></script>
+<link rel="stylesheet" href="assets/css/data-input.css">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:300 900;font-display:swap;
+  src:url(assets/fonts/lab/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:300 900;font-display:swap;
+  src:url(assets/fonts/lab/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscRiyS.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JBMono';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(assets/fonts/lab/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+:root{
+  --bg:#eef2f7; --card:#fff; --line:#e3eaf2; --line-2:#eef2f7;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --muted-2:#94a3b8;
+  --accent:#0284c7; --accent-2:#11abfc; --accent-soft:#eaf6fe;
+  --ok:#0f9d76; --ok-soft:#e8f7f1; --warn:#b45309; --warn-soft:#fdf4e7;
+  --bad:#dc2626; --bad-soft:#fdecec; --purple:#7c3aed; --purple-soft:#f3ecfe;
+  --ink-band:#0a0f1c;
+  --mono:'JBMono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:16px; --r-sm:10px;
+  --sh:0 1px 2px rgba(15,23,42,.05),0 16px 40px -32px rgba(15,23,42,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:bidi-override;display:inline-block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── header ── */
+.top{background:var(--ink-band);color:#e6eef7;position:relative;overflow:hidden;border-bottom:1px solid #17233a}
+.top::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(70% 120% at 78% 0%,#000 0%,transparent 72%)}
+.top::after{content:"";position:absolute;inset-inline-start:0;inset-block-start:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent-2),transparent);opacity:.55}
+.top-in{position:relative;max-width:1460px;margin:0 auto;padding:22px clamp(16px,3vw,34px) 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:23px;font-weight:700;color:#0b1220;
+  background:linear-gradient(160deg,#8fdcff,var(--accent-2) 55%,#0a9fe0);
+  box-shadow:0 8px 24px -12px rgba(17,171,252,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+.brand h1{font-size:clamp(18px,2vw,23px);color:#fff}
+.brand p{font-size:12.5px;color:#8fa9c1;margin-block-start:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#b6cde2;
+  border:1px solid #24334d;background:rgba(255,255,255,.03);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.chip.is-key{color:#cdf0ff;border-color:rgba(17,171,252,.45);background:rgba(17,171,252,.12)}
+
+/* ── layout ── */
+.layout{max-width:1460px;margin:0 auto;padding:22px clamp(14px,2.4vw,30px) 60px;
+  display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1080px){.layout{grid-template-columns:376px minmax(0,1fr);align-items:start}
+  .side{position:sticky;top:18px}}
+@media(max-width:1079px){.stack{order:-1}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.card-h{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--line-2);
+  font-size:14px;font-weight:800;color:var(--ink)}
+.card-h .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 3px rgba(2,132,199,.13)}
+.card-h .hint{margin-inline-start:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.card-b{padding:15px;display:flex;flex-direction:column;gap:13px}
+
+.lbl{font-size:12px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.lbl .en{font-family:var(--mono);font-size:10px;color:var(--muted-2);font-weight:500;letter-spacing:.04em}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field input,.field select{border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;background:#fbfdff;
+  transition:border-color .15s,box-shadow .15s;width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;background:#f1f5f9;border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 6px;font-size:12.5px;
+  font-weight:700;color:var(--muted);transition:.15s;white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.seg.tight button{font-size:12px;padding:6px 4px}
+details.adv{border:1px solid var(--line-2);border-radius:12px;background:#fbfdff}
+details.adv>summary{padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:7px}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::after{content:"▾";margin-inline-start:auto;color:var(--muted-2);font-size:11px}
+details.adv[open]>summary::after{content:"▴"}
+details.adv .adv-b{padding:2px 12px 13px;display:flex;flex-direction:column;gap:11px}
+.check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.check input{width:15px;height:15px;accent-color:var(--accent);margin:0}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:9px 12px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:#c9d8e6;background:#fafcff}
+.btn-run{width:100%;border:0;border-radius:13px;padding:15px;font-size:15.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#0b93d8,var(--accent));box-shadow:0 10px 24px -14px rgba(2,132,199,.95);
+  transition:.15s;letter-spacing:.01em}
+.btn-run:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-run:active{transform:none}
+.btn-ghost{background:transparent}
+.tabs{display:flex;gap:4px;padding:10px 12px 0}
+.tabs button{border:0;background:transparent;padding:8px 11px;border-radius:9px 9px 0 0;font-size:12.5px;
+  font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.is-on{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-soft)}
+.pane{padding:13px 15px 15px;display:flex;flex-direction:column;gap:10px}
+.pane[hidden]{display:none}
+.drop{border:1.5px dashed #c8d8e6;border-radius:12px;padding:16px 12px;text-align:center;background:#fbfdff;
+  transition:.15s;font-size:12.5px;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{display:block;color:var(--ink);font-size:13px;margin-block-end:3px}
+.drop small{display:block;margin-block-start:6px;font-size:11px;color:var(--muted-2);line-height:1.6}
+.pane textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:11px;padding:11px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.7;resize:vertical;background:#fbfdff;direction:ltr;text-align:left}
+.gridwrap{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table.entry{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+table.entry th{position:sticky;top:0;background:#f6f9fc;z-index:2;font-family:var(--mono);font-size:10px;
+  letter-spacing:.06em;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.entry td{padding:0;border-bottom:1px solid #f4f7fb;border-inline-end:1px solid #f4f7fb}
+table.entry td:first-child{width:34px;text-align:center;color:var(--muted-2);font-family:var(--mono);font-size:10.5px;background:#fafcfe}
+table.entry input{width:100%;border:0;padding:6px 7px;background:transparent;font-family:var(--mono);
+  font-size:12.5px;text-align:center;direction:ltr}
+table.entry input:focus{outline:none;background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.rowcount{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rowcount b{font-family:var(--mono);color:var(--accent);font-size:13px}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini .btn{padding:6px 9px;font-size:11.5px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--ink-2)}
+.err{background:var(--bad-soft);border:1px solid #f6cccc;color:#8f1d1d;border-radius:10px;padding:9px 11px;font-size:12.5px}
+
+/* ── results ── */
+.empty{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
+  padding:clamp(28px,5vw,64px) clamp(20px,4vw,44px);text-align:center;display:grid;gap:12px;place-items:center}
+.empty .big{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(160deg,#eaf6fe,#d7eefc);border:1px solid #cfe8f9;color:var(--accent)}
+.empty h2{font-size:clamp(17px,2.1vw,21px)}
+.empty p{color:var(--muted);font-size:13.5px;max-width:52ch}
+.empty .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-block-start:4px}
+.empty .tags span{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:3px 9px;background:#fbfdff}
+
+.rhead{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
+  padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rhead .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.rhead h2{font-size:clamp(17px,2.2vw,21px)}
+.rhead .sub{font-size:12.5px;color:var(--muted)}
+.verdict{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px}
+.verdict .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.verdict.ok{background:var(--ok-soft);color:#0a6b52;border:1px solid #bfe7da}
+.verdict.ok .dot{background:var(--ok)}
+.verdict.warn{background:var(--warn-soft);color:#8a4b06;border:1px solid #f2dcbb}
+.verdict.warn .dot{background:#e39b2e}
+.verdict.bad{background:var(--bad-soft);color:#9b1c1c;border:1px solid #f4cccc}
+.verdict.bad .dot{background:var(--bad)}
+.verdict.na{background:#f1f5f9;color:var(--muted);border:1px solid var(--line)}
+.verdict.na .dot{background:var(--muted-2)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:1px;background:var(--line-2);
+  border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.stat{background:#fff;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.stat .v{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--ink);direction:ltr;text-align:start}
+.stat .u{font-size:10.5px;color:var(--muted)}
+
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.chart-h{display:flex;align-items:baseline;gap:10px;padding:13px 16px 0;flex-wrap:wrap}
+.chart-h h3{font-size:14.5px}
+.chart-h .en{font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.06em}
+.chart-h .right{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lim{font-family:var(--mono);font-size:10.5px;border-radius:6px;padding:2px 7px;border:1px solid var(--line);color:var(--muted)}
+.lim.ucl,.lim.lcl{color:#a91d1d;border-color:#f4d3d3;background:#fdf5f5}
+.lim.cl{color:#475569;background:#f8fafc}
+.lim.sig{color:var(--accent);border-color:#cfe8f9;background:var(--accent-soft)}
+.chart-wrap{position:relative;height:308px;padding:6px 10px 12px}
+.chart-wrap.sm{height:250px}
+.chart-note{padding:0 16px 13px;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+.viol{padding:0 16px 15px}
+.viol-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;margin-block-end:8px}
+.viol-h.ok{color:var(--ok)}
+.viol-h.bad{color:var(--bad)}
+.viol-list{display:flex;flex-direction:column;gap:6px}
+.viol-item{display:flex;gap:9px;align-items:flex-start;background:#fffaf3;border:1px solid #f2e3cc;
+  border-radius:10px;padding:8px 11px;font-size:12.5px;color:#7c4a08}
+.viol-item .tag{font-family:var(--mono);font-size:10px;font-weight:700;background:#f6d9a8;color:#6b3d00;
+  border-radius:5px;padding:1px 6px;flex:none;margin-block-start:2px}
+.viol-item .pts{font-family:var(--mono);font-size:11px;color:#8a5a14;display:block;margin-block-start:1px}
+.quiet{background:var(--ok-soft);border:1px solid #c8e9dd;color:#0a6b52;border-radius:10px;padding:9px 12px;font-size:12.5px}
+
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.cap{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fff;display:flex;
+  flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.cap::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:100%;height:3px;background:var(--line)}
+.cap.ok::before{background:var(--ok)} .cap.warn::before{background:#e39b2e} .cap.bad::before{background:var(--bad)}
+.cap .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:none;color:var(--muted-2);font-weight:600}
+.cap .v{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.15;direction:ltr;text-align:start}
+.cap.ok .v{color:#0a7d5f} .cap.warn .v{color:#a3620a} .cap.bad .v{color:#b91c1c}
+.cap .s{font-size:11px;color:var(--muted);line-height:1.45}
+.cap .b{font-size:10.5px;font-family:var(--mono);color:var(--muted-2)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line-2);border-radius:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px}
+table.tbl th{background:#f7fafc;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;text-align:start;padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:8px 11px;border-bottom:1px solid #f4f7fb;vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+table.tbl tr.sum td{background:#fbfdff;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px}
+.badge.ok{background:var(--ok-soft);color:#0a6b52}
+.badge.warn{background:var(--warn-soft);color:#8a4b06}
+.badge.bad{background:var(--bad-soft);color:#9b1c1c}
+.badge.mut{background:#f1f5f9;color:var(--muted)}
+
+.alert{display:flex;gap:10px;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.6;align-items:flex-start}
+.alert .ic{flex:none;font-size:14px;line-height:1.4}
+.alert.info{background:var(--accent-soft);border:1px solid #cfe8f9;color:#075985}
+.alert.ok{background:var(--ok-soft);border:1px solid #c8e9dd;color:#0a6b52}
+.alert.warn{background:var(--warn-soft);border:1px solid #f2dcbb;color:#7c4a08}
+.alert.bad{background:var(--bad-soft);border:1px solid #f4cccc;color:#8f1d1d}
+.alert b{font-weight:800}
+
+.calc{border:1px solid var(--line-2);border-radius:12px;background:#fbfdff}
+.calc>summary{padding:11px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+.calc>summary::-webkit-details-marker{display:none}
+.calc>summary::after{content:"▾";margin-inline-start:auto;color:var(--muted-2)}
+.calc[open]>summary::after{content:"▴"}
+.calc .calc-b{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.formula{font-family:var(--mono);font-size:11.5px;line-height:1.85;color:#334155;background:#fff;
+  border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;direction:ltr;text-align:left;overflow-x:auto;white-space:pre}
+.formula b{color:var(--accent);font-weight:600}
+.foot{max-width:1460px;margin:0 auto;padding:0 clamp(14px,2.4vw,30px) 44px;color:var(--muted);font-size:11.5px;line-height:1.8}
+.foot h4{font-size:12.5px;color:var(--ink-2);margin-block-end:6px}
+.foot ul{margin:0;padding-inline-start:16px}
+.foot li{margin-block-end:3px}
+.foot .src{font-family:var(--mono);font-size:10.5px;color:var(--muted-2)}
+/* ── Minitab-style chart cards ── */
+.mt-card{border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh);padding:14px 14px 11px;overflow:hidden}
+.mt-title{font:600 14px/1.3 Arial,Helvetica,sans-serif;color:#111;text-align:center;direction:ltr}
+.mt-sub{font:11px/1.4 Arial,Helvetica,sans-serif;color:#666;text-align:center;direction:ltr;margin-block-start:2px}
+.mt-plot{position:relative;height:252px;margin-block-start:8px}
+.mt-plot2{height:204px;margin-block-start:2px}
+.mt-plot canvas{display:block}
+.mt-tests{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid #ececec;
+  font:11.5px/1.55 Arial,Helvetica,sans-serif;color:#222;direction:ltr;text-align:left}
+.mt-panel{font:700 10px/1.5 Arial,Helvetica,sans-serif;color:#777;letter-spacing:.05em;text-transform:uppercase;margin-block-end:2px}
+.mt-t{color:#222}
+.mt-f{color:#b00000;margin-block-end:5px}
+.mt-no{color:#1a7a1a;font-weight:600}
+.mt-strip{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-block-start:8px;
+  padding-block-start:8px;border-block-start:1px solid #f1f1f1;font:11px/1.4 var(--mono);color:#444;direction:ltr}
+.mt-note{font-size:11.5px;color:var(--muted);margin-block-start:9px;text-align:center}
+.mt-plot-only{margin-block-start:10px;padding:0;border:0;box-shadow:none}
+
+/* ── reading of the result ── */
+.read{border:1px solid #d7e9f8;background:linear-gradient(180deg,#f7fbff,#fff);border-radius:var(--r);overflow:hidden}
+.read-h{display:flex;align-items:center;gap:8px;padding:12px 15px 0;font-weight:800;font-size:14px}
+.read-h .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.read-h .hint{margin-inline-start:auto;font:10.5px var(--mono);color:var(--muted-2);letter-spacing:.06em}
+.read-b{padding:10px 15px 13px;display:flex;flex-direction:column;gap:7px}
+.read-row{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:12.8px;line-height:1.75;color:var(--ink-2)}
+.read-row .rk{font:600 10.5px/1.95 var(--mono);color:var(--accent);letter-spacing:.02em}
+.read-row b{color:var(--ink)}
+.read-foot{font-size:11px;color:var(--muted-2);border-block-start:1px dashed #d7e9f8;padding-block-start:7px;margin-block-start:3px}
+
+/* ── per-number tooltip ── */
+.tipbox{position:fixed;left:0;top:0;max-width:290px;background:#0a0f1c;color:#e8eef7;font-size:11.5px;line-height:1.65;
+  padding:8px 11px;border-radius:9px;box-shadow:0 14px 34px -14px rgba(0,0,0,.65);pointer-events:none;
+  opacity:0;transition:opacity .15s;z-index:99}
+[data-tip]{cursor:help}
+
+/* ── report bar ── */
+.rep-bar{display:flex;gap:8px;margin-block-start:10px}
+.rep-bar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;font-size:12.5px}
+.rep-bar button{flex:none}
+
+/* ── print: A4 report ── */
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff}
+  .top,.layout,.foot,.tipbox{display:none !important}
+  #printRoot{display:block;color:#111}
+  .pr-page{font-size:11.5px;line-height:1.65}
+  .pr-head{display:flex;justify-content:space-between;align-items:flex-start;
+    border-block-end:2px solid #0a0f1c;padding-block-end:8px;margin-block-end:12px}
+  .pr-brand{font-weight:800;font-size:13px;display:flex;align-items:center;gap:7px}
+  .pr-sig{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;background:#0a0f1c;color:#fff;font-size:12px}
+  .pr-meta{text-align:left;font-size:10.5px;color:#333;direction:ltr}
+  .pr-title{font-size:17px;margin-block-end:3px}
+  .pr-sub{font-size:10.5px;color:#555;direction:ltr;text-align:left;font-family:var(--mono);margin-block-end:10px}
+  .pr-verdict{border:1px solid #ccc;border-inline-start:4px solid #0a0f1c;padding:7px 10px;margin-block-end:10px;font-size:11.5px}
+  .pr-verdict.ok{border-inline-start-color:#0f9d76}
+  .pr-verdict.warn{border-inline-start-color:#b45309}
+  .pr-verdict.bad{border-inline-start-color:#dc2626}
+  table.pr-stats{width:100%;border-collapse:collapse;margin-block-end:12px}
+  table.pr-stats td{border:1px solid #ddd;padding:5px 8px;width:33.3%}
+  table.pr-stats .k{display:block;font-size:9.5px;color:#666}
+  table.pr-stats .v{display:block;font-family:var(--mono);font-size:12px;direction:ltr}
+  .pr-read .read{border:1px solid #ddd;background:#fff;break-inside:avoid}
+  .pr-read .read-h{padding:8px 10px 0;font-size:12px}
+  .pr-read .read-b{padding:6px 10px 9px}
+  .pr-read .read-row{grid-template-columns:96px 1fr;font-size:10.8px;line-height:1.6;align-items:start}
+  .pr-read .read-row .rk{line-height:1.5}
+  .pr-fig figcaption{font:600 10.5px/1.4 Arial,Helvetica,sans-serif;color:#333;text-align:center;margin-block-end:2px;direction:ltr}
+  .pr-tests-wrap{break-inside:avoid;margin-block-end:10px}
+  .pr-tests-wrap .mt-tests{border:1px solid #ddd;border-radius:4px;padding:6px 9px;margin-block-end:6px}
+  .pr-read .read-foot{display:none}
+  .pr-fig{margin:0 0 10px;break-inside:avoid;page-break-inside:avoid;text-align:center}
+  .pr-fig img{max-width:100%;border:1px solid #ddd}
+  .pr-foot{font-size:9px;color:#666;border-block-start:1px solid #ddd;padding-block-start:6px;margin-block-start:8px}
+}
+
+/* ── result tabs ── */
+.res-tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:var(--sh);width:fit-content;align-self:flex-start}
+.res-tabs button{border:0;background:transparent;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted)}
+.res-tabs button.is-on{background:var(--ink-band);color:#fff}
+.res-pane{display:flex;flex-direction:column;gap:16px}
+.res-pane[hidden]{display:none}
+
+/* ── chart toolbar ── */
+.mt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block:6px 2px}
+.mt-legend{display:flex;gap:6px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:4px 10px;font-size:11px;color:var(--ink-2);font-weight:600}
+.lg.is-off{opacity:.38;text-decoration:line-through}
+.lg-d{width:14px;height:3px;border-radius:2px;display:inline-block}
+.lg-0{background:#1c6fb8} .lg-1{background:#c00000} .lg-2{background:#1a7a1a} .lg-3{background:#c00000}
+.mt-zoom{margin-inline-start:auto;display:flex;gap:4px}
+.zb{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1}
+.zb:hover{background:#f5f9fd;border-color:#cfe3f5}
+.zb-r{color:var(--accent)}
+.viewbar{font-size:11.5px;color:var(--muted);min-height:16px;font-family:var(--mono)}
+
+/* ── excluded strip ── */
+.excl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff7ed;border:1px solid #f6dcbb;
+  border-radius:10px;padding:7px 11px;margin-block:4px 2px;font-size:12px;color:#7c4a08}
+.excl-i b{font-family:var(--mono)}
+.excl-b{margin-inline-start:6px;border:1px solid #e2b877;background:#fff;border-radius:7px;padding:2px 8px;
+  font-size:11px;font-weight:700;color:#7c4a08}
+.excl-n{margin-inline-start:auto;font-size:11px;color:#a1763f}
+
+/* ── details pane ── */
+.ci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.ci{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ci .k{font:600 10.5px var(--mono);color:var(--muted-2)}
+.ci .v{font:600 20px var(--mono);color:var(--ink);direction:ltr;unicode-bidi:isolate;text-align:start}
+.ci .r{font:11px var(--mono);color:var(--muted);direction:ltr;unicode-bidi:isolate;text-align:start}
+.tbl-scroll{max-height:420px;overflow:auto}
+.row-bad td{background:#fef2f2}
+.row-b{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 8px;font-size:11px;color:var(--muted)}
+.row-b:hover{border-color:#e0b0b0;color:#b91c1c}
+
+@media(max-width:640px){
+  .mt-plot{height:216px}
+  .mt-plot2{height:180px}
+  .read-row{grid-template-columns:1fr;gap:1px}
+  .chart-wrap{height:268px}
+  .chart-wrap.sm{height:214px}
+  .cap .v{font-size:21px}
+  .stat .v{font-size:16px}
+  .brand-mark{width:40px;height:40px;font-size:20px}
+  .top-in{padding-block:18px}
+  .rhead{padding:14px}
+}
+@media print{.top{background:#fff;color:#000}.side,.btn-run{display:none}}
+</style>
+<link rel="stylesheet" href="assets/css/lab-stats.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-mark">x̄</div>
+      <div>
+        <h1>الإحصاء الوصفي وتحليل التوزيع</h1>
+        <p>إحصاءات وصفية · فترات ثقة · اختبارات الطبيعية · الشواذ · الاتجاه — بمنهج Minitab</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip is-key">Graphical Summary</span>
+      <span class="chip is-key">Descriptive Statistics</span>
+      <span class="chip">Normality · AD / RJ</span>
+      <span class="chip">Outliers · IQR / Grubbs</span>
+      <span class="chip">Run Chart</span>
+      <a class="chip" href="lab.html">→ رجوع لمعمل الأدوات</a>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ══════════════ لوحة التحكم ══════════════ -->
+  <aside class="side">
+    <section class="card" id="stats">
+      <div class="card-h"><span class="dot"></span>البيانات<span class="hint" id="countHint">0 قيمة</span></div>
+      <div class="card-b">
+        <label class="lbl" for="s-data">الأرقام — عمود واحد <span class="en">one column of numbers</span></label>
+        <textarea class="inp" id="s-data" data-st="data" rows="8" spellcheck="false" placeholder="9.86&#10;9.94&#10;10.02&#10;9.91&#10;…"></textarea>
+        <div class="mini">
+          <button type="button" class="btn btn-ghost" data-ex="fill">مثال: أوزان تعبئة</button>
+          <button type="button" class="btn btn-ghost" data-ex="outlier">مثال: قيمة شاذة</button>
+          <button type="button" class="btn btn-ghost" data-ex="clear">مسح</button>
+        </div>
+        <p class="note">الملف أو الشبكة أو المربع — كلها تنتهي في نفس العمود. البيانات تبقى على جهازك، ولا يخرج أي شيء من المتصفح.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="dot" style="background:#8b5cf6"></span>إعدادات التحليل</div>
+      <div class="card-b">
+        <div class="field">
+          <span class="lbl">مستوى الثقة <span class="en">confidence level</span></span>
+          <div class="seg" id="segConf">
+            <button type="button" data-conf="0.9">90%</button>
+            <button type="button" class="is-on" data-conf="0.95">95%</button>
+            <button type="button" data-conf="0.99">99%</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">طريقة الربيعيات <span class="en">quartile method</span></span>
+          <div class="seg" id="segQ">
+            <button type="button" class="is-on" data-q="minitab">Minitab (n+1)p</button>
+            <button type="button" data-q="excel">Excel (n−1)p</button>
+          </div>
+          <span class="note" id="qNote">الافتراضي هو طريقة Minitab: الموقع w = (n+1)p ثم استقراء خطي. طريقة Excel تستخدم (n−1)p.</span>
+        </div>
+
+        <div class="field">
+          <span class="lbl">بينات الهيستوجرام <span class="en">bins</span></span>
+          <select id="inBins">
+            <option value="auto">تلقائي (Sturges)</option>
+            <option value="fd">قاعدة Freedman-Diaconis</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+
+        <label class="check"><input type="checkbox" id="ckGrubbs" checked> أضف اختبار Grubbs للشواذ</label>
+
+        <button type="button" class="btn-run" id="btnRun">حدّث التحليل</button>
+
+        <div class="excl" id="exclBar" hidden>
+          <span>مستبعد:</span><span class="excl-i" id="exclList"></span>
+          <button type="button" class="excl-b" id="btnUndoAll">رجّع الكل</button>
+          <span class="excl-n" id="exclCount"></span>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="btnReset">رجّع كل النقاط والتكبير والإخفاء</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="dot" style="background:#0f9d76"></span>إزاي تقرا الشاشة</div>
+      <div class="card-b">
+        <p class="note" style="line-height:1.9">
+          كل رسم تحته شريط أرقام يخصه، وتحته سطر المصدر.
+          اضغط على أي نقطة في الرسم لاستبعادها وإعادة الحساب فورًا — النقطة المستبعدة تفضل ظاهرة بلون باهت لو حبيت ترجّعها.
+          عجلة الماوس بتكبّر، والسحب بيحرّك، وزر ⟲ بيرجّع الرسم.
+        </p>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ══════════════ النتائج ══════════════ -->
+  <section class="stack" id="results">
+
+    <div class="empty" id="emptyState">
+      <div class="big">x̄</div>
+      <h2>ابدأ بإدخال الأرقام</h2>
+      <p>الصق عمودًا من Excel، أو ارفع ملف CSV/XLSX، أو اكتب القيم في الشبكة. المحرك يحسب الوصف الكامل، وفترات الثقة، واختبارَي الطبيعية، والشواذ، والاتجاه — ويرسم ستة رسوم تفاعلية.</p>
+      <div class="tags"><span>N · Mean · Median · StDev</span><span>Q1 · Q3 · IQR · Skew · Kurtosis</span><span>CI: mean · median · StDev</span><span>Anderson-Darling</span><span>Ryan-Joiner</span><span>Grubbs</span><span>Runs test</span></div>
+    </div>
+
+    <div id="dash" hidden>
+
+      <!-- قراءة النتيجة -->
+      <article class="read" id="cardRead">
+        <div class="read-h"><span class="dot" style="background:#0284c7"></span>قراءة النتيجة<span class="hint">what this means</span></div>
+        <div class="read-b" id="readBody"></div>
+      </article>
+
+      <!-- الرسوم -->
+      <div class="grid2" id="charts">
+
+        <article class="mt-card" id="cardHist">
+          <div class="mt-title">Histogram of Data</div>
+          <div class="mt-sub">التوزيع الفعلي مقابل التوزيع الطبيعي المركَّب بنفس المتوسط والانحراف</div>
+          <div class="mt-bar">
+            <div class="mt-legend">
+              <button type="button" class="lg" data-hide="hist:0"><span class="lg-d lg-0"></span>الأعمدة</button>
+              <button type="button" class="lg" data-hide="hist:1"><span class="lg-d lg-1"></span>المنحنى الطبيعي</button>
+            </div>
+            <div class="mt-zoom">
+              <button type="button" class="zb" data-zin="hist" title="تكبير">+</button>
+              <button type="button" class="zb" data-zout="hist" title="تصغير">−</button>
+              <button type="button" class="zb zb-r" data-zreset="hist" title="رجّع">⟲</button>
+            </div>
+          </div>
+          <div class="mt-plot"><canvas id="cHist"></canvas></div>
+          <div class="mt-strip" id="sHist"></div>
+          <p class="src-line">المصدر: Sturges (1926) لعدد الفئات · المنحنى المركَّب بمعادلة الكثافة الطبيعية عند متوسط وانحراف العينة.</p>
+        </article>
+
+        <article class="mt-card" id="cardBox">
+          <div class="mt-title">Boxplot of Data</div>
+          <div class="mt-sub">الربيعان والوسيط والسياجان 1.5×IQR و3×IQR — اضغط على أي نقطة لاستبعادها</div>
+          <div class="mt-bar">
+            <div class="mt-legend">
+              <button type="button" class="lg" data-hide="box:0"><span class="lg-d lg-0"></span>الصندوق</button>
+              <button type="button" class="lg" data-hide="box:1"><span class="lg-d lg-2"></span>كل القيم</button>
+              <button type="button" class="lg" data-hide="box:2"><span class="lg-d lg-3"></span>الشواذ</button>
+            </div>
+            <div class="mt-zoom">
+              <button type="button" class="zb" data-zin="box" title="تكبير">+</button>
+              <button type="button" class="zb" data-zout="box" title="تصغير">−</button>
+              <button type="button" class="zb zb-r" data-zreset="box" title="رجّع">⟲</button>
+            </div>
+          </div>
+          <div class="mt-plot"><canvas id="cBox"></canvas></div>
+          <div class="mt-strip" id="sBox"></div>
+          <p class="src-line">المصدر: Tukey (1977) لسياجَي 1.5 و3 أمثال المدى الربيعي · طريقة الربيعيات حسب الاختيار فوق.</p>
+        </article>
+
+        <article class="mt-card" id="cardDot">
+          <div class="mt-title">Dotplot of Data</div>
+          <div class="mt-sub">كل قراءة نقطة — التكديس يوضح القيم المتكررة والمتجمعة</div>
+          <div class="mt-bar">
+            <div class="mt-legend">
+              <button type="button" class="lg" data-hide="dot:0"><span class="lg-d lg-0"></span>القراءات</button>
+              <button type="button" class="lg" data-hide="dot:1"><span class="lg-d lg-1"></span>الوسيط</button>
+            </div>
+            <div class="mt-zoom">
+              <button type="button" class="zb" data-zin="dot" title="تكبير">+</button>
+              <button type="button" class="zb" data-zout="dot" title="تصغير">−</button>
+              <button type="button" class="zb zb-r" data-zreset="dot" title="رجّع">⟲</button>
+            </div>
+          </div>
+          <div class="mt-plot"><canvas id="cDot"></canvas></div>
+          <div class="mt-strip" id="sDot"></div>
+          <p class="src-line">المصدر: Cleveland (1993) لمخطط النقاط · التكديس بمسافة ثابتة كنسبة من المدى.</p>
+        </article>
+
+        <article class="mt-card" id="cardProb">
+          <div class="mt-title">Normal Probability Plot</div>
+          <div class="mt-sub">محور النسب غير خطي: كل خطوة في المنتصف أوسع من خطوة عند الذيول</div>
+          <div class="mt-bar">
+            <div class="mt-legend">
+              <button type="button" class="lg" data-hide="prob:0"><span class="lg-d lg-0"></span>النقاط</button>
+              <button type="button" class="lg" data-hide="prob:1"><span class="lg-d lg-1"></span>خط التوزيع</button>
+            </div>
+            <div class="mt-zoom">
+              <button type="button" class="zb" data-zin="prob" title="تكبير">+</button>
+              <button type="button" class="zb" data-zout="prob" title="تصغير">−</button>
+              <button type="button" class="zb zb-r" data-zreset="prob" title="رجّع">⟲</button>
+            </div>
+          </div>
+          <div class="mt-plot"><canvas id="cProb"></canvas></div>
+          <div class="mt-strip" id="sProb"></div>
+          <div class="mt-tests" id="probTests"></div>
+          <p class="src-line">المصدر: Minitab — Methods and formulas for Normality Test (موضع الرتبة (i−0.375)/(n+0.25) وخط التوزيع بمتوسط وانحراف العينة).</p>
+        </article>
+
+        <article class="mt-card" id="cardRun">
+          <div class="mt-title">Run Chart of Data</div>
+          <div class="mt-sub">ترتيب القراءات كما أُخذت، وخط الوسيط — هل فيه اتجاه أو تجمّع؟</div>
+          <div class="mt-bar">
+            <div class="mt-legend">
+              <button type="button" class="lg" data-hide="run:0"><span class="lg-d lg-0"></span>القراءات</button>
+              <button type="button" class="lg" data-hide="run:1"><span class="lg-d lg-1"></span>الوسيط</button>
+            </div>
+            <div class="mt-zoom">
+              <button type="button" class="zb" data-zin="run" title="تكبير">+</button>
+              <button type="button" class="zb" data-zout="run" title="تصغير">−</button>
+              <button type="button" class="zb zb-r" data-zreset="run" title="رجّع">⟲</button>
+            </div>
+          </div>
+          <div class="mt-plot"><canvas id="cRun"></canvas></div>
+          <div class="mt-strip" id="sRun"></div>
+          <div class="mt-tests" id="runTests"></div>
+          <p class="src-line">المصدر: NIST/SEMATECH e-Handbook 1.3.5.13 (Runs Test) — نفس تعريف n1 وn2 والتباين المستخدم في مثال LEW.DAT.</p>
+        </article>
+
+        <article class="mt-card" id="cardInt">
+          <div class="mt-title">Interval Plot</div>
+          <div class="mt-sub">فترات الثقة للمتوسط والوسيط والانحراف المعياري عند المستوى المختار</div>
+          <div class="mt-bar">
+            <div class="mt-legend">
+              <button type="button" class="lg" data-hide="int:0"><span class="lg-d lg-0"></span>المتوسط (t)</button>
+              <button type="button" class="lg" data-hide="int:1"><span class="lg-d lg-2"></span>الوسيط (رتب)</button>
+            </div>
+          </div>
+          <div class="mt-plot"><canvas id="cInt"></canvas></div>
+          <div class="mt-strip" id="sInt"></div>
+          <div class="ci-grid" id="ciGrid"></div>
+          <p class="src-line">المصدر: Minitab — Methods and formulas for Graphical Summary (فترة المتوسط بـ t، وفترة الانحراف بـ χ²) · فترة الوسيط بطريقة الرتب من التوزيع الثنائي الحدين (Conover, Practical Nonparametric Statistics §5.3).</p>
+        </article>
+
+      </div>
+
+      <!-- الإحصاءات الوصفية -->
+      <article class="card" id="cardDesc">
+        <div class="card-h"><span class="dot"></span>الإحصاءات الوصفية الكاملة<span class="hint" id="descHint"></span></div>
+        <div class="card-b">
+          <div class="tbl-scroll">
+            <table class="tbl" id="descTable"></table>
+          </div>
+          <p class="src-line">المصدر: Minitab — Methods and formulas for Display Descriptive Statistics. الالتواء والتفرطح بمعاملات العزوم المعدّلة (Fisher-Pearson)، والمتوسط المشذّب يحذف 5% من كل طرف بعد التقريب لأقرب عدد صحيح.</p>
+        </div>
+      </article>
+
+      <!-- اختبارات الطبيعية -->
+      <article class="card" id="cardNorm">
+        <div class="card-h"><span class="dot" style="background:#0f9d76"></span>اختبارات الطبيعية<span class="hint">AD · RJ</span></div>
+        <div class="card-b">
+          <div id="normVerdict"></div>
+          <div class="tbl-scroll">
+            <table class="tbl" id="normTable"></table>
+          </div>
+          <p class="src-line">المصدر: Minitab — Methods and formulas for Normality Test · تصحيح العينة الصغيرة A'² = A²(1 + 0.75/n + 2.25/n²) كما في D'Agostino &amp; Stephens (1986) · قيمة p لـRyan-Joiner بتقريب Royston (1993) لدالة Shapiro-Francia، وMinitab يستخدم جدول معاملات داخلي فقد تختلف في الخانة الثانية.</p>
+        </div>
+      </article>
+
+      <!-- الشواذ -->
+      <article class="card" id="cardOut">
+        <div class="card-h"><span class="dot" style="background:#dc2626"></span>كشف الشواذ<span class="hint">IQR · Grubbs</span></div>
+        <div class="card-b">
+          <div id="outBody"></div>
+          <p class="src-line">المصدر: Tukey (1977) لسياج 1.5×IQR · NIST/SEMATECH 1.3.5.17.1 لاختبار Grubbs (G والقيمة الحرجة بصيغة توزيع t عند α/(2N)).</p>
+        </div>
+      </article>
+
+      <!-- التحقق -->
+      <article class="card" id="cardVerify">
+        <div class="card-h"><span class="dot" style="background:#7c3aed"></span>التحقق على مجموعات مرجعية منشورة<span class="hint">computed live</span></div>
+        <div class="card-b">
+          <p class="note" style="line-height:1.85">
+            الجدول ده بيتحسب دلوقتي بنفس المحرك اللي بيرسم فوق: بيانات NIST الحقيقية بتتحسب هنا وتتقارن بالقيم المعتمدة المنشورة.
+            اللي مش بيتحسب لحظيًا (محاكاة مونت كارلو ومقارنة SciPy) مكتوب نتيجته من التحقق اللي اتعمل على نفس الملف، والفرق ظاهر في عمود «الفرق».
+          </p>
+          <table class="tbl" id="verifyTable"></table>
+          <p class="src-line">المصادر: NIST StRD Univariate — Lew (القيم المعتمدة) · NIST/SEMATECH 1.3.5.13 (Runs) · NIST/SEMATECH 1.3.5.17.1 (Grubbs) · D'Agostino &amp; Stephens (1986) Table 4.9 (قيم AD الحرجة).</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <h4>المنهجية والمصادر</h4>
+  <ul>
+    <li><b>الوصفية:</b> المتوسط والانحراف بالعينة (المقام n−1) وفترات الثقة كما في Minitab — Methods and formulas for Display Descriptive Statistics / Graphical Summary.</li>
+    <li><b>الربيعيات:</b> الموقع w = (n+1)p مع استقراء خطي (طريقة Minitab)، أو (n−1)p (طريقة Excel QUARTILE.INC) — الخيار ظاهر ومكتوب تحته.</li>
+    <li><b>الطبيعية:</b> Anderson-Darling بصيغة D'Agostino &amp; Stephens مع تصحيح العينة الصغيرة وتقدير p من أربعة فروع؛ Ryan-Joiner كمعامل ارتباط مع درجات الطبيعية، وقيمة p من تقريب Royston (1993).</li>
+    <li><b>الشواذ:</b> سياج 1.5×IQR و3×IQR (Tukey)، واختبار Grubbs ثنائي الطرف كما في NIST/SEMATECH 1.3.5.17.1.</li>
+    <li><b>الاتجاه:</b> مخطط تشغيل مع اختبار عدد التشغيلات حول الوسيط (NIST 1.3.5.13) واختبار الإشارة.</li>
+    <li><b>التحقق:</b> NIST StRD Lew (200 قراءة) والقيم المعتمدة، ومثال Grubbs المنشور، ومقارنة كاملة مع تنفيذ مستقل (SciPy) — الجدول جوه الصفحة.</li>
+  </ul>
+  <p class="src">صفحة مستقلة داخل معمل الأدوات · كل الحساب في المتصفح، والبيانات لا تُرسل لأي جهة · Chart.js وخط Cairo من ملفات الموقع نفسها.</p>
+</footer>
+
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data-input.js"></script>
+<script src="assets/js/lab-inputs.js"></script>
+<script src="assets/js/stats-core.js"></script>
+<script src="assets/js/stats-ui.js"></script>
 </body>
 </html>
