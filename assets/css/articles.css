@@ -179,3 +179,113 @@ html[dir="ltr"] .art-note{border-radius:0 12px 12px 0}
 .art-related__item:hover{border-color:#11abfc;background:#f6fbff}
 .art-related__n{font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;color:#0b7ab8;flex:0 0 auto}
 @media(max-width:700px){.art-related__grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   Series layer (2026-12): articles.html = series index,
+   series-<slug>.html = one series, .s-nav = inside an article
+   Built on the same tokens; nothing above this line changed.
+   ============================================================ */
+
+/* ---------- index hero stats ---------- */
+.s-stats{display:flex;flex-wrap:wrap;gap:18px 40px;margin-block-start:34px;padding-block-start:24px;border-block-start:1px solid var(--line)}
+.s-stat{display:flex;flex-direction:column;gap:5px}
+.s-stat__v{font-size:clamp(22px,2.6vw,30px);font-weight:500;color:var(--blue);line-height:1.1;direction:ltr;unicode-bidi:isolate}
+.s-stat__k{font-size:12.5px;color:var(--muted-2);line-height:1.5}
+
+/* ---------- section head above a list ---------- */
+.series-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-block-end:22px}
+.series-head__note{font-size:11.5px;letter-spacing:.14em;color:var(--muted-2);white-space:nowrap;unicode-bidi:isolate}
+.series-foot-note{margin-block-start:24px;font-size:13.5px;line-height:1.8;color:var(--muted-2);max-width:62ch}
+
+/* ---------- series cards (index) ---------- */
+.series-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){.series-grid{grid-template-columns:repeat(auto-fit,minmax(430px,1fr))}}
+.series-card{position:relative;display:flex;flex-direction:column;gap:11px;padding:26px;border:1px solid var(--line);
+  border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  transition:border-color .2s,transform .2s,background .2s}
+a.series-card:hover{border-color:rgba(17,171,252,.55);transform:translateY(-3px);
+  background:linear-gradient(180deg,rgba(17,171,252,.1),rgba(255,255,255,.02))}
+a.series-card:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px}
+.series-card--soon{opacity:.5;pointer-events:none}
+.series-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.series-card__kicker{font-size:11.5px;letter-spacing:.16em;color:var(--blue)}
+.series-card__title{font-size:clamp(20px,2.2vw,26px);line-height:1.42;color:#fff;font-weight:800;margin:2px 0 0}
+.series-card__extra{align-self:flex-start;font-size:11.5px;font-weight:700;line-height:1.5;padding:3px 10px;border-radius:999px;
+  border:1px solid rgba(17,171,252,.4);background:rgba(17,171,252,.1);color:var(--blue-2)}
+.series-card__en{font-family:var(--latin);font-size:12.5px;line-height:1.5;letter-spacing:.02em;color:#7D97B1}
+.series-card__desc{font-size:15px;line-height:1.85;color:var(--muted)}
+.series-card .art-progress{margin-block-start:4px;max-width:none}
+.series-card .art-progress__row{font-size:11.5px}
+.series-card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-block-start:auto;padding-block-start:14px;border-block-start:1px solid var(--line)}
+.series-card__meta{font-size:12.5px;line-height:1.6;color:#9FB8CE}
+.series-card__go{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--blue);white-space:nowrap}
+html[dir="ltr"] .series-card__go [aria-hidden]{transform:scaleX(-1)}
+
+/* ---------- the ordered list of one series ---------- */
+.s-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.s-item__link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 20px;
+  border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03);
+  transition:border-color .2s,background .2s,transform .2s}
+a.s-item__link:hover{border-color:rgba(17,171,252,.5);background:rgba(17,171,252,.07);transform:translateY(-2px)}
+.s-item__link:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px}
+.s-item__n{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font-size:13px;
+  border:1px solid rgba(17,171,252,.35);background:rgba(17,171,252,.1);color:var(--blue)}
+.s-item__body{display:block;min-width:0}
+.s-item__title{display:block;font-size:18px;font-weight:800;color:#fff;line-height:1.45}
+.s-item__en{display:block;font-family:var(--latin);font-size:12.5px;line-height:1.5;color:#7D97B1;margin-block-start:4px}
+.s-item__desc{display:block;font-size:14.5px;line-height:1.8;color:var(--muted);margin-block-start:8px}
+.s-item__side{display:flex;align-items:center;gap:14px;padding-block-start:6px}
+.s-item__mins{font-size:11.5px;color:#7D97B1;white-space:nowrap}
+.s-item__go{font-size:16px;color:var(--blue);line-height:1}
+html[dir="ltr"] .s-item__go{transform:scaleX(-1)}
+@media(max-width:700px){
+  .s-item__link{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px}
+  .s-item__title{font-size:16.5px}
+  .s-item__desc{font-size:14px}
+  .s-item__side{grid-column:1/-1;justify-content:flex-start;gap:10px;padding-block-start:10px;
+    border-block-start:1px solid var(--line);margin-block-start:2px}
+}
+
+/* the rest of an unfinished series */
+.s-item--soon .s-item__link{border-style:dashed;background:transparent;pointer-events:none}
+.s-item--soon .s-item__title{color:#9FB8CE;font-weight:700}
+.s-item--soon .s-item__desc{color:#7D97B1}
+.s-item--soon .s-item__n{color:#7D97B1;border-color:var(--line);background:rgba(255,255,255,.04)}
+.s-item--soon .s-item__mins{letter-spacing:.12em}
+
+/* the English subtitle is redundant once the page itself is in English */
+html[lang="en"] .series-card__en,html[lang="en"] .s-item__en{display:none}
+
+/* ---------- series link in an article hero ---------- */
+.art-hero__series-link{color:inherit;border-block-end:1px solid rgba(99,203,255,.35);transition:color .2s,border-color .2s}
+.art-hero__series-link:hover{color:#fff;border-block-end-color:var(--blue-2)}
+
+/* ---------- in-article series navigation (light card) ---------- */
+.s-nav{margin:2.6rem 0 0;padding:22px 24px;border:1px solid #d6e4ef;border-radius:14px;background:#fff}
+.art-prose .s-nav p{margin:0}
+.s-nav__eyebrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0b7ab8}
+.s-nav__k{color:#0b7ab8}
+.art-prose .s-nav__eyebrow a{color:#0f2437;font-family:var(--display);font-size:14.5px;font-weight:700;
+  letter-spacing:0;text-transform:none;text-decoration:none;border-block-end:1px solid transparent}
+.art-prose .s-nav__eyebrow a:hover{border-block-end-color:currentColor}
+.s-nav__pos{color:#5b7691;text-transform:none;letter-spacing:.02em}
+.s-nav__bar{height:4px;border-radius:99px;background:rgba(6,17,31,.09);margin-block:14px 16px;overflow:hidden}
+.s-nav__bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#11abfc,#63cbff)}
+.s-nav__grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.s-nav__grid--single{grid-template-columns:1fr}
+.art-prose .s-nav__card{display:flex;flex-direction:column;gap:5px;padding:12px 14px;border:1px solid #e3eef6;
+  border-radius:10px;text-decoration:none;color:#0f2437;transition:border-color .2s,background .2s}
+.art-prose .s-nav__card:hover{border-color:#11abfc;background:#f6fbff}
+.s-nav__card .s-nav__k{font-size:10.5px;letter-spacing:.12em}
+.s-nav__t{font-weight:700;font-size:15px;line-height:1.55;color:#0f2437}
+.s-nav__num{font-size:11.5px;color:#0b7ab8;margin-inline-end:5px}
+.art-prose .s-nav__all{display:inline-flex;align-items:center;gap:7px;margin-block-start:16px;
+  font-size:14px;font-weight:700;color:#0b7ab8;text-decoration:none}
+.art-prose .s-nav__all:hover{text-decoration:underline}
+@media(max-width:700px){.s-nav__grid{grid-template-columns:1fr}.s-nav{padding:18px}}
+
+.art-hero--series .lead{margin-block-start:16px;max-width:70ch}
+/* the three-item meta row on a series hero gets cramped on phones: drop the dots */
+@media(max-width:600px){.art-hero--series .art-meta__dot{display:none}.art-hero--series .art-hero__meta{gap:6px 14px}}
