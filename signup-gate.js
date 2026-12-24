@@ -158,16 +158,31 @@ var GATE_TARGETS = /\/lab(-pro)?(-[a-z0-9]+)?\.html$/i;
 
   /* ---- السجل المحلي ---- */
   function readRecord() {
+    var raw = null;
+    /* localStorage أولا، ولو المتصفح مانعها (وضع خاص أو إعدادات خصوصية) نقرأ الكوكي */
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
+    if (!raw) {
+      try {
+        var m = document.cookie.match(new RegExp("(?:^|; )" + STORAGE_KEY + "=([^;]*)"));
+        if (m) raw = decodeURIComponent(m[1]);
+      } catch (e) {}
+    }
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var rec = JSON.parse(raw);
-      return rec && rec.email && rec.token ? rec : null;
+      /* a visitor who passed the code step is in, even when the service did not
+         return a token (older deployment) or the answer was lost on the way back:
+         the token is only needed for the emailed report, not for opening the lab */
+      return rec && rec.email && (rec.token || rec.verified === true || rec.local === true) ? rec : null;
     } catch (e) { return null; }
   }
 
   function writeRecord(rec) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); } catch (e) {}
+    var json = JSON.stringify(rec);
+    /* نكتب في الاتنين: التخزين المحلي، وكوكي احتياطي طول السنة.
+       من غير الكوكي، أي متصفح بيقفل التخزين بيرجّع الزائر للبوابة بعد ما سجّل. */
+    try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+    try { document.cookie = STORAGE_KEY + "=" + encodeURIComponent(json) + ";path=/;max-age=31536000;SameSite=Lax"; } catch (e) {}
   }
 
   if (readRecord()) return; /* متحقَّق قبل كده → مفيش بوابة */
@@ -445,8 +460,8 @@ var GATE_TARGETS = /\/lab(-pro)?(-[a-z0-9]+)?\.html$/i;
         action: "verifyCode", key: SIGNUP_SHARED_KEY,
         email: email, code: code, name: name, page: m.page, ref: m.ref, ua: m.ua
       }).then(function (r) {
-        if (r && r.ok && r.token) {
-          writeRecord({ name: name, email: email, token: r.token, at: new Date().toISOString(), verified: true });
+        if (r && r.ok) {
+          writeRecord({ name: name, email: email, token: r.token || "", at: new Date().toISOString(), verified: true });
           openLab();
           return;
         }
@@ -459,14 +474,17 @@ var GATE_TARGETS = /\/lab(-pro)?(-[a-z0-9]+)?\.html$/i;
           return;
         }
         if (r && (r.error === "expired" || r.error === "no_code" || r.error === "too_many")) {
+          /* the code is single use: if the first answer was lost, the second try
+             finds no code at all, so this is "used or expired", not "wrong" */
           show(T.codeExpired);
           left = 0; tick();
           return;
         }
         show(isEn ? "Something went wrong. Try again." : "حصلت مشكلة. جرب تاني.");
       }).catch(function () {
-        /* عطل شبكة → منقفلش الزائر */
-        writeRecord({ name: name, email: email, at: new Date().toISOString(), token: "", verified: false });
+        /* عطل شبكة → منقفلش الزائر، ونسجّل دخولًا محليًا مقبولًا عشان مايتقفلش
+           تاني في الزيارة الجاية (التوكن مش موجود، فتقارير الإيميل مش هتشتغل) */
+        writeRecord({ name: name, email: email, at: new Date().toISOString(), token: "", verified: false, local: true });
         postToFormSubmit({ name: name, email: email });
         openLab();
       });
