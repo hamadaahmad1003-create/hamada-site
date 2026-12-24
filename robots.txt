@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hamadaahmad1003-create.github.io/hamada-site/sitemap.xml
