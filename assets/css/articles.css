@@ -169,3 +169,13 @@ html[dir="ltr"] .art-note{border-radius:0 12px 12px 0}
   .art-prose{font-size:17px}
   .art-prose .art-lead{font-size:18px}
 }
+
+/* ---- related articles (اقرأ كمان) ---- */
+.art-related{margin:2.6rem 0 0;padding:22px 24px;border:1px solid #d6e4ef;border-radius:14px;background:#fff}
+.art-related__h{margin:0 0 14px;font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#0b7ab8}
+.art-related__grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.art-prose .art-related__item,.art-related__item{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:#0f2437;font-weight:600;font-size:16px;line-height:1.6;padding:11px 13px;border:1px solid #e3eef6;border-radius:10px;transition:border-color .2s,background .2s}
+.art-prose .art-related__item,.art-related__item{text-decoration:none;color:#0f2437}
+.art-related__item:hover{border-color:#11abfc;background:#f6fbff}
+.art-related__n{font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;color:#0b7ab8;flex:0 0 auto}
+@media(max-width:700px){.art-related__grid{grid-template-columns:1fr}}

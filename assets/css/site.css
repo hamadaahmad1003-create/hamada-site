@@ -15,3 +15,6 @@
 .course-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-block-start:26px;padding:18px 22px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.03)}
 .course-cta__t{margin:0;font-weight:600;font-size:15px;color:#cfe0ef}
 .gcard--wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;text-align:start}.gcard--wide .gcard__l{text-align:start}.gcard--wide .gcard__s{text-align:end}.gcard--wide .gcard__v{font-size:20px}.grr__altnote{margin-block:8px 2px;color:#8fa9c1}
+
+/* nav fits 1280-1440: the Arabic header row was wider than its 1220px wrap, which pushed the WhatsApp button off the left edge at 1280-1390px */
+@media(min-width:1280px){.nav a{padding:8px 9px;font-size:14px}.nav{gap:1px}.header__in{gap:10px}}
