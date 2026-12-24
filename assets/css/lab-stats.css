@@ -130,3 +130,111 @@ textarea.inp::placeholder{color:var(--muted-2)}
 .mt-strip b{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .out-v{unicode-bidi:isolate}
 .read-row b{unicode-bidi:isolate;direction:ltr;display:inline-block}
+
+/* the printed-report head is added by assets/js/lab-print.js */
+.lab__printhead{display:none}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRINT — the tool itself, laid out as a report.
+   lab-stats only. Loaded after the page's own <style>, so these rules win.
+
+   The page carries a print scaffold (#printRoot + .pr-*) copied from pro-spc,
+   but the report builder that fills it was never brought over, so the old
+   @media print block hid the whole tool and left an empty sheet: printing
+   lab-stats gave a blank page. This block prints the live tool instead, in one
+   column, and leaves #printRoot hidden.
+
+   `size:auto` keeps the paper the user picked, so it works at A4 landscape
+   and A4 portrait.
+   ══════════════════════════════════════════════════════════════════════════ */
+@page{ size:auto; margin:11mm 12mm 12mm; }
+
+@media print{
+  html,body{ background:#fff !important; color:#0f172a !important; overflow:visible !important }
+  .layout,.card,.card-b,.stack,.side,.ci-grid,.mt-plot{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important }
+
+  /* the report scaffold is empty on this page: never print it */
+  #printRoot{ display:none !important }
+  .top,.foot,.tipbox,.skip,.section--paper{ display:none !important }
+
+  /* ── compact report head: tool name + date (stamped by lab-print.js) ──── */
+  .lab__printhead{ display:flex !important; align-items:baseline; justify-content:space-between; gap:12px;
+    border-bottom:2px solid #0f172a; padding-bottom:4px; margin:0 0 9px;
+    font-size:9.5px; color:#475569; break-after:avoid; page-break-after:avoid }
+  .lab__printhead__t{ font-weight:800; font-size:13px; color:#0f172a; letter-spacing:.01em }
+  .lab__printhead__d{ font-family:var(--mono); direction:rtl; white-space:nowrap }
+
+  /* controls */
+  .mini,.btn,.btn-run,.btn-ghost,.res-tabs,.mt-zoom,.viewbar,.excl-b,.rep-bar,.row-b,
+  .zb,.drop,.gridwrap,.di__barwrap{ display:none !important }
+
+  /* one column: the data and settings first, then the results */
+  .layout{ display:block !important; grid-template-columns:none !important; gap:0 !important;
+    padding:0 !important; margin:0 !important; max-width:none !important }
+  .side,.stack{ display:block !important; position:static !important; gap:0 !important;
+    min-width:0 !important; max-width:none !important }
+  .side>*,.stack>*{ margin:0 0 9px !important }
+  .stack>*:last-child,.side>*:last-child{ margin-bottom:0 !important }
+
+  .card{ border:1px solid #cbd5e1 !important; border-radius:7px !important; box-shadow:none !important;
+    overflow:visible !important; break-inside:avoid; page-break-inside:avoid }
+  .card-h{ font-size:10px !important; padding:4px 8px !important; background:#f1f5f9 !important }
+  .card-b{ padding:6px 8px !important }
+  .rhead{ padding:0 !important }
+
+  /* inputs read as values */
+  .lbl{ font-size:9.5px !important; margin:0 !important }
+  .lbl .en{ font-size:8px !important }
+  .inp{ border:0 !important; background:transparent !important; padding:0 !important;
+    min-height:0 !important; height:auto !important; overflow:visible !important;
+    font-size:9.5px !important; line-height:1.5 !important; color:#0f172a !important }
+  .field{ margin:0 0 4px !important; gap:1px !important }
+  .field select,.field input{ border:0 !important; background:transparent !important; padding:0 !important;
+    font-size:10.5px !important; font-weight:700 !important; color:#0f172a !important;
+    -webkit-appearance:none; appearance:none }
+  /* a segmented control prints as the value it is set to */
+  .seg{ display:block !important; background:none !important; padding:0 !important; box-shadow:none !important }
+  .seg button{ display:none !important }
+  .seg button.is-on{ display:inline-block !important; border:0 !important; background:none !important;
+    box-shadow:none !important; padding:0 !important; font-size:10.5px !important;
+    font-weight:800 !important; color:#0f172a !important }
+  .check{ font-size:10px !important }
+  .note,.hint,.en{ font-size:8.5px !important }
+  .excl{ font-size:9px !important; padding:4px 8px !important }
+
+  /* plots */
+  .mt-plot,.mt-plot2,.chart-wrap{ height:auto !important; margin:2px 0 3px !important }
+  .mt-plot canvas{ display:block !important; max-width:100% !important; height:auto !important; margin:0 auto !important }
+  .mt-bar{ display:block !important; margin:0 0 2px !important }
+  .mt-legend{ display:flex !important; gap:3px 10px !important }
+  .lg{ border:0 !important; background:none !important; padding:0 !important; font-size:8.5px !important }
+  .mt-t,.mt-title{ font-size:10px !important }
+  .mt-sub,.src-line,.mt-note{ font-size:8.5px !important; line-height:1.5 !important }
+
+  /* tables */
+  .tbl-scroll{ max-height:none !important; overflow:visible !important }
+  table{ font-size:9px !important; width:100% !important }
+  table th,table td{ padding:2.5px 4px !important; overflow-wrap:anywhere }
+  table th{ background:#f1f5f9 !important; font-size:8.5px !important }
+  thead{ display:table-header-group }
+  tr{ break-inside:avoid; page-break-inside:avoid }
+  table.entry input{ border:1px solid #dbe4ee !important; background:transparent !important; padding:1px 2px !important }
+  .ci-grid{ grid-template-columns:repeat(auto-fit,minmax(130px,1fr)) !important; gap:5px !important }
+  .ci{ padding:4px 7px !important; border-radius:7px !important }
+  .ci .v{ font-size:15px !important }
+  .ci .k,.ci .r{ font-size:8.5px !important }
+
+  /* reading */
+  .read,.mt-tests{ break-inside:avoid; page-break-inside:avoid; border-radius:7px !important }
+  .read-h{ padding:4px 8px 0 !important; font-size:10.5px !important }
+  .read-b{ padding:4px 8px 6px !important }
+  .read-row{ grid-template-columns:78px 1fr !important; font-size:9.5px !important; line-height:1.6 !important }
+  .read-row .rk{ font-size:8.5px !important }
+  .read-foot{ display:none !important }
+  .pill{ font-size:8.5px !important; padding:1px 7px !important }
+
+  /* pagination */
+  .card-h,.read-h,h1,h2,h3,h4{ break-after:avoid; page-break-after:avoid }
+  p,li{ orphans:2; widows:2 }
+  a{ color:inherit !important; text-decoration:none !important }
+}

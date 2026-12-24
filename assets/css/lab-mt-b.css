@@ -141,3 +141,171 @@ textarea.mt-inp{font-size:12px;line-height:1.5;min-height:96px;resize:vertical}
 .mt .mt-langbox .mt-lang{border:0;background:#fff;color:#40536b;font:600 11.5px/1 inherit;padding:6px 9px;cursor:pointer}
 .mt .mt-langbox .mt-lang.is-on{background:#0f2b46;color:#fff}
 .lab__head .mt-langbox{margin-inline-start:auto}
+
+/* the printed-report head is added by assets/js/lab-print.js */
+.lab__printhead{display:none}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRINT — a real printed report, not a screenshot of the screen.
+   Loaded by lab-variation, lab-grr, lab-coq, lab-cba, lab-path, lab-track.
+
+   Why this block exists: without it the print output inherited the screen
+   shell — the .mt-shell two-column grid (sidebar + results), the tab strip,
+   the language switch, the sticky header, the run/print buttons — and the
+   off-canvas skip link in site.css squeezed the whole document into a narrow
+   strip at one edge of the page. Here the report is rebuilt as one column:
+   compact head, the inputs as plain values, then results, charts and tables.
+
+   `size:auto` keeps the paper the user picked in the print dialog, so the
+   same sheet works at A4 landscape and A4 portrait.
+   ══════════════════════════════════════════════════════════════════════════ */
+@page{ size:auto; margin:12mm 11mm 13mm; }
+
+@media print{
+  /* ── page ─────────────────────────────────────────────────────────────── */
+  html,body{ background:#fff !important; color:#0f172a !important; overflow:visible !important }
+  .mt,.mt *,.lab__card,.lab__card *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important }
+
+  /* site chrome: never part of a report */
+  .topbar,.header,.drawer,.nav,.nav-toggle,.lang,.hero,.footer,.fab,.progress,.skip,
+  .cta-band,.btn-row,.lab__foot,.lab__acts,.lab__cta,.lab__live,.btn,.section--paper{ display:none !important }
+  .reveal{ opacity:1 !important; transform:none !important }
+  main#main,.section,.section--tight{ padding:0 !important; margin:0 !important; background:transparent !important }
+  .wrap{ max-width:none !important; width:auto !important; padding:0 !important; margin:0 !important; display:block !important }
+  .lab__card,.lab__card--wide{ display:block !important; border:0 !important; border-radius:0 !important;
+    background:#fff !important; box-shadow:none !important; padding:0 !important; gap:0 !important; overflow:visible !important }
+  .lab__body{ display:block !important; gap:0 !important; margin:0 !important; padding:0 !important }
+
+  /* ── compact report head: tool name + date (stamped by mt-core.js) ────── */
+  .lab__printhead{ display:flex !important; align-items:baseline; justify-content:space-between; gap:12px;
+    border-bottom:2px solid #0f172a; padding-bottom:4px; margin:0 0 3px;
+    font-size:9.5px; color:#475569; break-after:avoid; page-break-after:avoid }
+  .lab__printhead__t{ font-weight:800; font-size:13px; color:#0f172a; letter-spacing:.01em }
+  .lab__printhead__d{ font-family:var(--mt-mono); direction:rtl; white-space:nowrap }
+  .lab__head{ display:block !important; padding:0 !important; margin:0 0 7px !important;
+    break-after:avoid; page-break-after:avoid }
+  .lab__tag{ font-size:9px !important; letter-spacing:.1em; color:#64748b !important; margin:0 0 1px !important }
+  /* the tool name is already in the head strip above: do not print it twice */
+  .lab__title{ display:none !important }
+  .lab__desc{ font-size:10px !important; line-height:1.6 !important; color:#334155 !important;
+    margin:4px 0 9px !important; max-width:none !important; border-bottom:1px solid #cbd5e1; padding-bottom:7px }
+
+  /* ── nothing interactive ──────────────────────────────────────────────── */
+  .mt-tabs,.mt-tab,.mt-langbox,.mt-tools,.mt-btn,.mt-seg,.mt-zoom,
+  .lab__actions,.pt__pdfnote,.mt .di__barwrap,.mt [hidden]{ display:none !important }
+  .mt-view[hidden]{ display:none !important }
+
+  /* ── one column: inputs summary on top, results below ─────────────────── */
+  .mt .mt-shell,.mt-shell{ display:block !important; grid-template-columns:none !important; gap:0 !important }
+  .mt .mt-side,.mt .mt-main,.mt-side,.mt-main{ display:block !important; min-width:0 !important; max-width:none !important }
+  .mt .mt-side{ border:1px solid #cbd5e1 !important; border-radius:7px !important; padding:7px 9px !important;
+    box-shadow:none !important; margin:0 0 9px !important; break-inside:avoid; page-break-inside:avoid }
+  .mt .mt-side h4{ font-size:11px !important; margin:0 0 1px !important }
+  .mt .mt-side .mt-side__sub{ font-size:9px !important; margin:0 0 6px !important }
+  .mt .mt-view{ display:block !important; gap:0 !important }
+  .mt .mt-view>*,.mt .mt-main>*{ margin:0 0 9px !important }
+
+  /* ── inputs read as values, not as form controls ──────────────────────── */
+  .mt .mt-field{ margin:0 0 5px !important; gap:1px !important }
+  .mt .mt-field>span{ font-size:9.5px !important }
+  .mt .mt-field i{ font-size:8.5px !important }
+  .mt .mt-field .mt-inp,.mt .mt-row .mt-inp{
+    border:0 !important; border-bottom:1px dotted #94a3b8 !important; border-radius:0 !important;
+    background:transparent !important; padding:0 0 1px !important; font-size:11px !important;
+    font-weight:700 !important; color:#0f172a !important; -webkit-appearance:none; appearance:none }
+  .mt textarea.mt-inp{ border-bottom:0 !important; font-size:10px !important; line-height:1.55 !important;
+    overflow:visible !important; height:auto !important; min-height:0 !important; white-space:pre-wrap !important }
+  .mt .mt-field .mt-inp,.mt .mt-row .mt-inp{ width:auto !important; min-width:40px;
+    max-width:100% !important; align-self:flex-start !important; text-align:start !important }
+  .mt select{ border:0 !important; background:transparent !important; padding:0 !important;
+    -webkit-appearance:none !important; appearance:none !important; box-shadow:none !important;
+    font-size:10px !important; font-weight:700 !important; color:#0f172a !important }
+  .mt .mt-row{ gap:5px 10px !important }
+  .mt .mt-hint,.mt .mt-note{ font-size:9px !important; line-height:1.5 !important }
+  .mt .mt-src{ font-size:8.5px !important }
+
+  /* data-entry grids keep a cell border so they still read as a table */
+  .mt .mt-grid-in input{ border:1px solid #dbe4ee !important; background:transparent !important;
+    padding:1px 2px !important; font-size:9px !important; color:#0f172a !important }
+  .mt .mt-grid-in th{ font-size:8.5px !important }
+  .mt .mt-scroll{ overflow:visible !important; max-height:none !important }
+  .mt .di__scroll{ overflow:visible !important; max-height:none !important }
+  .mt .di__drop,.mt .di__mini,.mt .di__more,.mt .di__tabs,.mt .di__spin,.mt .di__sel{ display:none !important }
+  .mt .di__gridwrap,.mt .di__ptable{ overflow:visible !important }
+  .mt .di__cell{ border:0 !important; background:transparent !important; color:#0f172a !important;
+    font-size:9px !important; padding:1px 2px !important }
+  .mt .di__grid td{ border-bottom:1px solid #e2e8f0 !important; border-inline-start:1px solid #e2e8f0 !important }
+  .mt .di__grid thead th{ background:#f1f5f9 !important; font-size:8.5px !important }
+  .mt .di__barwrap,.mt .di__bar,.mt .di__panel{ break-inside:avoid; page-break-inside:avoid }
+
+  /* ── KPI tiles ────────────────────────────────────────────────────────── */
+  .mt .mt-kpis{ grid-template-columns:repeat(auto-fit,minmax(96px,1fr)) !important; gap:5px !important;
+    break-inside:avoid; page-break-inside:avoid }
+  .mt .mt-kpi{ padding:4px 6px !important }
+  .mt .mt-kpi__k{ font-size:8.5px !important }
+  .mt .mt-kpi__v{ font-size:13px !important }
+  .mt .mt-kpi__n{ font-size:8px !important }
+
+  /* ── plots ────────────────────────────────────────────────────────────── */
+  /* a plot box may hold a 32-line input grid (cost of quality), which is
+     taller than a page: it must be allowed to flow, or it jumps whole to the
+     next sheet and leaves the page before it empty. The canvas inside cannot
+     split, and its title is kept with it by break-after. */
+  .mt .mt-plot{ border:1px solid #cbd5e1 !important; border-radius:7px !important; padding:6px !important;
+    overflow:visible !important; break-inside:auto; page-break-inside:auto }
+  .mt .mt-plot__head{ margin:0 0 2px !important }
+  .mt .mt-plot__t{ font-size:10px !important }
+  .mt .mt-plot__t small{ font-size:8.5px !important }
+  .mt .mt-canvas,.mt .mt-canvas--tall,.mt .mt-canvas--short{ height:auto !important; min-height:0 !important }
+  .mt .mt-plot canvas{ display:block !important; max-width:100% !important; height:auto !important; margin:0 auto !important }
+  .mt .mt-foot{ font-size:8.5px !important; gap:8px !important }
+  /* the legend is information, not a control: keep it, drop the button chrome */
+  .mt .mt-swatch{ display:inline-flex !important; border:0 !important; background:none !important;
+    padding:0 !important; font-size:8.5px !important; cursor:default !important }
+
+  /* ── reading ──────────────────────────────────────────────────────────── */
+  .mt .mt-read{ padding:7px 9px !important; border-radius:7px !important; break-inside:avoid; page-break-inside:avoid }
+  .mt .mt-read__h{ margin:0 0 4px !important }
+  .mt .mt-badge{ font-size:9px !important; padding:1px 7px !important }
+  .mt .mt-read__row{ grid-template-columns:64px 1fr !important; gap:8px !important; padding-block:3px !important }
+  .mt .mt-read__k{ font-size:9px !important }
+  .mt .mt-read__v{ font-size:10px !important; line-height:1.65 !important }
+
+  /* ── session log: dark box → ink-friendly box ─────────────────────────── */
+  /* a long log can cross a page: a full frame would break open mid-page, so
+     it prints as a ruled block of mono text instead of a closed box */
+  .mt .mt-session{ background:#fff !important; color:#0f172a !important; border:0 !important;
+    border-top:1px solid #94a3b8 !important; border-radius:0 !important;
+    max-height:none !important; overflow:visible !important; white-space:pre-wrap !important;
+    font-size:8.5px !important; line-height:1.5 !important; padding:4px 0 0 !important }
+
+  /* ── tables ───────────────────────────────────────────────────────────── */
+  .mt .mt-table{ font-size:9px !important; width:100% !important; table-layout:auto !important }
+  .mt .mt-table th,.mt .mt-table td{ padding:2.5px 4px !important; overflow-wrap:anywhere }
+  .mt .mt-table th{ background:#f1f5f9 !important; font-size:8.5px !important }
+  .mt .mt-table thead{ display:table-header-group }
+  .mt .mt-table tr{ break-inside:avoid; page-break-inside:avoid }
+
+  /* ── rest ─────────────────────────────────────────────────────────────── */
+  .mt .mt-grid2{ display:block !important; grid-template-columns:none !important }
+  .mt .mt-grid2>*{ margin:0 0 9px !important }
+  /* a grid box cannot fragment across pages in Chrome: it jumps whole to the
+     next sheet and leaves the page before it empty. The 32 cost lines flow as
+     a list instead, one group at a time. */
+  .mt .cq-grid{ display:block !important; grid-template-columns:none !important; gap:0 !important }
+  .mt .cq__group{ margin:0 0 7px !important; break-inside:avoid; page-break-inside:avoid }
+  /* pack the 32 cost fields three to a row so the page is used, and so the
+     group can still break between fields */
+  .mt .cq__group .mt-field{ display:inline-flex !important; width:31% !important;
+    margin:0 0 4px 1% !important; vertical-align:top }
+  .mt .mt-cb-row{ grid-template-columns:minmax(0,1fr) 96px !important; gap:6px !important }
+  .mt .mt-excl{ gap:3px !important }
+  .mt .mt-chip{ font-size:8.5px !important; padding:0 6px !important }
+  .mt .mt-empty{ padding:10px !important; font-size:9.5px !important }
+  .mt .mt-alert{ break-inside:avoid; page-break-inside:avoid }
+
+  /* ── pagination: no split cards, no orphan headings ───────────────────── */
+  .mt .mt-plot__t,h1,h2,h3,h4,.mt .mt-side h4{ break-after:avoid; page-break-after:avoid }
+  p,li{ orphans:2; widows:2 }
+  a{ color:inherit !important; text-decoration:none !important }
+}

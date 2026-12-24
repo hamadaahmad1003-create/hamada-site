@@ -178,3 +178,164 @@
 #kpiGrid .mt-mini-tbl th,#kpiGrid .mt-mini-tbl td{padding:4px 5px;white-space:nowrap}
 #kpiGrid .mt-mini-tbl th:first-child,#kpiGrid .mt-mini-tbl td:first-child{min-width:56px}
 #kpiGrid .mt-mini-tbl th:not(:first-child),#kpiGrid .mt-mini-tbl td:not(:first-child){min-width:54px}
+
+/* the printed-report head is added by assets/js/lab-print.js */
+.lab__printhead{display:none}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRINT — a real printed report, not a screenshot of the screen.
+   Loaded by lab-kpi, lab-aql, lab-analyze, lab-dmaic, lab-4m.
+
+   Why this block exists: without it the print output inherited the screen
+   shell — the two-column .mt-body grid, the tab bar, the language bar, the
+   sticky header, the sidebar controls — and the off-canvas skip link in
+   site.css pushed the whole document into a narrow strip at one edge of the
+   page. Here the report is rebuilt as one column: compact head, the inputs
+   as plain values, then stats, tables, charts and the reading.
+
+   `size:auto` keeps the paper the user picked in the print dialog, so the
+   same sheet works at A4 landscape and A4 portrait.
+   ══════════════════════════════════════════════════════════════════════════ */
+@page{ size:auto; margin:12mm 11mm 13mm; }
+
+@media print{
+  /* ── page ─────────────────────────────────────────────────────────────── */
+  html,body{ background:#fff !important; color:#0f172a !important; overflow:visible !important }
+  .mt,.mt *,.lab__card,.lab__card *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important }
+
+  /* site chrome: never part of a report */
+  .topbar,.header,.drawer,.nav,.nav-toggle,.lang,.hero,.footer,.fab,.progress,.skip,
+  .cta-band,.btn-row,.lab__foot,.lab__acts,.lab__cta,.lab__live,.btn,.section--paper{ display:none !important }
+  .reveal{ opacity:1 !important; transform:none !important }
+  main#main,.section,.section--tight{ padding:0 !important; margin:0 !important; background:transparent !important }
+  .wrap{ max-width:none !important; width:auto !important; padding:0 !important; margin:0 !important; display:block !important }
+  .lab__card,.lab__card--wide{ display:block !important; border:0 !important; border-radius:0 !important;
+    background:#fff !important; box-shadow:none !important; padding:0 !important; gap:0 !important; overflow:visible !important }
+
+  /* ── compact report head: tool name + date (stamped by mt-core.js) ────── */
+  .lab__printhead{ display:flex !important; align-items:baseline; justify-content:space-between; gap:12px;
+    border-bottom:2px solid #0f172a; padding-bottom:4px; margin:0 0 3px;
+    font-size:9.5px; color:#475569; break-after:avoid; page-break-after:avoid }
+  .lab__printhead__t{ font-weight:800; font-size:13px; color:#0f172a; letter-spacing:.01em }
+  .lab__printhead__d{ font-family:var(--mt-mono); direction:rtl; white-space:nowrap }
+  .lab__head{ display:block !important; padding:0 !important; margin:0 0 7px !important;
+    break-after:avoid; page-break-after:avoid }
+  .lab__tag{ font-size:9px !important; letter-spacing:.1em; color:#64748b !important; margin:0 0 1px !important }
+  /* the tool name is already in the head strip above: do not print it twice */
+  .lab__title{ display:none !important }
+  .lab__desc{ font-size:10px !important; line-height:1.6 !important; color:#334155 !important;
+    margin:4px 0 9px !important; max-width:none !important; border-bottom:1px solid #cbd5e1; padding-bottom:7px }
+
+  /* ── nothing interactive ──────────────────────────────────────────────── */
+  .mt-tabs,.mt-langbar,.mt-lang,.mt-viewbar,.mt-mini,.mt-btn,.mt-seg,.mt-swatch,
+  .mt-tools,.mt-grid-note,.mt-zoom,.mt [data-mt-tab],.di__barwrap{ display:none !important }
+  .mt [hidden]{ display:none !important }
+
+  /* ── one column: inputs summary on top, results below ─────────────────── */
+  .mt-body{ display:block !important; padding:0 !important; gap:0 !important;
+    grid-template-columns:none !important; overflow:visible !important; max-width:none !important }
+  .mt-side,.mt-main{ display:block !important; max-width:none !important; min-width:0 !important }
+  .mt-side>*,.mt-main>*{ margin:0 0 9px !important }
+  .mt-side>*:last-child,.mt-main>*:last-child{ margin-bottom:0 !important }
+
+  /* ── inputs read as values, not as form controls ──────────────────────── */
+  .mt-box{ border:1px solid #cbd5e1 !important; border-radius:7px !important; overflow:visible !important;
+    break-inside:avoid; page-break-inside:avoid }
+  .mt-box__h{ background:#f1f5f9 !important; padding:4px 8px !important; font-size:10px !important;
+    border-bottom:1px solid #e2e8f0 !important }
+  .mt-box__b{ padding:6px 8px !important; gap:5px !important }
+  .mt-f{ gap:2px !important }
+  .mt-f>label{ font-size:9.5px !important; font-weight:700 !important }
+  .mt-f>label .en{ font-size:8.5px !important }
+  .mt-f input,.mt-f select,.mt-f textarea{
+    border:0 !important; border-bottom:1px dotted #94a3b8 !important; border-radius:0 !important;
+    background:transparent !important; padding:0 0 1px !important; box-shadow:none !important;
+    font-size:11.5px !important; font-weight:700 !important; color:#0f172a !important;
+    -webkit-appearance:none !important; appearance:none !important; width:auto !important; max-width:100% !important }
+  .mt-f textarea{ border-bottom:0 !important; font-size:10.5px !important; line-height:1.6 !important;
+    overflow:visible !important; height:auto !important; min-height:0 !important;
+    direction:ltr !important; text-align:left !important; white-space:pre-wrap !important }
+  /* every select in a printed tool is a value, not a dropdown */
+  .mt select{ border:0 !important; background:transparent !important; padding:0 !important;
+    -webkit-appearance:none !important; appearance:none !important; box-shadow:none !important;
+    font-size:10px !important; font-weight:700 !important; color:#0f172a !important }
+  .mt-f input,.mt-f select{ width:auto !important; min-width:40px; max-width:100% !important;
+    align-self:flex-start !important; text-align:start !important }
+  .mt-row2,.mt-row3{ gap:5px 10px !important }
+  .mt-hint{ font-size:9px !important; line-height:1.5 !important; color:#64748b !important }
+  .mt-check{ font-size:10px !important }
+  .mt-check input{ margin:0 0 0 4px !important }
+
+  /* ── stats ────────────────────────────────────────────────────────────── */
+  .mt-stats{ border:1px solid #cbd5e1 !important; border-radius:7px !important; overflow:visible !important;
+    break-inside:avoid; page-break-inside:avoid }
+  .mt-stats-h{ padding:4px 8px !important; font-size:10px !important; background:#f1f5f9 !important }
+  .mt-stats-g{ grid-template-columns:repeat(auto-fit,minmax(96px,1fr)) !important }
+  .mt-stat{ padding:5px 7px !important }
+  .mt-stat__k{ font-size:9px !important }
+  .mt-stat__v{ font-size:12.5px !important }
+  .mt-stat__s{ font-size:8.5px !important }
+
+  /* ── reading / interpretation ─────────────────────────────────────────── */
+  .mt-read{ border:1px solid #cbd5e1 !important; border-radius:7px !important; overflow:visible !important;
+    break-inside:avoid; page-break-inside:avoid }
+  .mt-read__h{ padding:4px 8px !important; font-size:10.5px !important }
+  .mt-read__badge{ font-size:8.5px !important; padding:1px 5px !important }
+  .mt-read__row{ grid-template-columns:74px minmax(0,1fr) !important; gap:8px !important; padding:5px 8px !important }
+  .mt-read__row>span{ font-size:9px !important }
+  .mt-read__row p{ font-size:10px !important; line-height:1.7 !important; overflow-wrap:anywhere }
+
+  /* ── tables ───────────────────────────────────────────────────────────── */
+  .mt-tbl-wrap{ overflow:visible !important; border:1px solid #cbd5e1 !important; border-radius:7px !important;
+    padding:5px 7px !important }
+  .mt-tbl{ font-size:9.5px !important; width:100% !important; table-layout:auto !important }
+  .mt-tbl th{ white-space:normal !important; font-size:9px !important; padding:3px 4px !important;
+    background:#f1f5f9 !important; border-bottom:1px solid #94a3b8 !important }
+  .mt-tbl td{ padding:2.5px 4px !important; overflow-wrap:anywhere }
+  .mt-tbl thead{ display:table-header-group }
+  .mt-tbl tr{ break-inside:avoid; page-break-inside:avoid }
+  .mt-mini-tbl{ font-size:9px !important }
+  .mt-mini-tbl th{ font-size:8.5px !important }
+  .mt-mini-tbl td,.mt-mini-tbl th{ padding:2px 3px !important }
+  /* data-entry grids keep a cell border so they still read as a table */
+  .mt-mini-tbl input{ border:1px solid #dbe4ee !important; background:transparent !important;
+    padding:1px 2px !important; font-size:9px !important; color:#0f172a !important }
+  .mt-scroll{ overflow:visible !important; max-height:none !important }
+  .mt-tbl__note{ font-size:9px !important }
+
+  /* ── charts ───────────────────────────────────────────────────────────── */
+  .mt-chart{ border:1px solid #cbd5e1 !important; border-radius:7px !important; padding:6px 6px 2px !important;
+    break-inside:avoid; page-break-inside:avoid }
+  .mt-chart__cv,.mt-chart__cv.tall,.mt-chart__cv.short{ height:auto !important; min-height:0 !important }
+  .mt-chart canvas{ display:block !important; max-width:100% !important; height:auto !important; margin:0 auto !important }
+  /* the legend is information, not a control: keep it, drop the button chrome */
+  .mt-legend{ padding:2px 2px 0 !important; gap:2px 12px !important }
+  .mt-chip{ border:0 !important; background:none !important; padding:0 !important;
+    font-size:9px !important; cursor:default !important }
+
+  /* ── rest ─────────────────────────────────────────────────────────────── */
+  .mt-grid2{ display:block !important; grid-template-columns:none !important }
+  .mt-grid2>*{ margin:0 0 9px !important }
+  .mt-src-box{ border:1px solid #cbd5e1 !important; background:#f8fafc !important; border-radius:7px !important;
+    padding:5px 8px !important; font-size:9px !important; break-inside:avoid; page-break-inside:avoid }
+  .mt-src-box b{ font-size:9.5px !important; margin-bottom:2px !important }
+  .mt-src-box ul{ gap:2px !important; line-height:1.55 !important }
+  .mt-calc{ border:1px solid #cbd5e1 !important; padding:6px 8px !important; break-inside:avoid; page-break-inside:avoid }
+  .mt-calc li{ font-size:9.5px !important; line-height:1.6 !important }
+  .mt-alert{ break-inside:avoid; page-break-inside:avoid; padding:5px 8px !important; font-size:9.5px !important }
+  .mt-flow{ gap:4px !important; break-inside:avoid; page-break-inside:avoid }
+  .mt-phase{ padding:5px 6px !important; break-inside:avoid; page-break-inside:avoid }
+  .mt-phase__t{ font-size:9.5px !important }
+  .mt-phase__p{ font-size:12px !important }
+  .mt-empty{ padding:8px !important; font-size:9.5px !important }
+
+  /* the 4M checklist is one long list of 45 rows: let it flow, keep rows whole */
+  #fmGrid .mt-box{ break-inside:auto; page-break-inside:auto; margin-bottom:8px !important }
+  .fm-row{ break-inside:avoid; page-break-inside:avoid }
+
+  /* ── pagination: no split cards, no orphan headings ───────────────────── */
+  .mt-box__h,.mt-stats-h,.mt-read__h,.mt-calc__h,.mt-plot__t,
+  h1,h2,h3,h4{ break-after:avoid; page-break-after:avoid }
+  p,li{ orphans:2; widows:2 }
+  a{ color:inherit !important; text-decoration:none !important }
+}
