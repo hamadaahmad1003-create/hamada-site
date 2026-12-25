@@ -68,6 +68,7 @@
 <tr><td><span dir="ltr">51</span></td><td><span dir="ltr">92.7%</span></td><td><span dir="ltr">40.1%</span></td></tr>
 <tr><td><span dir="ltr">100</span></td><td><span dir="ltr">99.4%</span></td><td><span dir="ltr">63.4%</span></td></tr>
 </tbody></table></div>
+<p><strong>The difference between 59 and 51, and when to use each:</strong> 59 is the size the formula returns when you ask for 95% detection at a 5% defect level, so it is the figure to use when the requirement is contractual or the customer names a detection rate. 51 is the practical size used in the tables and the card, detecting 92.7% at the same level, and it is the figure to use when the plan is internal and no contract states a rate. The rule: the number written into the plan is the one you hold to, and what is not written is not binding.</p>
 <p>Every row uses the same formula: <span dir="ltr">1 − 0.99²⁰ = 1 − 0.818 = 0.182</span>, <span dir="ltr">1 − 0.99<sup>100</sup> = 1 − 0.366 = 0.634</span>, <span dir="ltr">1 − 0.95²⁰ = 1 − 0.358 = 0.642</span>, <span dir="ltr">1 − 0.95<sup>100</sup> = 1 − 0.0059 = 0.994</span>.</p>
 <p>What the table says plainly: a small sample does not see a rare defect. Not because the sample is wrong, but because the probability is not there.</p><h2 id="s9"><span class="art-h2__n">9</span>Calculation: how many samples for a given precision</h2><p>When the purpose is to estimate a defect rate to a given precision, the size comes from <span dir="ltr">n = (z² × p × (1 − p)) ÷ E²</span>, where <span dir="ltr">E</span> is the allowed margin.</p>
 <p>Inputs: expected defect rate <span dir="ltr">5%</span>, margin <span dir="ltr">2%</span>, and <span dir="ltr">95%</span> confidence so <span dir="ltr">z = 1.96</span>.</p>
@@ -80,7 +81,7 @@
 <div class="art-table"><table><thead><tr><th scope="col">Field</th><th scope="col">Example</th></tr></thead><tbody>
 <tr><td>Purpose</td><td>accept a batch / estimate a rate / monitor a supplier</td></tr>
 <tr><td>Lot size</td><td><span dir="ltr">1,000</span> sacks</td></tr>
-<tr><td>Sample size</td><td><span dir="ltr">51</span></td></tr>
+<tr><td>Sample size</td><td><span dir="ltr">51</span> (practical — detects <span dir="ltr">92.7%</span> at <span dir="ltr">5%</span>), or <span dir="ltr">59</span> if the requirement is <span dir="ltr">95%</span></td></tr>
 <tr><td>Decision limit</td><td>more than <span dir="ltr">2</span> defects = reject</td></tr>
 <tr><td>Chance of detection</td><td><span dir="ltr">92.7%</span> at <span dir="ltr">5%</span> defects</td></tr>
 <tr><td>Who samples</td><td>a name, and from where in the lot</td></tr>
