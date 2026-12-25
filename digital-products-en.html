@@ -111,6 +111,12 @@
 
 .dp-free .dp-k{text-transform:none;letter-spacing:.1em}
 
+.dp-free__dash{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center;margin-top:14px;padding:12px;border:1px solid rgba(200,162,74,.38);border-radius:14px;background:rgba(200,162,74,.07)}
+.dp-free__dash img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(0,0,0,.10);background:#fff}
+.dp-free__dash p{margin:0 0 8px;font-size:13px;line-height:1.75}
+.dp-free__dash .cap{font-size:11px;line-height:1.6;opacity:.72;margin:0 0 10px}
+.dp-free__dash .btn{width:auto}
+@media(max-width:760px){.dp-free__dash{grid-template-columns:1fr}.dp-free__dash .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body data-page="products" class="dp">
@@ -169,6 +175,14 @@
         <div class="dp-free__cta">
           <a class="btn" href="fssc-check.html">Start the check</a>
           <a class="btn btn--ghost" href="fssc-check.html">Download the Excel template</a>
+        </div>
+        <div class="dp-free__dash">
+          <img src="assets/img/products/fssc-dashboard-sample.webp" alt="Illustrative FSSC 22000 v7 readiness dashboard" width="1400" height="1462" loading="lazy" decoding="async">
+          <div>
+            <p><b>The workbook carries a formula-driven dashboard.</b> Every figure and chart is linked to the assessment cells, so once you mark an item as implemented, partial or missing, the six-axis dashboard updates on its own.</p>
+            <p class="cap">Illustrative sample, not a client case.</p>
+            <a class="btn btn--ghost" href="assets/FSSC-22000-v7-readiness-checklist.xlsx" download>Download the workbook</a>
+          </div>
         </div>
       </div>
     </div>

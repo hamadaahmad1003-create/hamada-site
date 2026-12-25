@@ -211,6 +211,16 @@ footer b{color:var(--muted)}
  .ring{width:112px;height:112px;flex-basis:112px}
  .ring .lbl b{font-size:26px}
 }
+.dash-promo{margin-top:14px;padding:18px 16px 16px}
+.dash-promo .dk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:6px}
+.dash-promo h2{font-size:18px;line-height:1.45;margin:0 0 8px}
+.dash-promo p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.dash-fig{margin:12px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.dash-fig img{display:block;width:100%;height:auto}
+.dash-fig figcaption{font-size:11.5px;line-height:1.6;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line);background:#fafbfc}
+.dash-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dash-cta .note{font-size:11.8px;line-height:1.6;color:var(--muted)}
+@media(max-width:520px){.dash-cta{flex-direction:column;align-items:stretch}.dash-cta .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -242,6 +252,21 @@ footer b{color:var(--muted)}
       <button class="btn btn-gold" id="startBtn">ابدأ الفحص</button>
       <button class="btn btn-ghost" id="xlsBtn">حمّل النموذج Excel</button>
       <button class="btn btn-ghost" id="jumpRes">عرض النتيجة</button>
+    </div>
+  </section>
+
+  <section class="card dash-promo" id="dashboard-sample">
+    <span class="dk">لوحة المؤشرات · نموذج توضيحي</span>
+    <h2>الإكسل اللي بينزل من الأداة جواه داشبورد بيتحدّث لوحده</h2>
+    <p>مش جدول إجابات وخلاص: كل معادلة في النموذج مربوطة بخلايا التقييم، فأول ما تعلّم «منفّذ / جزئي / غير منفّذ» الأرقام والرسوم على المحاور الستة بتتغيّر في نفس اللحظة — من غير ما تحسب حاجة بإيدك.</p>
+    <p>الشكل اللي تحت <b>نموذج توضيحي</b> للوحة بعد تعبئة جزء من المتطلبات، مش حالة عميل.</p>
+    <figure class="dash-fig">
+      <img src="assets/img/products/fssc-dashboard-sample.webp" alt="نموذج توضيحي لوحة مؤشرات جاهزية FSSC 22000 v7" width="1400" height="1462" loading="lazy" decoding="async">
+      <figcaption>نموذج توضيحي — لوحة المؤشرات بعد تعبئة جزء من المتطلبات.</figcaption>
+    </figure>
+    <div class="dash-cta">
+      <a class="btn btn-gold" href="assets/FSSC-22000-v7-readiness-checklist.xlsx" download>حمّل النموذج مباشرة</a>
+      <span class="note">ملف Excel واحد · الداشبورد والمعادلات جواه · يشتغل بدون إنترنت</span>
     </div>
   </section>
 
