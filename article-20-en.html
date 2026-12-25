@@ -93,7 +93,59 @@
 <p>The Scheme compensates for auditing a sample with something else: internal audit in a multi-site organisation has a requirement of its own [2]. What is asked:</p>
 <div class="art-table"><table><thead><tr><th scope="col">What is required</th><th scope="col">What breaks when it is skipped</th></tr></thead><tbody><tr><td>An internal audit procedure and programme set by the central function, covering the management system, the central function and all sites</td><td>Every site audits itself, and the report comes back green in 34 places</td></tr><tr><td>Auditors independent of the areas they audit, assigned by the central function</td><td>The site manager audits the site manager</td></tr><tr><td>Every site audited at least annually, or more often based on risk</td><td>Sites outside the sample go two years without an audit</td></tr><tr><td>Technical review of the reports by the central function, by an impartial reviewer</td><td>Reports reach head office and nobody reads them</td></tr><tr><td>Annual monitoring and calibration of auditors and technical reviewers</td><td>The same findings repeat and nobody asks why</td></tr></tbody></table></div>
 <p>And the point that gets missed during growth: any site added to the certificate must be audited <strong>before</strong> it is added, either as a special audit (scope extension) or as part of the regular audit [1]. A site added on paper and audited a year later is a written gap in the certificate.</p>
-<h2 id="s8"><span class="art-h2__n">8</span>Conclusion</h2>
+<h2 id="s8"><span class="art-h2__n">8</span>Calculation: audit days for 34 sites</h2>
+<p>The formula is read as text and executed as days. The arithmetic turns it into a figure someone can plan against.</p>
+<p>The formula: <span dir="ltr">20 + √n</span>, where <span dir="ltr">n</span> is the number of sites.</p>
+<p>For <span dir="ltr">34</span> sites: <span dir="ltr">√34 = 5.83</span>, so <span dir="ltr">20 + 5.83 = 25.83</span>, which is <span dir="ltr">26</span> audit days.</p>
+<p>For <span dir="ltr">100</span> sites: <span dir="ltr">√100 = 10</span>, so <span dir="ltr">30</span> days.</p>
+<p>The gap: from <span dir="ltr">34</span> to <span dir="ltr">100</span> sites, <span dir="ltr">66</span> more sites, adds only <span dir="ltr">4</span> days (<span dir="ltr">30 − 26 = 4</span>).</p>
+<div class="art-note"><p><strong>What the arithmetic says:</strong> the square root is what makes expansion cheap on paper. And <span dir="ltr">26</span> days across <span dir="ltr">34</span> sites is <span dir="ltr">26 ÷ 34 = 0.76</span> days per site, so most sites are not visited every year.</p></div>
+
+<h2 id="s9"><span class="art-h2__n">9</span>Calculation: spreading the days across sites</h2>
+<p>When days are fewer than sites, the choice becomes a decision, and the decision must be written with a criterion.</p>
+<p>With <span dir="ltr">26</span> days and <span dir="ltr">34</span> sites, one day each gives <span dir="ltr">26 ÷ 34 = 76.5%</span> coverage, leaving <span dir="ltr">8</span> sites unvisited.</p>
+<p>For <span dir="ltr">100%</span> coverage each site gets <span dir="ltr">26 ÷ 34 = 0.76</span> days, <span dir="ltr">6.1</span> hours. That suits small sites and not large ones.</p>
+<p>The practical split: <span dir="ltr">1.5</span> days for large sites, <span dir="ltr">0.5</span> for small. With <span dir="ltr">10</span> large and <span dir="ltr">24</span> small: <span dir="ltr">(10 × 1.5) + (24 × 0.5) = 15 + 12 = 27</span> days, one day over budget.</p>
+<p>That one extra day is the first thing to decide, not the last thing to discover.</p>
+
+<h2 id="s10"><span class="art-h2__n">10</span>The tool: a site card</h2>
+<p>The tool is one page per site, filled before the visit. Six fields.</p>
+<div class="art-table"><table><thead><tr><th scope="col">Field</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Site and size</td><td>Mansoura — <span dir="ltr">80</span> staff</td></tr><tr><td>Operations</td><td>packing only, no processing</td></tr><tr><td>Central functions</td><td>purchasing and distribution from the centre</td></tr><tr><td>Last visit</td><td>a date, and its outcome</td></tr><tr><td>Risk</td><td>complaints / line change / new staff</td></tr><tr><td>Days allocated</td><td><span dir="ltr">1</span> day</td></tr></tbody></table></div>
+<p>The fifth field sets priority. A site with change or complaints is visited before a quiet one, even if the quiet one is larger.</p>
+<p>The card costs <span dir="ltr">20</span> minutes per site. For <span dir="ltr">34</span> sites: <span dir="ltr">34 × 20 = 680</span> minutes = <span dir="ltr">11.3</span> hours across the year.</p>
+
+<h2 id="s11"><span class="art-h2__n">11</span>Calculation: variation between sites</h2>
+<p>The most dangerous thing in a multi-site certificate is not a weak site, it is a site running a different standard with nobody aware.</p>
+<p>With <span dir="ltr">34</span> sites and <span dir="ltr">5</span> running a different practice at the same point: <span dir="ltr">5 ÷ 34 = 14.7%</span> of sites.</p>
+<p>With annual coverage of <span dir="ltr">76.5%</span>, the chance all five are visited in the same year is <span dir="ltr">0.765⁵ = 0.26</span>, or <span dir="ltr">26%</span>.</p>
+<p>So in <span dir="ltr">74%</span> of years at least one of the five goes unvisited, the variation persists, and nobody sees it.</p>
+<div class="art-note"><p><strong>The conclusion:</strong> partial coverage is acceptable for similar sites and unacceptable where sites differ. That distinction comes from the card, not from the site count.</p></div>
+
+<h2 id="s12"><span class="art-h2__n">12</span>Calculation: the central function</h2>
+<p>The central function takes days of its own and is not counted inside the sites. The arithmetic shows why.</p>
+<p>If the centre runs purchasing, distribution and training for <span dir="ltr">34</span> sites and its audit takes <span dir="ltr">2</span> days, that is <span dir="ltr">2</span> of <span dir="ltr">26</span> days, <span dir="ltr">7.7%</span> of audit time.</p>
+<p>Add technical decisions (specifications, changes, complaints) and it becomes <span dir="ltr">3</span> days, <span dir="ltr">11.5%</span>.</p>
+<p>That extra day is taken from the sites, not added to the plan.</p>
+
+<h2 id="s13"><span class="art-h2__n">13</span>Recurring multi-site audit errors</h2>
+<p><strong>1) The same procedure at every site.</strong> The audit repeats in one shape and the differences never surface.</p>
+<p><strong>2) The centre is never audited.</strong> Central decisions control the sites and nobody reviews them.</p>
+<p><strong>3) Days not computed.</strong> The plan says every site, the arithmetic says <span dir="ltr">26</span> days.</p>
+<p><strong>4) No card.</strong> The auditor arrives with no history of the site.</p>
+<p><strong>5) Only a combined report.</strong> Sites are averaged and the weak one disappears into the mean.</p>
+<p>All five are cured by two things: a card per site, and a report per site rather than an average.</p>
+
+<h2 id="s14"><span class="art-h2__n">14</span>The longer summary</h2>
+<p>A multi-site certificate is an arithmetic decision, not an administrative one.</p>
+<p>1) <span dir="ltr">20 + √34 = 25.83</span>, so <span dir="ltr">26</span> days, less than one day per site.</p>
+<p>2) Partial coverage is written with a criterion: risk and change before size.</p>
+<p>3) The centre takes <span dir="ltr">2</span> to <span dir="ltr">3</span> of those days.</p>
+<p>4) The report is written per site; the average hides the weak one.</p>
+<p>To start: count the sites, compute <span dir="ltr">20 + √n</span>, and compare with the days the body quoted. The gap between the two is the first question to ask.</p>
+<p>The figure computed once a year protects the decision all year: how many days, how many sites, and which comes first. Every site with no number stays an intention, and an intention is not an audit plan.</p>
+<p>The arithmetic repeats every year because the site count changes. Last year figure does not hold for the new year, and an audit holding to an old figure covers sites that closed and misses sites that opened.</p>
+<p>The rule that closes it: every number in the plan has a computed source, and the source is written beside it. If someone asks where 26 days came from, the answer is one line: <span dir="ltr">20 + √34 = 25.83</span>. That answer is the difference between a plan open to discussion and one open to deferral.</p>
+<h2 id="s15"><span class="art-h2__n">9</span>Conclusion</h2>
 <p><strong>The idea:</strong> a multi-site certificate is not a lighter audit, it is an audit moved from the site to head office. Fewer sites are visited, and more control is required.</p>
 <p><strong>The information:</strong> allowed for five categories only; the sample is 20 + √(x−20) above 20 sites, so 34 sites becomes 24; the central function has its own duration with a one-day floor; each site is 50% of <span dir="ltr">Ds</span> + <span dir="ltr">TFSSC</span> with a 1.5-day floor; and once every three years the audit is fully unannounced [1].</p>
 <p><strong>The skill:</strong> calculating the sample and the duration before the audit, and using the number in the annual plan rather than after the calendar arrives.</p>
