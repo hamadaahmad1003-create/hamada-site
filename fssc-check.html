@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص جاهزية FSSC 22000 v7</title>
+<style>
+  :root{
+    --navy:#0B1F3A; --navy-2:#122A4C; --gold:#C8A24A; --ink:#101828;
+    --muted:#5B6472; --line:#E3E7EE; --bg:#F5F6F8; --card:#FFFFFF;
+    --ok:#1E7A5A; --no:#B3261E;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+    line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+  header{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;border-radius:18px;padding:22px 18px;margin-bottom:14px;
+    box-shadow:0 10px 24px rgba(11,31,58,.18);
+  }
+  header .mark{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  header .mark svg{width:34px;height:34px;flex:0 0 auto}
+  header .brand{font-size:13px;letter-spacing:.3px;color:#D9C9A0}
+  h1{font-size:22px;line-height:1.4;margin:0 0 6px}
+  header p{margin:0;color:#C9D2E0;font-size:14px}
+  .bar{height:6px;background:#E3E7EE;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#E4C77E);transition:width .25s ease}
+  .count{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(16,24,40,.04);
+  }
+  .ref{
+    display:inline-block;font-size:11.5px;color:var(--navy);background:#EEF2F8;
+    border:1px solid #DCE4F0;border-radius:99px;padding:2px 9px;margin-bottom:10px;
+    direction:ltr;unicode-bidi:embed;
+  }
+  .q{font-size:16px;margin:0 0 14px}
+  .btns{display:flex;gap:10px}
+  button{
+    font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:11px 16px;
+    cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
+    flex:1;transition:transform .05s ease,background .15s ease;
+  }
+  button:active{transform:scale(.985)}
+  .yes.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .no.on{background:var(--no);border-color:var(--no);color:#fff}
+  .card.done{border-color:#D7DEEA}
+  .card.done .q{color:#3B4351}
+  .result{display:none}
+  .score{
+    background:var(--navy);color:#fff;border-radius:18px;padding:22px 18px;text-align:center;
+    margin-bottom:12px;
+  }
+  .score .pct{font-size:46px;font-weight:800;color:var(--gold);line-height:1.1}
+  .score .lbl{font-size:13.5px;color:#C9D2E0}
+  .score .verdict{font-size:16px;margin-top:10px;font-weight:600}
+  h2{font-size:16px;margin:18px 0 8px}
+  .gap{border-right:3px solid var(--gold);background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+  .gap .gref{font-size:11.5px;color:var(--muted);direction:ltr;unicode-bidi:embed;text-align:right;display:block}
+  .gap .gq{font-size:14.5px;margin:4px 0 8px}
+  .gap .step{font-size:14px;background:#FBF7EC;border-radius:8px;padding:9px 11px}
+  .gap .step b{color:var(--navy)}
+  .allgood{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+  .again{
+    display:block;width:100%;margin-top:14px;background:var(--navy);color:#fff;
+    border:none;border-radius:12px;padding:13px;font-weight:700;
+  }
+  footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  footer .src{direction:ltr;unicode-bidi:embed;display:block;margin-top:6px;color:#7A8494}
+  @media (max-width:380px){ h1{font-size:19px} .q{font-size:15px} .score .pct{font-size:38px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#C8A24A" d="M24 3l3.6 2.1 4.1-.6 2.6 3.2 4 1.1 1.1 4 3.2 2.6-.6 4.1L44 24l-2 3.6.6 4.1-3.2 2.6-1.1 4-4 1.1-2.6 3.2-4.1-.6L24 45l-3.6-2.1-4.1.6-2.6-3.2-4-1.1-1.1-4-3.2-2.6.6-4.1L4 24l2-3.6-.6-4.1 3.2-2.6 1.1-4 4-1.1 2.6-3.2 4.1.6z" opacity=".22"/>
+        <path fill="none" stroke="#C8A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 25l6 6 12-13"/>
+      </svg>
+      <span class="brand">إتقان · أدوات الجودة</span>
+    </div>
+    <h1>فحص جاهزية FSSC 22000 v7</h1>
+    <p>١٢ سؤال على المتطلبات الإضافية للمخطط — دقيقتين، والنتيجة في آخر الصفحة.</p>
+  </header>
+
+  <div class="bar"><i id="bar"></i></div>
+  <div class="count" id="count">٠ من ١٢</div>
+
+  <div id="quiz"></div>
+
+  <section class="result" id="result">
+    <div class="score">
+      <div class="pct" id="pct">٠٪</div>
+      <div class="lbl" id="hit"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <h2>أكبر ٣ فجوات — وخطوة واحدة لكل واحدة</h2>
+    <div id="gaps"></div>
+    <button class="again" id="again" type="button">افحص من الأول</button>
+  </section>
+
+  <footer>
+    ده فحص أولي ومش بديل عن التدقيق ولا عن شراء المواصفة.
+    <span class="src">Source: FSSC 22000 Scheme Version 7, Part 2, section 2.5 — Additional Requirements</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var QS = [
+    {ref:"2.5.3", q:"عندك تقييم تهديدات (Food Defense) وخطة مكتوبة منه، ومحدثة على منتجاتك وعملياتك الحالية، ومعمولة بحد عنده الكفاءة؟",
+     step:"اعمل جلسة ساعة مع فريقك: اكتب التهديدات المحتملة على كل نقطة في المسار (داخلي وخارجي)، وطلّع منها نقاط تحكم بمسؤول بالاسم لكل نقطة."},
+    {ref:"2.5.4", q:"عندك تقييم قابلية الاحتيال (Food Fraud) على خاماتك، وخطة تخفيف مكتوبة ومحدثة؟",
+     step:"خد خاماتك واحدة واحدة، وقيّم كل واحدة بثلاث أسئلة: متاحة بسهولة؟ فيه دافع اقتصادي للغش فيها؟ صعب اكتشافه؟ اللي يجمع التلاتة يبقى أولوية."},
+    {ref:"2.5.6", q:"عندك قائمة بكل مسببات الحساسية المتداولة في الموقع، وتقييم مخاطر للتلوث التبادلي، وتحقق بالاختبار على سطح أو منتج؟",
+     step:"اعمل مصفوفة: كل خامة × مسببات الحساسية اللي فيها، وبعدها حدد نقط التلوث التبادلي في الخط، وربطها بإجراء تنظيف وتحقق بالاختبار."},
+    {ref:"2.5.1 (a)", q:"التحاليل اللي بتأكد بها معاملات حرجة بتتعمل في معمل كفء (اعتماد ISO/IEC 17025 أو مشاركة في برامج كفاءة)؟",
+     step:"اطلب من معملك شهادة الاعتماد أو تقرير مشاركة في اختبار كفاءة لآخر دورة، وحدّث ملف المورد بالورقة دي."},
+    {ref:"2.5.2 (d)", q:"لو بتطبع لصقات أو مواد مطبوعة، فيه إجراء لاعتماد التصميم (Artwork) وضبط الطباعة؟",
+     step:"افتح آخر ٣ لصقات مطبوعة وقارنها بنسخة معتمدة موقعة. لو مفيش نسخة معتمدة، ابدأ بواحدة النهاردة."},
+    {ref:"2.5.8", q:"الإدارة العليا حاطة أهداف مكتوبة لثقافة سلامة الغذاء والجودة، ومواردلها، وبتتابعها بأدلة؟",
+     step:"اكتب هدف واحد قابل للقياس (زي نسبة حضور تدريب سلامة الغذاء، أو عدد الملاحظات اللي بيبلّغ عنها العاملين)، وحدد مين مسؤول عنه."},
+    {ref:"2.5.10", q:"عندك إجراء لإدارة المخزون بدورية محددة (FEFO مع FIFO)، وبيتطبق في المخزن فعلاً؟",
+     step:"امشي المخزن وحدد كل رف: فيه دورية مكتوبة؟ لو لأ، ابدأ برف واحد بملف فيه تاريخ الإنتاج والانتهاء والدورية."},
+    {ref:"2.5.11 (d)", q:"عندك تقييم مخاطر يحدد هل محتاج كاشف أجسام غريبة (معدن أو أشعة أو مغناطيس أو مناخل)، وإجراء لضبط استخدامه وضبط الكسور؟",
+     step:"اكتب تقييم مخاطر لكل خط: إيه الأجسام الغريبة الممكنة ومنين بتيجي، وبعدها قرر المعدة المطلوبة — أو برّر عدمها كتابة."},
+    {ref:"2.5.12", q:"بتعمل تحقق (Verification) من إن الـPRPs شغالة فعلاً — مش موجودة على ورق بس — ونتايجها مسجلة؟",
+     step:"خد ٣ PRPs حرجة (تنظيف، مكافحة حشرات، مياه) واعمل لها تحقق واحد الشهر ده، وسجّل النتيجة والتاريخ ومين عملها."},
+    {ref:"2.5.13", q:"قبل أي منتج جديد أو تغيير في المنتج أو العملية، فيه إجراء بيقيّم أثره على سلامة الغذاء (بما فيه مسببات الحساسية)؟",
+     step:"خد آخر منتج جديد أو تغيير عملته، واكتب ورقة واحدة: إيه اللي اتغير، وإيه الهزارد الجديدة، ومين وافق على التشغيل."},
+    {ref:"2.5.15", q:"قبل ما تشتري أو تغيّر معدّة، فيه مواصفة شراء بتغطي التصميم الصحي والاستخدام المقصود، وإجراء إدارة تغيير مبني على المخاطر؟",
+     step:"اعمل ورقة مواصفة شراء بثلاث بنود بس: تصميم صحي، متطلبات قانونية ومتطلبات العميل، والاستخدام المقصود للمعدة."},
+    {ref:"2.5.16", q:"عندك سياسة وأهداف لتقليل الفاقد والهدر بأرقام ومُدد زمنية، وضبط للمنتجات اللي بتتبرع بيها؟",
+     step:"احسب الفاقد في خط واحد لمدة أسبوع (كمية والسبب)، وحط منه هدف رقمي واحد بمدة."}
+  ];
+
+  var ans = new Array(QS.length).fill(null);
+  var quiz = document.getElementById('quiz');
+  var bar = document.getElementById('bar');
+  var count = document.getElementById('count');
+  var result = document.getElementById('result');
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).split('').map(function(d){return AR[+d];}).join(''); }
+
+  QS.forEach(function(item, i){
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<span class="ref">FSSC v7 · ' + item.ref + '</span>' +
+      '<p class="q">' + item.q + '</p>' +
+      '<div class="btns">' +
+        '<button type="button" class="yes" data-i="' + i + '" data-v="1">أيوه</button>' +
+        '<button type="button" class="no" data-i="' + i + '" data-v="0">لأ</button>' +
+      '</div>';
+    quiz.appendChild(card);
+  });
+
+  quiz.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-i]');
+    if(!b) return;
+    var i = +b.dataset.i, v = b.dataset.v === '1';
+    ans[i] = v;
+    var card = b.closest('.card');
+    card.querySelectorAll('button').forEach(function(x){
+      x.classList.remove('on');
+      if((x.dataset.v === '1') === v && x === b) x.classList.add('on');
+    });
+    card.classList.add('done');
+    update();
+  });
+
+  function update(){
+    var done = ans.filter(function(a){ return a !== null; }).length;
+    bar.style.width = (done / QS.length * 100) + '%';
+    count.textContent = ar(done) + ' من ' + ar(QS.length);
+    if(done === QS.length) show(); else { result.style.display = 'none'; }
+  }
+
+  function show(){
+    var yes = ans.filter(function(a){ return a === true; }).length;
+    var pct = Math.round(yes / QS.length * 100);
+    document.getElementById('pct').textContent = ar(pct) + '٪';
+    document.getElementById('hit').textContent = 'جاوبت بـ«أيوه» على ' + ar(yes) + ' من ' + ar(QS.length) + ' متطلب';
+    var verdict = pct >= 85 ? 'جاهزية عالية — راجع الفجوات الباقية قبل الزيارة.'
+      : pct >= 60 ? 'جاهزية متوسطة — فيه فجوات واضحة، والوقت لسه في صالحك.'
+      : pct >= 30 ? 'جاهزية منخفضة — ابدأ بالفجوات اللي تحت، دول اللي بيوقعوا في الزيارة.'
+      : 'جاهزية ضعيفة — النظام لسه محتاج أساس قبل أي تدقيق.';
+    document.getElementById('verdict').textContent = verdict;
+
+    var gaps = [];
+    for(var i = 0; i < QS.length && gaps.length < 3; i++){
+      if(ans[i] === false) gaps.push(QS[i]);
+    }
+    var box = document.getElementById('gaps');
+    if(!gaps.length){
+      box.innerHTML = '<div class="allgood">مفيش فجوات في الـ١٢ سؤال. راجع الأدلة المسجلة لكل واحد قبل الزيارة، وخد بالك إن ده فحص أولي على المتطلبات الإضافية بس.</div>';
+    } else {
+      box.innerHTML = gaps.map(function(g, n){
+        return '<div class="gap">' +
+          '<div class="gref">FSSC v7 · ' + g.ref + '</div>' +
+          '<div class="gq">' + ar(n + 1) + '. ' + g.q + '</div>' +
+          '<div class="step"><b>الخطوة:</b> ' + g.step + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    result.style.display = 'block';
+    result.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('again').addEventListener('click', function(){
+    ans = new Array(QS.length).fill(null);
+    quiz.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+    quiz.querySelectorAll('.card').forEach(function(c){ c.classList.remove('done'); });
+    result.style.display = 'none';
+    update();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
