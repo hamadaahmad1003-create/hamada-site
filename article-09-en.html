@@ -98,10 +98,10 @@
 <h2 id="s5"><span class="art-h2__n">5</span>Mixed distributions: the average lies</h2>
 <p>When the data come from more than one source with different distributions, the weighted average describes something that does not exist.</p>
 <p>An example: three lines, one characteristic, one tolerance.</p>
-<div class="art-table"><table><thead><tr><th scope="col">Line</th><th scope="col">Mean</th><th scope="col">Standard deviation</th><th scope="col">Line Cpk</th><th scope="col">Share of output</th></tr></thead><tbody><tr><td>1</td><td>10.00</td><td>0.020</td><td>1.67</td><td>40%</td></tr><tr><td>2</td><td>10.02</td><td>0.025</td><td>1.33</td><td>40%</td></tr><tr><td>3</td><td>10.07</td><td>0.035</td><td>0.86</td><td>20%</td></tr></tbody></table></div>
-<p>Compute Cpk on the pooled data and the mean lands near 10.02, the spread inflates, and the final number comes out around 1.1.</p>
+<div class="art-table"><table><thead><tr><th scope="col">Line</th><th scope="col">Mean</th><th scope="col">Standard deviation</th><th scope="col">Line Cpk</th><th scope="col">Share of output</th></tr></thead><tbody><tr><td>1</td><td>10.00</td><td>0.020</td><td>1.67</td><td>40%</td></tr><tr><td>2</td><td>10.02</td><td>0.025</td><td>1.07</td><td>40%</td></tr><tr><td>3</td><td>10.07</td><td>0.035</td><td>0.29</td><td>20%</td></tr></tbody></table></div>
+<p>Compute Cpk on the pooled data and the mean lands near 10.02, the spread inflates to 0.0362, and the final number comes out around 0.72.</p>
 <p>Detecting this needs no advanced statistics. Three moves are enough: split the data by line, shift or machine and read the numbers separately; plot the distribution and look for two peaks, which means a mixture; and compare the within-group Cpk with the pooled number. A large gap means a mixture, and the pooled number represents no one.</p>
-<p>That number is "acceptable" under most contracts, and it hides one line at 0.86, which is the line generating most of the complaints.</p>
+<p>That number is "acceptable" under most contracts, and it hides one line at 0.29, which is the line generating most of the complaints.</p>
 <h2 id="s6"><span class="art-h2__n">6</span>The engineering layer</h2>
 <p><strong>The indices, decomposed.</strong></p>
 <p>@@formula:Cp = (USL − LSL) / (6σ)</p>
