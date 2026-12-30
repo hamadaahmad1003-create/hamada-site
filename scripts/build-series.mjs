@@ -308,8 +308,8 @@ ${done < count ? `<li class="s-item s-item--soon"><div class="s-item__link"><spa
 </main>`;
   return page({
     headHtml: head({
-      titleAr: `${s.title_ar} — سلسلة مقالات | حمادة أحمد`,
-      titleEn: `${s.title_en} — a series | Hamada Ahmed`,
+      titleAr: `${s.title_ar}${s.subtitle_ar ? ': ' + s.subtitle_ar : ''} — سلسلة مقالات | حمادة أحمد`,
+      titleEn: `${s.title_en}${s.subtitle_en ? ': ' + s.subtitle_en : ''} — a series | Hamada Ahmed`,
       descAr: s.desc_ar, descEn: s.desc_en,
       canonical: abs(s.page), jsonld,
     }),
@@ -328,9 +328,12 @@ function seriesNav(s, art, lang) {
     ? { k: 'Series', pos: `Article ${art.n} of ${total}`, prev: 'Previous article', next: 'Next article', all: 'All articles in this series', arrow: '→', aria: 'Series navigation' }
     : { k: 'سلسلة', pos: `المقال ${arNum(art.n)} من ${arNum(total)}`, prev: 'المقال السابق', next: 'المقال التالي', all: 'كل مقالات السلسلة', arrow: '←', aria: 'التنقل داخل السلسلة' };
   const pct = Math.round(((idx + 1) / total) * 100);
-  const card = (a, kind) => `<a class="s-nav__card" href="${lang === 'en' ? a.en : a.ar}"><span class="s-nav__k">${kind === 'prev' ? L.prev : L.next}</span><span class="s-nav__t"><span class="s-nav__num mono">${pad(a.n)}</span> ${esc(lang === 'en' ? a.title_en : a.title_ar)}</span></a>`;
+  // the card number is the article's own number (from its file name), not its position in the series
+  const fileNo = (a) => { const m = String(a.ar).match(/(\d+)\.html$/); return m ? m[1] : String(a.n); };
+  const cardNo = (a) => (lang === 'en' ? fileNo(a) : arNum(fileNo(a)));
+  const card = (a, kind) => `<a class="s-nav__card" href="${lang === 'en' ? a.en : a.ar}"><span class="s-nav__k">${kind === 'prev' ? L.prev : L.next}</span><span class="s-nav__t"><span class="s-nav__num mono">${cardNo(a)}</span> ${esc(lang === 'en' ? a.title_en : a.title_ar)}</span></a>`;
   return `<!-- series-nav:start -->
-<aside class="s-nav" aria-label="${L.aria}">
+<aside class="s-nav" aria-label="${esc(lang === 'en' ? s.title_en : s.title_ar)}">
 <p class="s-nav__eyebrow"><span class="s-nav__k">${L.k}</span> <a href="${href}">${esc(lang === 'en' ? s.title_en : s.title_ar)}</a> <span class="s-nav__pos">${L.pos}</span></p>
 <div class="s-nav__bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
 ${prev || next ? `<div class="s-nav__grid${prev && next ? '' : ' s-nav__grid--single'}">${prev ? card(prev, 'prev') : ''}${next ? card(next, 'next') : ''}</div>` : ''}
