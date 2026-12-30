@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Factory at 0.1% Defects… and Nobody Moved | Hamada Ahmed</title>
+<meta name="description" content="A plant hit 0.1% defects and nobody moved, until a second number came out above 10%. The difference between a defect and an abnormality, and why strong inspection makes things worse.">
+<meta name="theme-color" content="#06111F">
+<meta property="og:title" content="The Factory at 0.1% Defects… and Nobody Moved | Hamada Ahmed">
+<meta property="og:description" content="A plant hit 0.1% defects and nobody moved, until a second number came out above 10%. The difference between a defect and an abnormality, and why strong inspection makes things worse.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:image" content="https://hamadaahmad1003-create.github.io/hamada-site/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-800-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-400-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Tajawal-700-arabic.woff2">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/articles.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+<link rel="canonical" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html">
+<meta property="og:url" content="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html">
+<link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html">
+<link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html">
+<link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html">
+<meta property="article:published_time" content="2026-12-30">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Factory at 0.1% Defects… and Nobody Moved", "description": "A plant hit 0.1% defects and nobody moved, until a second number came out above 10%. The difference between a defect and an abnormality, and why strong inspection makes things worse.", "inLanguage": "en", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Hamada Ahmed", "url": "https://hamadaahmad1003-create.github.io/hamada-site/"}, "publisher": {"@type": "Person", "name": "Hamada Ahmed"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "Inside the Book", "url": "https://hamadaahmad1003-create.github.io/hamada-site/series-inside-the-book.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html"}, "image": "https://hamadaahmad1003-create.github.io/hamada-site/assets/img/og-image.png"}</script>
+<style>.art-audio{margin:0 0 1.6rem;padding:1rem 1.1rem;border:1px solid rgba(0,0,0,.14);border-radius:10px;background:rgba(0,0,0,.02)}.art-audio__h{margin:0 0 .6rem;font-weight:700}.art-audio audio{width:100%;max-width:520px;display:block}.art-audio__d{margin:.5rem 0 0;font-size:.9rem;opacity:.75}</style></head>
+<body data-page="article">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main"><span class="t" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</span></a>
+<div class="topbar"><div class="wrap topbar__in">
+<span class="dot" aria-hidden="true"></span>
+<span><span class="t" data-ar="كورسات مسجّلة على منصة فوكسيرا · أدوات جاهزة · استشارات مصانع. التواصل مباشرة على واتساب" data-en="Recorded courses on the Focusera platform · ready-made toolkits · factory consulting. Talk to us directly on WhatsApp">Recorded courses on the Focusera platform · ready-made toolkits · factory consulting. Talk to us directly on WhatsApp</span></span>
+</div></div><header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" data-ar-aria-label="حمادة أحمد — الصفحة الرئيسية" data-en-aria-label="Hamada Ahmed — home" aria-label="Hamada Ahmed — home">
+      <span class="brand__mark brand__mark--logo"><img src="assets/img/etqan-icon.png" alt="إتقان Etqan"></span>
+      <span class="brand__txt">
+        <span class="brand__name"><span class="t" data-ar="حمادة أحمد" data-en="Hamada Ahmed">Hamada Ahmed</span></span>
+        <span class="brand__sub">Quality · Safety · Improvement</span>
+      </span>
+    </a>
+    <nav class="nav" data-ar-aria-label="التنقل الرئيسي" data-en-aria-label="Main navigation" aria-label="التنقل الرئيسي"><a href="index.html#work"><span class="t" data-ar="شغل المصانع" data-en="Factory work">شغل المصانع</span></a><a href="courses.html"><span class="t" data-ar="الكورسات والأدوات" data-en="Courses &amp; tools">الكورسات والأدوات</span></a><a href="digital-products.html" data-href-ar="digital-products.html" data-href-en="digital-products-en.html"><span class="t" data-ar="منتجات رقمية" data-en="Digital Products">منتجات رقمية</span></a><a href="articles.html" aria-current="page"><span class="t" data-ar="مقالات" data-en="Blog">مقالات</span></a><a href="lab.html"><span class="t" data-ar="المعمل" data-en="Lab">المعمل</span></a><a href="about.html"><span class="t" data-ar="عن حمادة" data-en="About">عن حمادة</span></a><a href="faq.html"><span class="t" data-ar="أسئلة" data-en="FAQ">أسئلة</span></a></nav>
+    <div class="header__actions">
+      <div class="lang" role="group" aria-label="اللغة"><a class="lang__btn" href="inside-book-02.html">AR</a><a class="lang__btn is-on" href="inside-book-02-en.html" aria-current="true">EN</a></div>
+      <a class="btn btn--sm header__wa" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="header__wa-t"><span class="t" data-ar="واتساب" data-en="WhatsApp">WhatsApp</span></span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="drawer" data-ar-aria-label="فتح القائمة" data-en-aria-label="Open menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" data-drawer>
+    <div class="wrap drawer__in"><a href="index.html#work"><span class="t" data-ar="شغل المصانع" data-en="Factory work">شغل المصانع</span></a><a href="courses.html"><span class="t" data-ar="الكورسات والأدوات" data-en="Courses &amp; tools">الكورسات والأدوات</span></a><a href="digital-products.html" data-href-ar="digital-products.html" data-href-en="digital-products-en.html"><span class="t" data-ar="منتجات رقمية" data-en="Digital Products">منتجات رقمية</span></a><a href="index.html#products"><span class="t" data-ar="المنتجات" data-en="Products">المنتجات</span></a><a href="articles.html" aria-current="page"><span class="t" data-ar="مقالات" data-en="Blog">مقالات</span></a><a href="lab.html"><span class="t" data-ar="المعمل" data-en="Lab">المعمل</span></a><a href="dashboard.html"><span class="t" data-ar="لوحة الجودة" data-en="Dashboard">لوحة الجودة</span></a><a href="path.html"><span class="t" data-ar="المسار" data-en="Path">المسار</span></a><a href="about.html"><span class="t" data-ar="عن حمادة" data-en="About">عن حمادة</span></a><a href="faq.html"><span class="t" data-ar="أسئلة" data-en="FAQ">أسئلة</span></a><a class="btn btn--block" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%89+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><span class="t" data-ar="تواصل على واتساب" data-en="Chat on WhatsApp">تواصل على واتساب</span></a></div>
+  </div>
+</header>
+<main id="main"><section class="hero art-hero"><div class="hero__bg" aria-hidden="true"></div><div class="hero__glow" aria-hidden="true"></div><span class="art-hero__ghost" aria-hidden="true">02</span><div class="wrap"><div class="crumbs mono"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <a href="articles.html">Blog</a> <span aria-hidden="true">/</span> <a href="series-inside-the-book.html">Inside the Book</a> <span aria-hidden="true">/</span> <span>Article 2</span></div><p class="eyebrow art-hero__series"><a class="art-hero__series-link" href="series-inside-the-book.html">Inside the Book</a>&nbsp;&middot;&nbsp; Article 2 of 5</p><h1 class="h-display art-hero__title">The Factory at 0.1% Defects… and Nobody Moved</h1><p class="art-hero__en">Source: 20 Keys to Workplace Improvement — Iwao Kobayashi, revised edition 1995</p><div class="art-hero__meta"><span class="art-meta__item">14 min read · one book · 1 reference</span></div><div class="btn-row art-hero__cta"><a class="btn btn--ghost" href="inside-book-02.html"><span class="t" data-ar="النسخة العربية" data-en="Arabic version">Arabic version</span></a><a class="btn btn--ghost" href="series-inside-the-book.html">All articles in this series</a><a class="btn btn--ghost" href="articles.html">All series</a></div></div></section><section class="section art-body"><div class="wrap art-layout"><nav class="art-toc-nav" aria-label="Contents"><details class="art-toc" open><summary class="art-toc__h">Contents</summary><ol class="art-toc__list"><li><a href="#s1">So 0.1% is not the truth?</a></li><li><a href="#s2">Why is the comforting number more dangerous than the frightening one?</a></li><li><a href="#s3">But isn't inspection itself the problem?</a></li><li><a href="#s4">Where do I start when the number shows up?</a></li><li><a href="#s5">Are there other numbers that lie?</a></li><li><a href="#s6">What keeps repeating in our factories?</a></li><li><a href="#s7">When do you start counting abnormalities?</a></li><li><a href="#refs">References</a></li></ol></details></nav><article class="art-prose" id="article"><div class="art-audio" role="group" aria-label="Read to me"><p class="art-audio__h">Read to me</p><audio controls preload="none" src="audio/inside-book-02.mp3">Your browser does not support audio playback. <a href="audio/inside-book-02.mp3">Download the audio file (MP3)</a></audio><p class="art-audio__d">Listening time ≈ 14 min</p></div><p class="art-kicker">THE SCENE</p><div class="art-note"><p class="art-lead">A plant got its defect rate down to 0.1%. Management saw the number and set a new target: 0.05%. They announced it in a meeting, hung it on a board, and nothing happened.</p></div>
+<p>Nobody moved. Not because people did not care, and not because the target was hard. Because 0.1% itself was not seeing the real work in the plant. That number counts what was thrown away, and leaves out what was worked on again and shipped anyway.</p>
+<p>When the plant calculated a second number, it came out above 10%. In that moment the improvement teams got moving on their own, with no new target and no second meeting:</p>
+<p>"when managers calculated the factory's abnormality rate and found it was well over 10 percent, improvement teams were anxious to cut it down" (20 Keys, p. 121).</p>
+<p>A whole factory standing still, and what it was short of was not enthusiasm. It was short of the right number.</p>
+<h2 id="s1"><span class="art-h2__n">1</span>So 0.1% is not the truth?</h2>
+<p>It is a truth, and a partial one. The defect rate counts the piece that came off the line. What was sent back, what was reworked, what was reclassified, what someone stood over for ten minutes to fix: none of that is in the number.</p>
+<p>The book gives the second number a clear name and says what it counts:</p>
+<p>"The 20 Keys approach uses an 'abnormality rate' that accounts for each defect too minor for scrapping but correctable through rework." (pp. 113, 122).</p>
+<p>An abnormality is not a defect. A defect is something that left the specification; an abnormality is anything that left the normal, even if it was fixed and came back. The counting rule is simple: if one piece comes back for treatment five times, it counts five times, not once (p. 122).</p>
+<p>Which is why the two numbers sit so far apart. A plant at 0.1% defects can be running at 10% abnormality, with the team fixing, the line moving, and nobody seeing anything. The first number reassures. The second one moves people.</p>
+<p>And something else keeps abnormality hidden: the extra work gets spread across many people. One opens the pack, one refills it, one peels the label, one sticks it back. Each of them spends a few minutes, and none of them sees that they are doing work that should not exist. On the shift report it all comes out under one heading: "quality follow-up."</p>
+<h2 id="s2"><span class="art-h2__n">2</span>Why is the comforting number more dangerous than the frightening one?</h2>
+<p>Because it closes the file. A frightening number makes people look. A comforting number lets them rest.</p>
+<p>The book ties this number to inspection, and says it plainly: a strong inspection system gives a false sense of security, and that sense increases defects rather than reducing them:</p>
+<p>"a strong inspection system fosters complacency, leading to even greater defect production" (p. 113).</p>
+<p>Read it again. It does not say inspection is useless. It says strong inspection creates calm, and that calm lets the step before it relax. When everyone believes someone at the end will catch the mistake, the mistake increases, because the catcher now works at the expense of the maker.</p>
+<p>The alternative the book proposes is not more inspection, it is inspection in a different place:</p>
+<p>"quality is built into the product at each process" (p. 116).</p>
+<p>Quality is counted in the process that makes the thing, not at the end of the line. That is not a slogan, it is an organizational decision: who measures, when, and what happens when they find something wrong.</p>
+<h2 id="s3"><span class="art-h2__n">3</span>But isn't inspection itself the problem?</h2>
+<p>No, and the idea here is sharper than that. The book does not say remove inspection. It says watch how you move inspection from the inspector to the operator:</p>
+<p>"The shift to source inspection by equipment operators must be managed carefully so that it doesn't become 'no inspection.'" (p. 117).</p>
+<p>If you hand inspection to the operator with no training, no standard and no tools to tell good from bad, you have not created self-inspection. You have removed inspection and given it a new name.</p>
+<p>The book sets a practical alternative: two-point inspection, where the next process confirms your work and tells you straight away, "a two-point inspection system whereby the operator at the next process double-checks products from the previous process" (p. 120).</p>
+<p>The second layer is preventing the mistake instead of inspecting for it. There are two kinds, and the difference matters: one stops the wrong assembly from being possible at all, the other senses the mistake and stops the machine:</p>
+<p>"positioning pins to prevent setup errors (control-type poka-yoke) and sensors that automatically signal and stop the machine when a defect is made (warning-type poka-yoke)" (p. 120).</p>
+<p>The first is better than the second, because the first needs nobody to hear an alarm and act. The second is good, but it depends on someone having the time to move.</p>
+<p>The same key carries a five-step ladder, and it shows that self-inspection is not the last station: level 1, quality is the inspectors' job. Level 2, every operator inspects their own work. Level 3, defect information comes back fast and the defect rate halves. Level 4, mistake-proofing under construction. Level 5, mistake-proofing across the plant, abnormality rate at 0.1% or less, and zero complaints (pp. 114-122).</p>
+<p>Notice one thing in that ladder: level 5 does not say "zero abnormalities." It says 0.1%. That number is deliberate, because it is a target you reach and measure, not a slogan you talk about.</p>
+<h2 id="s4"><span class="art-h2__n">4</span>Where do I start when the number shows up?</h2>
+<p>The book is built on twenty keys, each with five levels, and every level has an indicator you can see with your own eyes. Not an assessment in words: an assessment in things you can check in a minute.</p>
+<p>The first key is the cleanest starting point, because the book says it plainly: "The 20 Keys approach starts and ends with the 4Ss." (p. 9).</p>
+<p>The 4Ss are not a cleaning campaign. The point is that anything abnormal shows up fast, and the operator finds what they need in a second. Level 4 of that key carries a strange little indicator that says everything about the philosophy: a tool is found and returned in three seconds (p. 15). If it takes a minute, something is wrong with the arrangement, not with the operator.</p>
+<p>Another rule settles a lot of arguments in factories, and it takes one line: anything unused for a month is treated as unneeded, even if it "will be useful later":</p>
+<p>"Anything that has gone unused for even one month should be treated as unneeded." (p. 11).</p>
+<p>The rule is harsh, and deliberately so. Because "it will be useful later" is the sentence that fills a plant with things that never move, and every one of them takes space, hides something else, and makes the operator search.</p>
+<p>The five levels of any key are not levels of appearance, they are a ladder. Level 1 of the first key is horizontal surfaces covered in stuff; level 5 is that you removed the causes of the dirt, not just cleaned it (pp. 10-18). The difference is that you measure something you can see, not something you feel. That is why the assessment starts with the workers in their own groups, not with management (p. 7).</p>
+<p>That ladder is what makes a number move. Twenty keys at five levels is a hundred steps, and each step has a written indicator: if level 4, say, asks for a 75% cut in inventory, then you know exactly where you stand and where you are going (p. 46). Without a ladder like that, the target stays a phrase: "improve quality."</p>
+<h2 id="s5"><span class="art-h2__n">5</span>Are there other numbers that lie?</h2>
+<p>Inventory is one. The book gives it a strong line, then a number that makes the line measurable: "hence the saying that 'inventory is the root of all evil'" (p. 39). And the number beside it: if a plant halves its work-in-process, it can halve its lead time (p. 39).</p>
+<p>The relation is simple and important at the same time. Lead time is not magic; it is the amount of work standing still divided by the speed of the line. Cut the standing work and the time falls, without raising speed and without buying a machine.</p>
+<p>There is a second reason to cut inventory, and it is the one that ties back to abnormality: excess inventory hides defects. As long as there is extra material, nobody is waiting for anything, so the problem does not hurt anyone: "the availability of extra materials hides problems with defects and abnormalities" (p. 41). Bring the inventory down and a defect becomes a line stoppage, and then it gets fixed at the source.</p>
+<p>The third number that lies is monitoring time. A plant counts the person standing beside the machine as working, and the book says that is not work, it is waste: "people don't understand that monitoring is not work but waste" (p. 71). And it takes the idea to the end: a "zero monitoring" campaign is the same campaign as "zero defects," because you cannot remove the monitoring while you are still producing defects (p. 71).</p>
+<p>So if you want to know whether a plant is ready, ask one question: does the machine run through lunch on its own? If not, someone is standing there doing something the machine should be doing.</p>
+<p>That test is not theory; the book proposes it as a first step: start with one cycle of no monitoring at lunch (p. 74). One cycle, one hour, one machine. If it works, the machine is capable and the problem is in the arrangement, not the capability. If it fails, you will know exactly what stopped it, and that is the first item on the improvement list.</p>
+<h2 id="s6"><span class="art-h2__n">6</span>What keeps repeating in our factories?</h2>
+<p>A dairy plant in Egypt, a cheese packing line, 12,000 packs per shift. The end-of-month quality report: defect rate 0.8%, inside the accepted band, and the manager is happy.</p>
+<p>What is not in the report: 400 packs come back from the packing line every shift. They get opened, refilled, the label peeled off and stuck on again. Each of those packs takes work at three stations, so 1,200 work events per shift, on 12,000 packs, which is 10%.</p>
+<p>So the plant has 0.8% defects and 10% abnormality. The difference is not in the arithmetic; the difference is in what you count.</p>
+<p>The first thing they did was not a project and not a machine. They put a red bin at the packing station; every pack that came back went in, and whoever returned it wrote the reason on one line. After a week the bin was filling every shift, and the dominant reason was one thing: the label was being stuck on a pack that was still wet. The cause was not the operator and not the material, it was the arrangement of the station. And that is exactly what the book says: the difference between cleaning and removing the cause of the dirt (p. 17).</p>
+<p>When the manager saw the two numbers side by side, his first question was not "how do we reduce defects?" It was "how do 400 packs come back every shift and nobody tells me?" That is a question about the system, not about people. Because the wrong number does not only hide the defect, it hides the work someone is doing, and it makes the person doing extra work look like the one who is not working.</p>
+<h2 id="s7"><span class="art-h2__n">7</span>When do you start counting abnormalities?</h2>
+<p>You do not need a new system. You need three things:</p>
+<p><strong>1.</strong> A counter on every line that counts every time a piece comes back or gets reworked, not only what is thrown away.</p>
+<p><strong>2.</strong> One number in the monthly report called abnormality rate, next to the defect rate, not instead of it.</p>
+<p><strong>3.</strong> A clear rule: when abnormality rises, the team moves the same day, not in the next meeting.</p>
+<p>The counter does not need software. A sheet at the station with three columns: scrapped, returned for rework, held. Every time it happens, a mark. At the end of the shift the numbers are added and divided by the pack count. It does not matter if the number is not precise in the first month; it matters that it exists. A number that exists and moves beats a precise number that arrives late.</p>
+<p>If you want to know whether this number is worth anything, ask yourself: if it read 10% tomorrow, who would move? If the answer is "somebody," the number is working. If the answer is "nobody," you are still counting a number that reassures.</p>
+<p>There is another sign that the number has become real: when the people on the line are the ones asking about it. In month one the number belongs to management. By month three it belongs to the station, because the person returning a pack now knows the mark is counted and read out at the end of the shift. That is when abnormality starts to fall, because what they are doing has become visible.</p>
+<p>One more question will meet you after you start counting: how do you fix this abnormality without trying solution after solution and losing months? One team spends a year testing one factor at a time and ends up with the verdict "nothing makes a difference." The cause is not the experiment; the cause is the order it was run in.</p>
+<p>And one last thing: this new number will not stop you from celebrating. When abnormality falls from 10% to 7%, that is not a small achievement, that is real work. The problem is not the celebration, it is closing the file at 7% and calling it a success while you are still carrying work that should not exist. The right number is the one that tells you where you stand and what the next step is, not the one that lets you rest.</p><h2 id="refs" class="art-refs-h">References</h2><ol class="art-refs"><li id="ref-1" class="art-ref"><span class="art-ref__n">[1]</span><span class="art-ref__t">Kobayashi, I. (1995). <em>20 Keys to Workplace Improvement</em>. Revised edition. Portland, OR: Productivity Press. Pages used: 7, 9, 10-18, 11, 15, 39, 41, 46, 71, 74, 113-122.</span></li></ol><aside class="s-nav" aria-label="Series navigation"><p class="s-nav__eyebrow"><span class="s-nav__k">Series</span> <a href="series-inside-the-book.html">Inside the Book</a> <span class="s-nav__pos">Article 2 of 5</span></p><div class="s-nav__bar" aria-hidden="true"><span style="width:40%"></span></div><div class="s-nav__grid"><a class="s-nav__card" href="inside-book-01-en.html"><span class="s-nav__k">Previous article</span><span class="s-nav__t"><span class="s-nav__num mono">01</span> The Crew That Worked Less… and Made a Better Product</span></a><a class="s-nav__card" href="inside-book-03-en.html"><span class="s-nav__k">Next article</span><span class="s-nav__t"><span class="s-nav__num mono">03</span> They Tested Everything One at a Time… and Concluded Nothing Mattered</span></a></div><a class="s-nav__all" href="series-inside-the-book.html">All articles in this series <span aria-hidden="true">→</span></a></aside></article></div></section></main>
+<section class="section section--tight"><div class="wrap">
+  <div class="cta-band"><div class="cta-band__in">
+    <div><h2 class="h2"><span class="t" data-ar="تحب نتكلم في شغل مباشر؟" data-en="Shall we talk about direct work?">Shall we talk about direct work?</span></h2><p><span class="t" data-ar="تشخيص مصنع، تأهيل نظام، أو تدريب فريق. ابعتها على واتساب وأرد عليك بنفسي." data-en="A plant diagnosis, a system upgrade or team training. Send it on WhatsApp and I answer myself.">A plant diagnosis, a system upgrade or team training. Send it on WhatsApp and I answer myself.</span></p></div>
+    <div class="btn-row"><a class="btn" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg> <span class="t" data-ar="ابدأ محادثة على واتساب" data-en="Start a WhatsApp chat">Start a WhatsApp chat</span></a><a class="btn btn--ghost" href="tools.html#services"><span class="t" data-ar="شوف الخدمات" data-en="See services">See services</span></a></div>
+  </div></div>
+</div></section>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="brand" href="index.html">
+          <span class="brand__mark brand__mark--logo"><img src="assets/img/etqan-icon.png" alt="إتقان Etqan"></span>
+          <span class="brand__txt"><span class="brand__name"><span class="t" data-ar="حمادة أحمد" data-en="Hamada Ahmed">Hamada Ahmed</span></span><span class="brand__sub">Quality · Safety · Improvement</span></span>
+        </a>
+        <p><span class="t" data-ar="تدريب واستشارات في إدارة الجودة وسلامة الغذاء، وأدوات عربية بتشتغل على أرض المصنع. كل حاجة هنا مبنية على شغل حقيقي، ومن غير أرقام مش مسندة." data-en="Training and consulting in quality management and food safety, with Arabic tools built for the factory floor. Everything here comes from real work, and nothing rests on a number I cannot show.">Training and consulting in quality management and food safety, with Arabic tools built for the factory floor. Everything here comes from real work, and nothing rests on a number I cannot show.</span></p>
+        <div class="etqan-panel"><img src="assets/img/etqan-lockup.png" alt="إتقان Etqan"><span class="etqan-panel__cap"><span class="t" data-ar="ماركة منتجات حمادة أحمد" data-en="A Hamada Ahmed product brand">A Hamada Ahmed product brand</span></span></div>
+      </div>
+      <div>
+        <h4><span class="t" data-ar="الكورسات" data-en="Courses">Courses</span></h4>
+        <div class="footer__links">
+          <a href="courses.html#cqts"><span class="t" data-ar="استراتيجي تحول الجودة" data-en="Quality Transformation Strategist">Quality Transformation Strategist</span></a>
+          <a href="courses.html#builder"><span class="t" data-ar="عقلية البناء" data-en="Builder&#x27;s Mindset">Builder&#x27;s Mindset</span></a>
+          <a href="courses.html#ps"><span class="t" data-ar="حل المشكلات الاحترافي" data-en="Professional Problem Solving">Professional Problem Solving</span></a>
+          <a href="courses.html#qtools"><span class="t" data-ar="أدوات الجودة" data-en="Quality Tools">Quality Tools</span></a>
+          <a href="path.html"><span class="t" data-ar="المسار التعليمي" data-en="Learning path">Learning path</span></a>
+        </div>
+      </div>
+      <div>
+        <h4><span class="t" data-ar="الأدوات والخدمات" data-en="Toolkits &amp; services">Toolkits &amp; services</span></h4>
+        <div class="footer__links">
+          <a href="tools.html#etqan"><span class="t" data-ar="حقيبة إتقان" data-en="Etqan toolkit">Etqan toolkit</span></a>
+          <a href="tools.html#library"><span class="t" data-ar="مكتبة الأدوات العربية" data-en="Arabic reference library">Arabic reference library</span></a>
+          <a href="tools.html#sim"><span class="t" data-ar="أدوات المحاكاة" data-en="Simulation tools">Simulation tools</span></a>
+          <a href="tools.html#services"><span class="t" data-ar="الاستشارات" data-en="Consulting">Consulting</span></a>
+          <a href="dashboard.html"><span class="t" data-ar="لوحة إدارة الجودة" data-en="QMS dashboard">QMS dashboard</span></a>
+        </div>
+      </div>
+      <div>
+        <h4><span class="t" data-ar="تواصل" data-en="Contact">Contact</span></h4>
+        <div class="footer__links">
+          <a href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener"><span class="t" data-ar="واتساب" data-en="WhatsApp">WhatsApp</span>: <span class="num">+20 111 363 6219</span></a>
+          <a href="https://www.linkedin.com/in/hamada-ahmed2020" target="_blank" rel="noopener"><span class="t" data-ar="لينكدإن" data-en="LinkedIn">LinkedIn</span></a>
+          <a href="https://youtube.com/@hamadaahmedconsulting" target="_blank" rel="noopener"><span class="t" data-ar="يوتيوب" data-en="YouTube">YouTube</span></a>
+          <a href="https://www.facebook.com/E.hamadaa.ahmed" target="_blank" rel="noopener"><span class="t" data-ar="فيسبوك" data-en="Facebook">Facebook</span></a>
+          <a href="https://www.tiktok.com/@hamadaahmed052" target="_blank" rel="noopener"><span class="t" data-ar="تيك توك" data-en="TikTok">TikTok</span></a>
+          <a href="mailto:hamada.wta@gmail.com"><span class="t" data-ar="البريد الإلكتروني" data-en="Email">Email</span></a>
+          <a href="contact.html"><span class="t" data-ar="صفحة التواصل" data-en="Contact page">صفحة التواصل</span></a><a href="faq.html"><span class="t" data-ar="الأسئلة الشائعة" data-en="FAQ">FAQ</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span><span class="t" data-ar="© 2026 حمادة أحمد محمد عبدالرحيم. جميع الحقوق محفوظة." data-en="© 2026 Hamada Ahmed Mohamed Abdelrahim. All rights reserved.">© 2026 Hamada Ahmed Mohamed Abdelrahim. All rights reserved.</span></span>
+      <span class="mono">LAST UPDATE · DEC 2026</span>
+    </div>
+  </div>
+</footer>
+<a class="fab" href="https://wa.me/201113636219?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA." target="_blank" rel="noopener" data-ar-aria-label="تواصل على واتساب" data-en-aria-label="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3-1.18-4.9-4.26-5.05-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.73-.85.93-1.15.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.75-.17 1.43Z"/></svg><span><span class="t" data-ar="واتساب" data-en="WhatsApp">WhatsApp</span></span></a>
+
+<script src="assets/js/articles.js" defer></script>
+  <script src="assets/js/to-top.js" defer></script>
+</body>
+</html>
