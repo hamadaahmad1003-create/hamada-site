@@ -2,16 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/about.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-01-en.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01.html"/>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-01.html</loc>
@@ -22,12 +14,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-02-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-01-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-01.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-02.html</loc>
@@ -38,12 +30,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-03-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-02-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-02.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-03.html</loc>
@@ -54,12 +46,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-04-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-03-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-03.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-04.html</loc>
@@ -70,12 +62,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-05-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-04-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-04.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-05.html</loc>
@@ -86,12 +78,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-06-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-05-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-05.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-06.html</loc>
@@ -102,12 +94,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-07-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-06-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-06.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-07.html</loc>
@@ -118,194 +110,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/articles.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/contact.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/courses.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/dashboard.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/digital-products-en.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/faq.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/index.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-4m.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-analyze.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-aql.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-cba.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-coq.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-dmaic.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-grr.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-kpi.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-path.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-ims-basic.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-ims-extended.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-ar.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-ar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-ar.html"/>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-en.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-ar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-ar.html"/>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-system.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-rpa.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-scorecard.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-stats.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-track.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-variation.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-07-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/path.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/pro-sampling.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/pro-spc.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/pro.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/tools.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-08-en.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-07.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-08.html</loc>
@@ -316,12 +126,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-09-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-08-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-08.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-09.html</loc>
@@ -332,12 +142,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-10-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-09-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-09.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-10.html</loc>
@@ -348,12 +158,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-11-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-10-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-10.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-11.html</loc>
@@ -364,12 +174,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-12-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-11-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-11.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-12.html</loc>
@@ -380,28 +190,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-01-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-12-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
-  </url>
-  <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/transition.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/transition.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/transition.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/transition.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-12.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-13.html</loc>
@@ -420,14 +214,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-13.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-14-en.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14.html"/>
-  </url>
-  <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-14.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
@@ -436,12 +222,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-15-en.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-14-en.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-14.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-15.html</loc>
@@ -452,103 +238,1355 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-quality-engineering-data-ai.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-15-en.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-15.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-transition-2027.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-16.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-16.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-16-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-16.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-treasures-references.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-16-en.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-16.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-16-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-16.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-films.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <priority>0.9</priority>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-17.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-17.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-17-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-17.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-17-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-17.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-17-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-17.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-18.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-18-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-18.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-18-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-18-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-18.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-19.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-19.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-19-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-19.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-19-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-19.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-19-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-19.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-20.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-20-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-20.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-20-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-20-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-20.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-21.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-21.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-21-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-21.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-21-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-21.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-21-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-21.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-22.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-22.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-22-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-22.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-22-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-22.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-22-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-22.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-23.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-23.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-23-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-23.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-23-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-23.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-23-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-23.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-24.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-24.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-24-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-24.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-24-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-24.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-24-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-24.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-25.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-25.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-25-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-25.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-25-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-25.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-25-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-25.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-26.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-26.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-26-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-26.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-26-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-26.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-26-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-26.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-27.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-27.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-27-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-27.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-27-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-27.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-27-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-27.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-28.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-28.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-28-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-28.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-28-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-28.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-28-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-28.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-29.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-29.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-29-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-29.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-29-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-29.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-29-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-29.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-30.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-30.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-30-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-30.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-30-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-30.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-30-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-30.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-31.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-31.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-31-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-31.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-31-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-31.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-31-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-31.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-32.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-32.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-32-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-32.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-32-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-32.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-32-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-32.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-33.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-33.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-33-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-33.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-33-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-33.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-33-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-33.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-34.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-34.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-34-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-34.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-34-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-34.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-34-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-34.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-35.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-35.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-35-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-35.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-35-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-35.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-35-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-35.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-36.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-36.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-36-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-36.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-36-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-36.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-36-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-36.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-37.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-37.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-37-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-37.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-37-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-37.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-37-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-37.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-38.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-38.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-38-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-38.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-38-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-38.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-38-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-38.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-39.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-39.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-39-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-39.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-39-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-39.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-39-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-39.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-40.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-40.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-40-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-40.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-40-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-40.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-40-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-40.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-41.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-41.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-41-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-41.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-41-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-41.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-41-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-41.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-42.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-42.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-42-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-42.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-42-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-42.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-42-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-42.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-43.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-43.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-43-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-43.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-43-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-43.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-43-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-43.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-44.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-44.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-44-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-44.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-44-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-44.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-44-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-44.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-45.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-45.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-45-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-45.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-45-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-45.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-45-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-45.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-46.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-46.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-46-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-46.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-46-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-46.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-46-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-46.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-47.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-47.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-47-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-47.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-47-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-47.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-47-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-47.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-48.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-48.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-48-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-48.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-48-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-48.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-48-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-48.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-49.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-49.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-49-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-49.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-49-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-49.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-49-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-49.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-50.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-50.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-50-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-50.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-50-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-50.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-50-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-50.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-51.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-51.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-51-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-51.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-51-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-51.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-51-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-51.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-52.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-52.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-52-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-52.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-52-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-52.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-52-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-52.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-53.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-53.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-53-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-53.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-53-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-53.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-53-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-53.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-54.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-54.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-54-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-54.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-54-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-54.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-54-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-54.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-55.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-55.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-55-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-55.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-55-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-55.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-55-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-55.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-56.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-56.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-56-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-56.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-56-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-56.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-56-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-56.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-57.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-57.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-57-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-57.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-57-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-57.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-57-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-57.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-58.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-58.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-58-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-58.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-58-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-58.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-58-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-58.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-59.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-59.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-59-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-59.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-59-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-59.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-59-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-59.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-60.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-60.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-60-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-60.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-60-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-60.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-60-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-60.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-61.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-61.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-61-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-61.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-61-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-61.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-61-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-61.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-62.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-62.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-62-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-62.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-62-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-62.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-62-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-62.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-63.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-63.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-63-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-63.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-63-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-63.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-63-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-63.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-64.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-64.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-64-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-64.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-64-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-64.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-64-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-64.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-65.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-65.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-65-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-65.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-65-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-65.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-65-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-65.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-66.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-66.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-66-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-66.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-66-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-66.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-66-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-66.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-67.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-67.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-67-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-67.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-67-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-67.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-67-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-67.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-68.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-68.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-68-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-68.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-68-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-68.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-68-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-68.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-69.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-69.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-69-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-69.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-69-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-69.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-69-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-69.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-70.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-70.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-70-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-70.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-70-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-70.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-70-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-70.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-71.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-71.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-71-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-71.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-71-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-71.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-71-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-71.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-72.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-72.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-72-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-72.html"/>
   </url>
   <url>
-    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-inside-the-book.html</loc>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/article-72-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/article-72.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/article-72-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/article-72.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/articles.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/contact.html</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/courses.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/dashboard.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/digital-products-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/digital-products.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/faq.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/fssc-check.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/index.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01.html</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-01.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-02.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03.html</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-03.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04.html</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-04.html"/>
   </url>
   <url>
     <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05.html</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/inside-book-05.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-4m.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-analyze.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-aql.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-cba.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-coq.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-dmaic.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-grr.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-kpi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-path.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-ims-basic.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-ims-extended.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-ar.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-system.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-rpa.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-scorecard.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-stats.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-track.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-variation.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/path.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/pro-sampling.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/pro-spc.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/pro.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-allergens.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-cleaning.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-crosscontamination.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-films.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-fraud.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-inside-the-book.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-kpi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-packaging.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-plant-lab.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-quality-engineering-data-ai.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-traceability-recall.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-transition-2027.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-treasures-references.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/series-utilities.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/tools.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/transition.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-01-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-01.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-02.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-02-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-02.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-02-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-02-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-02.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-03.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-03-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-03.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-03-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-03-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-03.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-04.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-04-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-04.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-04-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-04-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-04.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-05.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-05-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-05.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-05-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-05-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-05.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-06.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-06-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-06.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/treasures-06-en.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-06-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hamadaahmad1003-create.github.io/hamada-site/treasures-06.html"/>
+  </url>
+  <url>
+    <loc>https://hamadaahmad1003-create.github.io/hamada-site/lab-pro-qfd-guide-en.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>

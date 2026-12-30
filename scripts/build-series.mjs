@@ -375,6 +375,9 @@ function patchArticle(s, art, lang) {
     out = out.replace(/<!-- series-nav:start -->[\s\S]*?<!-- series-nav:end -->/, nav);
   } else if (/<aside class="art-related"[\s\S]*?<\/aside>/.test(out)) {
     out = out.replace(/<aside class="art-related"[\s\S]*?<\/aside>/, nav);
+  } else if (/<aside class="s-nav"[\s\S]*?<\/aside>/.test(out)) {
+    // pages written without the series-nav markers still carry a nav aside
+    out = out.replace(/<aside class="s-nav"[\s\S]*?<\/aside>/, nav);
   } else {
     throw new Error(`no place for the series nav: ${file}`);
   }
